@@ -19,7 +19,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     /**
      * Plugin version.
      */
-    const VERSION = '1.0.0';
+    const VERSION = '1.0.1';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
@@ -309,11 +309,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
                 $body = array( 'license' => trim($convertable_license_key) );
                 $args = array(
                     'body'        => json_encode($body),
-                    'timeout'     => '10',
-                    'redirection' => '5',
-                    'httpversion' => '1.0',
-                    'blocking'    => true,
-                    'cookies'     => array(),
+                    'timeout'     => '60',
                     'headers'     => array(
                         'Content-Type' => 'application/json',
                         'Accept'       => 'application/json',
@@ -415,11 +411,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
                 
                 $uvs_args = array(
                     'body'         => json_encode($uvs_body),
-                    'timeout'      => '10',
-                    'redirection'  => '5',
-                    'httpversion'  => '1.0',
-                    'blocking'     => true,
-                    'cookies'      => array(),
+                    'timeout'      => '60',
                     'headers'      => array(
                         'Content-Type' => 'application/json',
                         'Accept'       => 'application/json',
@@ -500,9 +492,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
 
                 $uvs_args = array(
                     'body'        => json_encode($uvs_body),
-                    'timeout'     => '10',
-                    'httpversion' => '1.0',
-                    'blocking'    => true,
+                    'timeout'     => '60',
                     'headers'     => array(
                         'Content-Type' => 'application/json',
                         'Accept'       => 'application/json',
