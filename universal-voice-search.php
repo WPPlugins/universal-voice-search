@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Universal Voice Search
  * Description: Allows any serach box on the page to be searchable via voice.
- * Version:     1.0.2
+ * Version:     1.0.3
  * Author:      speak2web
  * Author URI:  https://speak2web.com/
  * Text Domain: universal-voice-search
@@ -63,13 +63,13 @@ if ( $universal_voice_search_requirements_check->passes() ) {
         }, 10, 3 );
 
         // Invalid license key notice       
-        add_action("after_plugin_row_{$path}", function( $plugin_file, $plugin_data, $status ) {
-            echo '<tr class="active">
-                <th style="border-left: 4px solid #FFB908; background-color:#FFF8E5;">&nbsp;</th>
-                <td colspan="2" style="background-color:#FFF8E5;">Your license key is invalid or expired. Checkout our plans <a target="blank" href="https://speak2web.com/plugin/#plan">here</a> to renew your license. Without the license key "Voice to Text" service will not work.
-                </td>
-            </tr>';
-        }, 10, 3 );
+//        add_action("after_plugin_row_{$path}", function( $plugin_file, $plugin_data, $status ) {
+//            echo '<tr class="active">
+//                <th style="border-left: 4px solid #FFB908; background-color:#FFF8E5;">&nbsp;</th>
+//                <td colspan="2" style="background-color:#FFF8E5;">Your license key is invalid or expired. Checkout our plans <a target="blank" href="https://speak2web.com/plugin/#plan">here</a> to renew your license. Without the license key "Voice to Text" service will not work.
+//                </td>
+//            </tr>';
+//        }, 10, 3 );
     }
 
     // Hook into plugin activation
