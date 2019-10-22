@@ -19,7 +19,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     /**
      * Plugin version.
      */
-    const VERSION = '1.0.1';
+    const VERSION = '1.0.2';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
@@ -67,7 +67,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         // Register action to hook into admin_notices to display dahsboard notices when license key is missing or invalid
         if (empty(self::$uvs_license_key) || empty(self::$uvs_api_access_key)) {
             add_action( 'admin_notices', array($this, 'go_pro_notice'));
-            add_action( 'admin_notices', array($this, 'invalid_or_expired_license_key_notice'));
+         //   add_action( 'admin_notices', array($this, 'invalid_or_expired_license_key_notice'));
         } 
     }
 

@@ -4,7 +4,7 @@ Tags:              voice search, iOS voice search, Microsoft Edge voice search, 
 Requires at least: 2.6  
 Tested up to:      5.2  
 Requires PHP:      5.3
-Stable tag:        1.0.1 
+Stable tag:        1.0.2 
 License:           GPLv2 or later  
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -142,4 +142,9 @@ personally, identifiable data. The transcript remains anonymous in the logs and 
 
 = 1.0.1 =
 * Fix lincese activation issue
+
+
+= 1.0.2 =
+* Reduce warning message on WP dashboard
+
 
