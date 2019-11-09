@@ -9,6 +9,8 @@
 (function () {
     'use strict';
     
+    let uvsTimerID = 0;
+    
     // Auto timeout duration to stop listening Mic
     var uvsMicListenAutoTimeoutDuration = null;
 
@@ -117,11 +119,18 @@
         speechInputWrappers = uvsAllFormsOnPage;
     }
 
+    let formElementForWidget = null;
+
     [].forEach.call(speechInputWrappers, function (speechInputWrapper, index) {
         var inputEl = null;
         var recognizing = false;
 
         try {
+            // Preserve first form on page and it's input element for widget
+            if (index == 0) {
+                formElementForWidget = speechInputWrapper;
+            }
+
             // Get input field intented for search feature on page
             for (var uvsI = 0; uvsI < searchInputSelectorsToSeek.length; uvsI++) {
                 inputEl = speechInputWrapper.querySelector(searchInputSelectorsToSeek[uvsI]);
@@ -255,11 +264,11 @@
                         ignore_onend = true;
                     }
                     if (event.error == 'audio-capture') {
-                        inputEl.placeholder = "I am unable to access the microphone.";
+                        inputEl.placeholder =  uvsMessages['micNotAccessible'];
                         ignore_onend = true;
                     }
                     if (event.error == 'not-allowed') {
-                        inputEl.placeholder = "Your browser security doesn't allow me to access the mic.";
+                        inputEl.placeholder = uvsMessages['browserDenyMicAccess'];
                         micBtn.style.setProperty("color", "white");
                         ignore_onend = true;
                     }
@@ -281,8 +290,8 @@
                             speechInputWrapper.submit();
                         });
                     } else {
-                        tts(uvsAlternativeResponse['notAudible'], function(){});
-                        inputEl.placeholder = " Say it again ....";
+                        // tts(uvsAlternativeResponse['notAudible'], function(){});
+                        inputEl.placeholder = uvsMessages['ask'];
                     }
                 };
 
@@ -298,7 +307,7 @@
                     if (typeof (event.results) == 'undefined') {
                         recognition.onend = null;
                         recognition.stop();
-                        inputEl.placeholder = "I am unable to hear you.";
+                        inputEl.placeholder = uvsMessages['unableToHear'];
                         tts(uvsAlternativeResponse['micConnect'], function () { });
                         return;
                     }
@@ -356,7 +365,7 @@
                         tts_stop();
                         inputEl.value = finalTranscript = '';
                         recognizing = true;
-                        recognition.lang = 'en-US';
+                        recognition.lang = uvsSelectedLang;
                         recognition.start();
                         ignore_onend = false;
                     }
@@ -371,7 +380,7 @@
                     if (!uvsAudioRecorder || !uvsAudioContext) {
                         uvsInitAudio(function (a) {
                             if (!uvsAudioRecorder || !uvsAudioContext) {
-                                alert("can't access the microphone");
+                                alert(uvsMessages['cantAccessMicrophone']);
                                 return false;
                             } else {
                                 listenEvent();
@@ -426,7 +435,7 @@
                             micBtn.classList.remove('listening');
 
                             micBtn.style.setProperty("color", "white");
-                            inputEl.placeholder = " Transcribing ....";
+                            inputEl.placeholder = uvsMessages['transcribeText'];
 
                             tts("", function () {
                                 uvsAudioRecorder.getBuffers(function (buffers) {
@@ -442,7 +451,7 @@
                                                 });
                                             } else {
                                                 tts(uvsAlternativeResponse['notAudible'], function(){});
-                                                inputEl.placeholder = " Say it again ....";
+                                                inputEl.placeholder = uvsMessages['ask'];
                                             }
                                         });
                                     });
@@ -467,4 +476,383 @@
             }
         } catch (err) {  /* do nothing */ }
     });
+
+    // Load dloating mic with search bar
+    if (uvsFloatingMic && uvsFloatingMic === 'yes') {
+        //############################# Floating mic - Widget ###################################
+        let uvsDocFragment = document.createDocumentFragment();
+        // Create root/widget wrapper
+        let uvsWidgetWrapper = document.createElement('div');
+        uvsWidgetWrapper.setAttribute('class', 'uvs-widget-wrapper');
+
+        // Create chat wrapper
+        let uvsWidgetChatWrapper = document.createElement('div');
+        uvsWidgetChatWrapper.setAttribute('class', 'uvs-widget-chat-wrapper');
+
+        // ############################ Widget Fields (Input section) ############################
+        // Create widget text field and mic (Input Section)
+        let uvsWidgetField = document.createElement('div');
+        uvsWidgetField.setAttribute('class', 'uvs-widget-field');
+
+        // Create mic icon wrapper
+        let uvsWidgetMic = document.createElement('a');
+        uvsWidgetMic.setAttribute('id', 'uvsWidgetMic');
+        uvsWidgetMic.setAttribute('class', 'uvs-widget-button');
+
+        // Create and append mic icon/image to mic wrapper
+        let uvsWidgetMicImg = document.createElement('img');
+        uvsWidgetMicImg.setAttribute('src', uvsImagesPath + 'uvs-widget-mic-black.svg');
+        uvsWidgetMic.appendChild(uvsWidgetMicImg);
+
+        // Create button wrapper next to input text field
+        let uvsWidgetSearchBtn = document.createElement('a');
+        uvsWidgetSearchBtn.setAttribute('id', 'uvsWidgetSearchBtn');
+
+        // Create and append search button to button wrapper
+        let uvsWidgetSearchBtnEl = document.createElement('button');
+        uvsWidgetSearchBtnEl.setAttribute('class', 'uvs-widget-form-submit-btn');
+        uvsWidgetSearchBtnEl.setAttribute('type', 'submit');
+        uvsWidgetSearchBtnEl.setAttribute('alt', 'Go');
+        uvsWidgetSearchBtnEl.setAttribute('title', 'Search');
+        uvsWidgetSearchBtn.appendChild(uvsWidgetSearchBtnEl);
+
+        // Create form for widget
+        let uvsWidgetForm = document.createElement('form');
+        uvsWidgetForm.setAttribute("class", "uvs-widget-form");
+
+        if (formElementForWidget !== null) {
+            uvsWidgetForm.action = formElementForWidget.action;
+            uvsWidgetForm.method = formElementForWidget.method;
+        } else {
+            uvsWidgetForm.action = uvsGetCurrentHostURL() + '/';
+            uvsWidgetForm.method = "get";
+        }
+
+        // Create input text field 
+        let uvsWidgetSearch = document.createElement('input');
+        uvsWidgetSearch.setAttribute('id', 'uvsWidgetSearch');
+        uvsWidgetSearch.setAttribute('class', 'uvs-widget-search uvs-widget-search-text');
+        uvsWidgetSearch.setAttribute('name', 'uvs-widget-search');
+        uvsWidgetSearch.setAttribute('placeholder', uvsWidgetMessages['placeholder']);
+        uvsWidgetSearch.setAttribute('name', 's');
+
+        uvsWidgetForm.appendChild(uvsWidgetSearch);
+        uvsWidgetForm.appendChild(uvsWidgetSearchBtn);
+
+        // Append mic and form to widget field section (input section)
+        uvsWidgetField.appendChild(uvsWidgetMic);
+        uvsWidgetField.appendChild(uvsWidgetForm);
+
+        // Append chat header, chat conversation and input fields to widget chat wrapper
+        uvsWidgetChatWrapper.appendChild(uvsWidgetField);
+
+        // ################################ Widget Toggle button #########################
+        // Create a widget toggle button wrapper
+        let uvsWidgetToggleButton = document.createElement('a');
+        uvsWidgetToggleButton.setAttribute('id', 'uvsWidgetToggleButton');
+        uvsWidgetToggleButton.setAttribute('class', 'uvs-widget-button');
+
+        // Create toggle button icon element
+        let uvsWidgetIcon = document.createElement('div');
+        uvsWidgetIcon.setAttribute('class', 'uvs-widget-icon uvs-widget-toggle-button uvs-toggle-btn-mic');
+
+        // Append toggle button icon to toggle button wrapper
+        uvsWidgetToggleButton.appendChild(uvsWidgetIcon);
+
+        // Append chat wrapper and toggle button to widget wrapper
+        uvsWidgetWrapper.appendChild(uvsWidgetChatWrapper);
+        uvsWidgetWrapper.appendChild(uvsWidgetToggleButton);
+
+        // Append widget to body
+        uvsDocFragment.appendChild(uvsWidgetWrapper);
+        document.body.appendChild(uvsDocFragment);
+
+        // Listen event to show/hide widget
+        uvsWidgetToggleButton.addEventListener('click', function(event){
+            uvsToggleWidgetElements();
+        });
+
+        /*############################# Widget mic handling ################################*/
+        // Setup recognition
+        let widgetFinalTranscript = '';
+        let widgetRecognizing     = false;
+        let widget_final_transcript = "";
+        let widget_ignore_onend;
+
+        if ('webkitSpeechRecognition' in window) {
+            let widgetRecognition = new webkitSpeechRecognition();
+            widgetRecognition.continuous = true;
+            widgetRecognition.interimResults = true;
+
+            widgetRecognition.onstart = function () { 
+                widgetRecognizing = true; 
+            };
+
+            widgetRecognition.onerror = function (event) {
+                uvsWidgetMic.classList.remove('listening');
+                widgetRecognizing = false;
+
+                if (event.error == 'no-speech') {
+                    tts(uvsAlternativeResponse['notAudible'], function(){});
+                    widget_ignore_onend = true;
+                    uvsWidgetSearch.placeholder = uvsAlternativeResponse['notAudible'];
+                }
+
+                if (event.error == 'audio-capture') {
+                    widget_ignore_onend = true;
+                    uvsWidgetSearch.placeholder = uvsMessages['micNotAccessible'];
+                }
+
+                if (event.error == 'not-allowed') {
+                    widget_ignore_onend = true;
+                    uvsWidgetSearch.placeholder = uvsMessages['browserDenyMicAccess'];
+                }
+            };
+
+            function widgetProcessEnd() {
+                widgetRecognizing = false;
+
+                if (widget_ignore_onend) { return; }
+
+                widgetFinalTranscript = widget_final_transcript;   
+                uvsWidgetMic.classList.remove('listening');
+                
+                if (typeof(widgetFinalTranscript) != 'undefined' && widgetFinalTranscript.length != 0) {
+                    uvsWidgetSearch.value = widgetFinalTranscript;
+                    
+                    tts(uvsAlternativeResponse['basic'], function () {
+                        uvsWidgetForm.submit();
+                    });
+                } else {
+                    tts(uvsAlternativeResponse['notAudible'], function(){});
+                    uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                }
+
+            }
+
+            widgetRecognition.onend = function () { 
+                if (isAndroid) { widgetProcessEnd(); }
+            };
+
+            widgetRecognition.onresult = function (event) {
+                let interim_transcript = '';
+
+                if (typeof (event.results) == 'undefined') {
+                    widgetRecognition.onend = null;
+                    widgetRecognition.stop();
+                    uvsWidgetSearch.placeholder = uvsMessages['unableToHear'];
+                    tts(uvsAlternativeResponse['micConnect'], function () { });
+                    return;
+                }
+
+                let eventResultsLength = event.results.length;
+
+                for (let i = event.resultIndex; i < eventResultsLength; ++i) {
+                    if (event.results[i].isFinal) {
+                        widget_final_transcript = event.results[i][0].transcript;
+
+                        if (isAndroid == false) {
+                            widgetProcessEnd();
+                            widgetRecognition.stop();
+                        }                        
+                    } else {
+                        interim_transcript += event.results[i][0].transcript;
+                    }
+                }
+            };
+
+            uvsWidgetMic.addEventListener(uvsMicEventToListen, function (event) {
+                if (uvsAnyOtherMicListening(uvsWidgetMic.getAttribute('id'), uvsWidgetMic) === true) return;
+
+                // Deny recording if microphone is not accessible
+                let classNamesInContext = uvsWidgetMic.className;
+
+                //We need to make sure that we keep track which timer is firing!
+                //To keep do so we start the timer in this function and we keep an ID in local storage to ensure we know if we are still active
+                function uvsSetTimeOut(uvsMyTimerid, uvsMicBtn, uvsTimeOutTime) {
+                    return new Promise(function (resolve) {
+                        setTimeout(function () {
+                            var updatedClassNames = uvsMicBtn.className;
+
+                            // Trigger a click to reset and end recording. As user did not end manually.
+                            if (typeof (updatedClassNames) != 'undefined' && updatedClassNames !== null
+                                && updatedClassNames.indexOf('listening') != -1 && uvsMyTimerid == uvsTimerID) {
+                                uvsMicBtn.click();
+                            }
+                            resolve('resolved');
+                        }, uvsTimeOutTime);
+                    });
+                }
+
+                // Set interval for 20 seconds when mic is in reset/fresh state ie: when user clicked mic for recording to start
+                if (!(typeof (classNamesInContext) != 'undefined' && classNamesInContext !== null
+                    && classNamesInContext.indexOf('listening') != -1)) {
+                    uvsTimerID = uvsTimerID + 1;
+                    uvsSetTimeOut(uvsTimerID, uvsWidgetMic, uvsMicListenAutoTimeoutDuration);
+                }
+
+                if (widgetRecognizing) {
+                    if (isAndroid == false) {
+                        widgetProcessEnd();
+                        widgetRecognition.stop();
+                    }
+                } else {
+                    uvsWidgetMic.classList.add('listening');
+                    event.preventDefault();
+                    tts_stop();
+                    widgetFinalTranscript = '';
+                    widgetRecognizing = true;
+                    widgetRecognition.lang = uvsSelectedLang;
+                    widgetRecognition.start();
+                    widget_ignore_onend = false;
+                }
+            });
+        } else {
+            //CODE FOR BROWSERS THAT DO NOT SUPPORT STT NATIVLY
+            // MUST USE THE BUILT IN MICROPHONE
+            uvsWidgetMic.addEventListener(uvsMicEventToListen, function (event) {
+                if (uvsAnyOtherMicListening(uvsWidgetMic.getAttribute('id'), uvsWidgetMic) === true) return;
+
+                // Deny recording if microphone is not accessible
+                if (!uvsAudioRecorder || !uvsAudioContext) {
+                    uvsInitAudio(function (a) {
+                        if (!uvsAudioRecorder || !uvsAudioContext) {                        
+                            uvsWidgetSearch.placeholder = uvsMessages['micNotAccessible'];
+                            return false;
+                        } else {
+                            widgetListenEvent();
+                        }
+                    });
+                } else {
+                    widgetListenEvent();
+                }
+
+                function widgetListenEvent() {
+                    // If API system key is unavailable then acknowledge service unavailability and stop voice navigation.
+                    if (!(typeof (uvsXApiKey) != 'undefined' && uvsXApiKey !== null)) {
+                        tts(uvsAlternativeResponse['unavailable'], function () { });
+                        return false;
+                    }
+
+                    // Get current list of class attached with interacted mic button
+                    let classNamesInContext = uvsWidgetMic.className;
+
+                    //We need to make sure that we keep track which timer is firing!
+                    //To keep do so we start the timer in this function and we keep an ID in local storage to ensure we know if we are still active
+                    function uvsSetTimeOut(uvsMyTimerid, uvsMicBtn, uvsTimeOutTime) {
+                        return new Promise(function (resolve) {
+                            setTimeout(function () {
+                                var updatedClassNames = uvsMicBtn.className;
+
+                                // Trigger a click to reset and end recording. As user did not end manually.
+                                if (typeof (updatedClassNames) != 'undefined' && updatedClassNames !== null
+                                    && updatedClassNames.indexOf('listening') != -1 && uvsMyTimerid == uvsTimerID) {
+                                    uvsWidgetMic.click();
+                                }
+                                resolve('resolved');
+                            }, uvsTimeOutTime);
+                        });
+                    }
+
+                    // Set interval for 20 seconds when mic is in reset/fresh state ie: when user clicked mic for recording to start
+                    if (!(typeof (classNamesInContext) != 'undefined' && classNamesInContext !== null 
+                        && classNamesInContext.indexOf('listening') != -1)) {
+                        uvsTimerID = uvsTimerID + 1;
+                        uvsSetTimeOut(uvsTimerID, uvsWidgetMic, uvsMicListenAutoTimeoutDuration);
+                    }
+
+                    // User ending recording by clicking back mic
+                    if (widgetRecognizing) {
+                        // Stop recorder
+                        uvsAudioRecorder.stop();
+
+                        // Stop access to audio resource
+                        uvsStopAudio();
+
+                        //replace recording with mic icon
+                        uvsWidgetMic.classList.remove('listening');
+
+                        uvsWidgetSearch.placeholder = uvsMessages['transcribeText'];
+
+                        tts("", function () {
+                            uvsAudioRecorder.getBuffers(function (buffers) {
+                                uvsAudioRecorder.exportWAV(function (blob) {
+                                    uvsRecIndex++;
+                                
+                                    stt(blob, false, function (request) {
+                                        if (typeof(request) != 'undefined' && request.length != 0) {
+                                            uvsWidgetSearch.value = request;
+
+                                            tts(uvsAlternativeResponse['basic'], function(){
+                                                uvsWidgetForm.submit();
+                                            });
+                                        } else {
+                                            tts(uvsAlternativeResponse['notAudible'], function(){});
+                                            uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                                        }
+                                    });
+                                });
+                            });
+                        });
+
+                        widgetRecognizing = false;
+                        return;
+                    } else {// User started recording by clicking mic
+                        uvsWidgetMic.classList.add('listening');
+                        event.preventDefault();
+
+                        tts_stop();
+                        widgetFinalTranscript = '';
+
+                        widgetRecognizing = true;
+                        uvsAudioRecorder.clear();
+                        uvsAudioRecorder.record(uvsWidgetMic);
+                    }
+                }
+            }, false); 
+        }
+
+        /*###############################################################################*/
+
+        /**
+         * Function to toggle class of the HTML element
+         *
+         * @param {elmSelector - String} : CSS Selector
+         * @param {nameOfClass - String} : Class name to add/remove
+         */
+        function uvsToggleClass(elmSelector, nameOfClass) {
+            if (!(typeof(elmSelector) != 'undefined' && elmSelector != null && elmSelector.length != 0)) return false;
+
+            let element = document.querySelector(elmSelector);
+
+            if (element.classList) { 
+                element.classList.toggle(nameOfClass);
+            } else {
+                // For IE9
+
+                let classes = element.className.split(" ");
+                let i = classes.indexOf(nameOfClass);
+
+                if (i >= 0) {
+                    classes.splice(i, 1);
+                } else {
+                    classes.push(nameOfClass);
+                    element.className = classes.join(" "); 
+                }
+            }
+        }
+
+        /**
+         * Function to toggle chat and links
+         */
+        function uvsToggleWidgetElements() {
+            uvsToggleClass('.uvs-widget-toggle-button', 'uvs-toggle-btn-mic');
+            uvsToggleClass('.uvs-widget-toggle-button', 'uvs-toggle-btn-close');
+            uvsToggleClass('.uvs-widget-toggle-button', 'uvs-widget-active');
+            uvsToggleClass('.uvs-widget-toggle-button', 'uvs-widget-visible');
+            uvsToggleClass('#uvsWidgetToggleButton', 'uvs-widget-float');
+            uvsToggleClass('.uvs-widget-chat-wrapper', 'uvs-widget-visible');
+            uvsToggleClass('.uvs-widget-button', 'uvs-widget-visible');
+        }
+    }
 })();

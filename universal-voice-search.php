@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Universal Voice Search
  * Description: Allows any serach box on the page to be searchable via voice.
- * Version:     1.0.3
+ * Version:     1.1.0
  * Author:      speak2web
  * Author URI:  https://speak2web.com/
  * Text Domain: universal-voice-search
@@ -39,6 +39,24 @@ $universal_voice_search_requirements_check = new Universal_Voice_Search_Requirem
 ));
 
 if ( $universal_voice_search_requirements_check->passes() ) {
+    // Get selected language from DB and load local translation library
+    $uvs_selected_language = get_option( 'uvs_selected_language', 'english' );
+    $uvs_selected_language = empty($uvs_selected_language) ? 'english' : trim($uvs_selected_language);
+    $uvs_language_file_name = strtolower($uvs_selected_language) === 'german' ? 'uvs_de_DE' : 'uvs_en_EN';
+    include( dirname( __FILE__ ) . '/classes/plugin-languages/'.$uvs_language_file_name.'.php');
+
+     try {
+        switch (strtolower($uvs_selected_language)) {
+            case 'german':
+                define('UVS_LANGUAGE_LIBRARY', uvs_de_DE::UVS_LANGUAGE_LIB);
+                break;
+            default:
+                define('UVS_LANGUAGE_LIBRARY', uvs_en_EN::UVS_LANGUAGE_LIB);
+        }
+    } catch (\Exception $e) {
+        // Do nothing for now
+    }
+
     // Pull in the plugin classes and initialize
     include( dirname( __FILE__ ) . '/lib/wp-stack-plugin.php' );
     include( dirname( __FILE__ ) . '/classes/uvs-admin-notices.php');
@@ -57,19 +75,10 @@ if ( $universal_voice_search_requirements_check->passes() ) {
             echo '<tr class="active">
                 <th style="border-left: 4px solid #FFB908; background-color:#FFF8E5;">&nbsp;</th>
                 <td colspan="2" style="background-color:#FFF8E5;">
-                    <a target="blank" href="https://speak2web.com/plugin/#plan">Go Pro</a> and support more browsers like iOS, MS Edge, FireFox and more.
+                    <a target="blank" href="https://speak2web.com/plugin/#plan">'.UVS_LANGUAGE_LIBRARY['other']['goProNotice']['goPro'].'</a> '.UVS_LANGUAGE_LIBRARY['other']['goProNotice']['supportMoreBrowsers'].'
                 </td>
             </tr>';
-        }, 10, 3 );
-
-        // Invalid license key notice       
-//        add_action("after_plugin_row_{$path}", function( $plugin_file, $plugin_data, $status ) {
-//            echo '<tr class="active">
-//                <th style="border-left: 4px solid #FFB908; background-color:#FFF8E5;">&nbsp;</th>
-//                <td colspan="2" style="background-color:#FFF8E5;">Your license key is invalid or expired. Checkout our plans <a target="blank" href="https://speak2web.com/plugin/#plan">here</a> to renew your license. Without the license key "Voice to Text" service will not work.
-//                </td>
-//            </tr>';
-//        }, 10, 3 );
+        }, 10, 3 );      
     }
 
     // Hook into plugin activation

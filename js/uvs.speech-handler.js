@@ -18,26 +18,10 @@ var win1      = -1;
 var win2      = -1;
 var isTalking = false;
 var isLoaded  = false;
-var lang      = 'en-US';
-var uvsAlternativeResponse = {
-    'basic'  : 'Let me search for that.', 
-    'randomLib' : [
-        "Just a second please.", 
-        "I am on it.", 
-        "No problem.", 
-        "Just a moment, I need a brief rest.", 
-        "You seem to work too hard. Get your self a coffee, and I will look it up for you.", 
-        "Coming right up.", 
-        "I will do my best", 
-        "Anything for you. I will get right on it.", 
-        "Working on it. One moment please.", 
-        "Beep - Beep - Beep, just kidding. One moment please."
-    ],
-    'micConnect' : 'I am sorry but I am unable to acces your microphone. Please connect a microphone or you can also type your question if needed.',
-    'unavailable' : 'Voice navigation is currently unavailable. Please try again after some time.',
-    'notAudible': 'I am unable to hear you',
-    'simonShortIntro': "Hello, my name is Simon. I am your web virtual assistant."
-};
+var lang      = uvsSelectedLang;
+
+let uvsHostName = typeof(uvsCurrentHostName) != 'undefined' ? uvsCurrentHostName : null;
+
 var uvsPreservedText = null, uvsPreservedCallback = null, uvsVoicesPopulated = false;
 
 var uvsDummySpeakButton = document.createElement('button');
@@ -70,9 +54,47 @@ function uvsPopulateVoiceList() {
         return uvsFoundedVoice;
     };
 
-    voice = uvsGetVoice(voices, 'en-US', 'lang');
+    //$$$$$$ AS OF NOW (2019 FIRST QUARTER) FIREFOX ON LINUX ONLY SUPPORT ROBOTIC MALE VOICE 
+    //$$$$$$ THEREFORE THERE WILL ALWAYS BE A MALE VOICE ('en-US') ON DESKTOP LINUX AND ANDROID DEVICES
+    switch (uvsTypeOfSelectedLanguage.toLowerCase()) {
+        case 'german':
+            // Windows OS
+            voice = uvsGetVoice(voices, 'Hedda');
 
-    if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'en_US', 'lang')}; // en_US (For android)
+            //Chrome Browser
+            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Google Deutsch') };
+
+            // Everything else
+            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'German') }; 
+            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'german') }; 
+            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'de-DE', 'lang') };
+            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'de-DE', 'languageCode') };        
+            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'de-DE') };
+
+            break;
+
+        default:
+            // Browsers on Windows OS 
+            voice = uvsGetVoice(voices, 'David');
+
+            // Chrome Browser on any platform
+            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Google UK English Male')};
+
+            // Browsers on Mac and iOS
+            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Alex')}; // en-US
+            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Fred')}; // en-US
+            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Daniel')}; // en-GB
+
+            // Firefox browser on Linux
+            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'english-us')}; // en-US
+            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'english_rp')}; // en-GB            
+    }
+
+    if (!(typeof(voice) != 'undefined' && voice !== null)) {
+        voice = uvsGetVoice(voices, 'en-US', 'lang');
+        
+        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'en_US', 'lang')}; // en_US (For android)
+    }
 }
 
 uvsPopulateVoiceList();
@@ -340,5 +362,37 @@ function uvsLogServiceCall(uvsUpdateLastValue = 0) {
     } catch (err) {
         // Do nothing for now
     }
+}
+
+/**
+ * Function to get current host/domain full URL
+ *
+ */
+function uvsGetCurrentHostURL() {
+    var currentHostUrl = null;
+    try {
+        if (!(typeof(window.location) != 'undefined' 
+            && typeof(window.location.hostname) != 'undefined' 
+            && typeof(window.location.protocol) != 'undefined')) {
+            return uvsGetHostName();
+        }
+
+        var thisProtocol = window.location.protocol;
+        var thisHostname = window.location.hostname;
+
+        currentHostUrl = thisProtocol + '//' + thisHostname;
+    } catch (err) {
+        currentHostUrl = uvsGetHostName();
+        console.log('Something went wrong while discovering current domain.');
+    }
+
+    return currentHostUrl;
+}
+
+/**
+ * Function to get current host name from backend.
+ */
+function uvsGetHostName() {
+    return uvsHostName;
 }
 

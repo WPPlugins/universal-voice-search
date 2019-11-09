@@ -13,13 +13,14 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     public static $uvs_license_key = "";
     public static $uvs_api_access_key = null;
     public static $uvs_admin_notice_logo = "";
+    public static $uvs_selected_language = "English";
     public static $uvs_file_type  = '.min';
     //public static $uvs_file_type = ''; // For debugging
 
     /**
      * Plugin version.
      */
-    const VERSION = '1.0.3';
+    const VERSION = '1.1.0';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
@@ -33,6 +34,9 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         // Get API access key.
         self::$uvs_api_access_key = get_option('uvs_api_system_key', null);
         self::$uvs_api_access_key = self::uvs_sanitize_variable_for_local_script(self::$uvs_api_access_key);
+
+        self::$uvs_selected_language = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'], null);
+        self::$uvs_selected_language = self::uvs_sanitize_variable_for_local_script(self::$uvs_selected_language);
 
         // Detect OS by user agent
         $iPod   = stripos($_SERVER['HTTP_USER_AGENT'],"iPod");
@@ -66,8 +70,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
 
         // Register action to hook into admin_notices to display dahsboard notices when license key is missing or invalid
         if (empty(self::$uvs_license_key) || empty(self::$uvs_api_access_key)) {
-            add_action( 'admin_notices', array($this, 'go_pro_notice'));
-         //   add_action( 'admin_notices', array($this, 'invalid_or_expired_license_key_notice'));
+            add_action( 'admin_notices', array($this, 'go_pro_notice'));          
         } 
     }
 
@@ -79,24 +82,11 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         <div class="notice notice-warning is-dismissible">
             <p> <?php echo self::$uvs_admin_notice_logo; ?>
                 <br/>
-                <a target="blank" href="https://speak2web.com/plugin/#plan">Go Pro</a> and support more browsers like iOS, MS Edge, FireFox and more.
+                <a target="blank" href="https://speak2web.com/plugin/#plan"><?php echo UVS_LANGUAGE_LIBRARY['other']['goProNotice']['goPro']; ?></a><?php echo UVS_LANGUAGE_LIBRARY['other']['goProNotice']['supportMoreBrowsers']; ?>
             </p>
         </div>
     <?php
-    }
-
-    /**
-     * Method as action to invoke when license key is invalid or expired
-     */
-    public function invalid_or_expired_license_key_notice() {
-    ?>
-        <div class="notice notice-warning is-dismissible">
-            <p> <?php echo self::$uvs_admin_notice_logo; ?>
-                <br/> Your license key is invalid or expired. Checkout our plans <a target="blank" href="https://speak2web.com/plugin/#plan">here</a> to renew your license. Without the license key 'Voice to Text' service will not work.
-            </p>
-        </div>
-    <?php
-    }
+    }   
 
     /**
      * Initializes the plugin, registers textdomain, etc.
@@ -118,6 +108,13 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         }
 
         $this->load_textdomain( 'universal-voice-search', '/languages' );
+
+        // To enable floating mic by default (only when 'uvs_floating_mic' option is missing from DB)
+        $is_uvs_floating_mic_exist = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['floating_mic']);
+
+        if ($is_uvs_floating_mic_exist === false) {
+            update_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['floating_mic'], 'yes');
+        }
     }
 
     /**
@@ -125,12 +122,41 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
      */
     public static function broadcast_api_meta_data()
     {
+        $stt_model = '&model=en-US_BroadbandModel';
+
+        switch (strtolower(self::$uvs_selected_language)) {
+            case 'german':
+                $stt_model = '&model=de-DE_BroadbandModel';
+                break;
+            case 'portuguese':
+                $stt_model = '&model=pt-BR_BroadbandModel';
+                break;
+            case 'chinese':
+                $stt_model = '&model=zh-CN_BroadbandModel';
+                break;
+            case 'french':
+                $stt_model = '&model=fr-FR_BroadbandModel';
+                break;
+            case 'japanese':
+                $stt_model = '&model=ja-JP_BroadbandModel';
+                break;
+            case 'korean':
+                $stt_model = '&model=ko-KR_BroadbandModel';
+                break;
+            case 'spanish':
+                $stt_model = '&model=es-ES_BroadbandModel';
+                break;
+            default:
+               $stt_model = '&model=en-US_BroadbandModel';
+                break;
+        }
+
         $web_socket_url = array(
             'url'     => 'wss://stream.watsonplatform.net/speech-to-text/api/v1/recognize',
-            'tokenQs' => '?watson-token=',
-            'otherQs' => '&model=en-US_BroadbandModel&customization_id=b6bb1c80-f787-47eb-a239-8857fc5d7431',
+            'tokenQs' => '?access_token=',
+            'otherQs' => $stt_model
         );
-        $token_api_url = 'https://yjonpgjqs9.execute-api.us-east-1.amazonaws.com/V1';
+        $token_api_url = 'https://yjonpgjqs9.execute-api.us-east-1.amazonaws.com/V2';
 
         // Make web socket url and token url available to 'uvs.speech-handler.js'
         wp_localize_script( 'uvs.speech-handler', 'uvsWebSocketUrl', $web_socket_url);
@@ -169,6 +195,18 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
      */
     public function enqueue_frontend_scripts()
     {
+        // Enqueue JS: uvs.text-library.js
+        wp_enqueue_script(
+            'uvs.text-library',
+            $this->get_url() . 'js/uvs.text-library'.self::$uvs_file_type.'.js',
+            array(),
+            filemtime(self::$plugin_directory_path.'js/uvs.text-library'.self::$uvs_file_type.'.js'),
+            true
+        );
+
+        // Make selected language available to 'uvs.text-library.js'
+        wp_localize_script( 'uvs.text-library', 'uvsSelectedLanguage', self::$uvs_selected_language);
+
         // Enqueue JS: uvs.speech-handler.js
         wp_enqueue_script(
             'uvs.speech-handler',
@@ -188,6 +226,11 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
             'ajax_url' => admin_url( 'admin-ajax.php' ),
             'nonce'    => $count_nonce,
         ));
+
+        // Make host name available to 'uvs.speech-handler.js'
+        $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
+        $domainName = $_SERVER['SERVER_NAME'];
+        wp_localize_script( 'uvs.speech-handler', 'uvsCurrentHostName', $protocol.$domainName);
 
         // Enqueue JS: uvs.audio-input-handler.js
         wp_enqueue_script(
@@ -221,6 +264,11 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
             filemtime(self::$plugin_directory_path.'js/universal-voice-search'.self::$uvs_file_type.'.js'),
             true
         );
+
+        // Make floating mic status available to 'universal-voice-search.js'
+        $uvs_floating_mic = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['floating_mic'], null);
+        $uvs_floating_mic = self::uvs_sanitize_variable_for_local_script($uvs_floating_mic);
+        wp_localize_script( 'universal-voice-search', 'uvsFloatingMic', $uvs_floating_mic);
 
         // Make button message and talk message available to 'universal-voice-search.js'
         wp_localize_script( 'universal-voice-search', 'universal_voice_search', array(

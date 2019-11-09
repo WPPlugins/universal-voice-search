@@ -4,11 +4,11 @@ Tags:              voice search, iOS voice search, Microsoft Edge voice search, 
 Requires at least: 2.6  
 Tested up to:      5.2  
 Requires PHP:      5.3
-Stable tag:        1.0.3 
+Stable tag:        1.1.0 
 License:           GPLv2 or later  
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html  
 
-Add an universal voice to web pages. This plugin will add voice search ability to all web pages. Simply click the microphone and dictate your search terms. 
+Add an universal, multi lingual voice to web pages. This plugin will add voice search ability to all web pages. Simply click the microphone and dictate your search terms. 
 The plugin will automatically detect end of speech and submit your search to the web page.
 
 == Description ==
@@ -22,6 +22,20 @@ Without a valid license key the functionality is only available on Chrome browse
 
 To obtain a valid license key to support all platform and browsers please visit our web page and select a plan that suits your needs.
 Simply go to (https://speak2web.com/plugin) and select your plan. 
+
+
+== Supported Languages ==
+This plugin support multiple languges. 
+PLEASE MAKE SURE TO SELECT the languge that matches your web page.
+Languages:
+*   English
+*   German
+*   Portuguese
+*   Chinese
+*   French
+*   Japanese
+*   Korean
+*   Spanish
 
 
 == Installation ==
@@ -45,6 +59,8 @@ Detailed instructions on how to install and configure the plugin can be found he
 2. Voice Search on Android
 3. Voice Search on iOS
 4. Config page  
+5. Floating Mic
+6. Language Selection
 
 
 == Frequently Asked Questions ==
@@ -150,4 +166,14 @@ personally, identifiable data. The transcript remains anonymous in the logs and 
 = 1.0.3 =
 * Removed warning message WP plugin page
 
+= 1.1.0 =
+* Added Floating Microphone for dynamic search bar
+* Added support for additional languages:
+*   German
+*   Portuguese
+*   Chinese
+*   French
+*   Japanese
+*   Korean
+*   Spanish
 

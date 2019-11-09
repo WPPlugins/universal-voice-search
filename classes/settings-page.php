@@ -5,12 +5,16 @@ class Universal_Voice_Search_Settings_Page
 {
     // Database field name map
     const BASIC_CONFIG_OPTION_NAMES = array(
-        'license_key'            => 'uvs_license_key',
-        'mic_listening_timeout'  => 'uvs_mic_listening_timeout',
+        'license_key'           => 'uvs_license_key',
+        'mic_listening_timeout' => 'uvs_mic_listening_timeout',
+        'selected_language'     => 'uvs_selected_language',
+        'floating_mic'          => 'uvs_floating_mic'
     );
 
-    private $uvs_license_key = '';
-    private $uvs_mic_listening_timeout  = null;
+    private $uvs_license_key           = '';
+    private $uvs_mic_listening_timeout = null;
+    private $uvs_selected_language     = 'English';
+    private $uvs_floating_mic          = null;
 
     /**
      * Start up
@@ -97,6 +101,13 @@ class Universal_Voice_Search_Settings_Page
             update_option(self::BASIC_CONFIG_OPTION_NAMES['mic_listening_timeout'], 20);
             $this->uvs_mic_listening_timeout = 20;
         }
+
+        // For language
+        $this->uvs_selected_language = strip_tags(stripslashes(get_option( 
+            self::BASIC_CONFIG_OPTION_NAMES['selected_language'], 'English')));
+
+        // For floating mic
+        $this->uvs_floating_mic = strip_tags(stripslashes(get_option(self::BASIC_CONFIG_OPTION_NAMES['floating_mic'], null)));
 ?>
         <div class="wrap">
             <div id="uvsavigationSettingsWrapper">
@@ -125,11 +136,26 @@ class Universal_Voice_Search_Settings_Page
                         <div id="uvsBasicConfHeaderSection" class="uvs-setting-basic-config-column-1 uvs-basic-config-section-title">
                             <table id="uvsavigationBasicConfHeaderTable">
                                 <tr>
-                                    <th><h4><u>Basic Configuration</u></h4></th>
+                                    <th><h4><u><?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['basicConfiguration']; ?></u></h4></th>
                                 </tr>
                             </table>
                         </div>
                         <div class="uvs-setting-basic-config-column-2">
+                            <div class="uvs-basic-config-sub-row">
+                                <div><?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['selectLanguage']; ?>
+                                    <select  id="uvsLanguage" class="uvs-language" name="<?php echo self:: BASIC_CONFIG_OPTION_NAMES['selected_language']; ?>">
+                                        <option value="English" <?php selected('English', $this->uvs_selected_language);?>>English</option>
+                                        <option value="German"  <?php selected('German', $this->uvs_selected_language);?> >German</option>
+                                        <option value="Portuguese"  <?php selected('Portuguese', $this->uvs_selected_language);?> >Portuguese</option>
+                                        <option value="Chinese"  <?php selected('Chinese', $this->uvs_selected_language);?> >Chinese</option>
+                                        <option value="French"  <?php selected('French', $this->uvs_selected_language);?> >French</option>
+                                        <option value="Japanese"  <?php selected('Japanese', $this->uvs_selected_language);?> >Japanese</option>
+                                        <option value="Korean"  <?php selected('Korean', $this->uvs_selected_language);?> >Korean</option>
+                                        <option value="Spanish"  <?php selected('Spanish', $this->uvs_selected_language);?> >Spanish</option>
+                                    </select>
+                                </div>                            
+                            </div>
+
                             <div class="uvs-basic-config-sub-row">
                                 <div class="uvs-basic-config-attached-label-column">License Key</div>
                                 <div class="uvs-basic-config-attached-input-column">
@@ -137,7 +163,7 @@ class Universal_Voice_Search_Settings_Page
                                     type="text" 
                                     name="<?php echo self::BASIC_CONFIG_OPTION_NAMES['license_key']; ?>" 
                                     id="uvsavigationLicenseKey" 
-                                    placeholder="Copy your license key here. You can subscribe at speak2web.com/wp" 
+                                    placeholder="<?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['copyYourLicenseKey']; ?>" 
                                     value="<?php echo $this->uvs_license_key; ?>"/>
                                 </div>
                             </div>
@@ -153,9 +179,17 @@ class Universal_Voice_Search_Settings_Page
                                         onKeyup="uvsResetTimeoutDefaultValue(this, event)"
                                         onKeydown="uvsValidateTimeoutValue(this, event)"
                                         value="<?php echo $this->uvs_mic_listening_timeout; ?>"
-                                    /> Auto timeout duration (in seconds)
-                                        to end mic listening.
-                                        Enter value between 8 - 20</span>
+                                    /> <?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['autoTimeoutDuration']; ?></span>
+                            </div>
+                            <div class="uvs-basic-config-sub-row">
+                                <label for="uvsFloatingMic">
+                                    <input 
+                                    id="uvsFloatingMic"
+                                    type='checkbox' 
+                                    name="<?php echo self::BASIC_CONFIG_OPTION_NAMES['floating_mic']; ?>" 
+                                    value="yes" <?php checked('yes', $this->uvs_floating_mic);?> 
+                                    > <?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMic']; ?> 
+                                </label>
                             </div>
                         </div>
 
@@ -163,7 +197,7 @@ class Universal_Voice_Search_Settings_Page
                             <?php 
                             $other_attributes = array( 'id' => 'uvsavigationBasicConfigSettingsSave' );
                             submit_button( 
-                                'Save Settings', 
+                                UVS_LANGUAGE_LIBRARY['basicConfig']['saveSettings'], 
                                 'primary', 
                                 'uvs-basic-config-settings-save', 
                                 false, 
@@ -186,6 +220,8 @@ class Universal_Voice_Search_Settings_Page
         // Register settings for feilds of 'Basic Configuration' section
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['license_key']);
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['mic_listening_timeout']);
+        register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['selected_language']);
+        register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['floating_mic']);
     }
 }
 
