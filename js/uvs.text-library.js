@@ -79,7 +79,7 @@ switch (uvsTypeOfSelectedLanguage.toLowerCase()) {
 
         uvsWidgetMessages.placeholder = 'Digite uma consulta';
         break;
-    
+
     case 'chinese':
         uvsSelectedLang = 'zh-CN';
 
@@ -201,19 +201,18 @@ switch (uvsTypeOfSelectedLanguage.toLowerCase()) {
         break;   
 
     default:
-        uvsSelectedLang = 'en-US';
+        uvsSelectedLang = (uvsTypeOfSelectedLanguage.toLowerCase() === 'british english') ? 'en-GB' : 'en-US';
 
         uvsAlternativeResponse = {
             'basic'  : 'Let me search for that.', 
             'randomLib' : [
-                "Just a second please.", 
+                "Just a second please.",
                 "I am on it.", 
-                "No problem.", 
-                "Just a moment, I need a brief rest.", 
-                "You seem to work too hard. Get your self a coffee, and I will look it up for you.", 
-                "Coming right up.", 
-                "I will do my best", 
-                "Anything for you. I will get right on it.", 
+                "No problem.",
+                "Just a moment, I need a brief rest.",
+                "You seem to work too hard. Get your self a coffee, and I will look it up for you.",
+                "Coming right up.",
+                "I will do my best","Anything for you. I will get right on it.",
                 "Working on it. One moment please.", 
                 "Beep - Beep - Beep, just kidding. One moment please."
             ],

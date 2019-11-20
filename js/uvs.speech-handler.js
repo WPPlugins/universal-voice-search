@@ -55,39 +55,60 @@ function uvsPopulateVoiceList() {
     };
 
     //$$$$$$ AS OF NOW (2019 FIRST QUARTER) FIREFOX ON LINUX ONLY SUPPORT ROBOTIC MALE VOICE 
-    //$$$$$$ THEREFORE THERE WILL ALWAYS BE A MALE VOICE ('en-US') ON DESKTOP LINUX AND ANDROID DEVICES
+    //$$$$$$ THEREFORE THERE WILL ALWAYS BE A MALE VOICE ON DESKTOP LINUX AND ANDROID DEVICES
     switch (uvsTypeOfSelectedLanguage.toLowerCase()) {
         case 'german':
             // Windows OS
             voice = uvsGetVoice(voices, 'Hedda');
 
             //Chrome Browser
-            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Google Deutsch') };
+            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Google Deutsch'); }
 
             // Everything else
-            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'German') }; 
-            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'german') }; 
-            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'de-DE', 'lang') };
-            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'de-DE', 'languageCode') };        
-            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'de-DE') };
+            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'German'); }
+            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'german'); }
+            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'de-DE', 'lang'); }
+            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'de-DE', 'languageCode'); }
+            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'de-DE'); }
 
             break;
 
-        default:
-            // Browsers on Windows OS 
-            voice = uvsGetVoice(voices, 'David');
-
-            // Chrome Browser on any platform
-            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Google UK English Male')};
-
+        case 'british english':
+            // On Windows not Available
             // Browsers on Mac and iOS
-            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Alex')}; // en-US
-            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Fred')}; // en-US
-            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Daniel')}; // en-GB
+            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Daniel'); } // en-GB
+            // Linux Chrome
+            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Google UK English Male'); }
+            // Linux Firefox
+            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'english_rp'); } // en-GB
+            //Android chrome
+            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'English United Kingdom'); } // en-GB
+            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'en_GB', 'lang'); }
+            //Android Firefox
+            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'English (United Kingdom)'); } // en-GB
+            
+            break;
+        
+        default:
+            // Do nothing for now
+    }
 
-            // Firefox browser on Linux
-            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'english-us')}; // en-US
-            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'english_rp')}; // en-GB            
+    if (typeof(voice) == 'undefined' || voice === null) {
+        // Browsers on Windows OS 
+        voice = uvsGetVoice(voices, 'David');
+
+
+        // Browsers on Mac and iOS
+        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Alex')}; // en-US
+        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Fred')}; // en-US
+        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Daniel')}; // en-GB
+
+        // Firefox browser on Linux
+        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'english-us')}; // en-US
+        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'english_rp')}; // en-GB
+        
+        // Chrome Browser on any platform
+        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Google UK English Male')};
     }
 
     if (!(typeof(voice) != 'undefined' && voice !== null)) {

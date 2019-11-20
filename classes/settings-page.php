@@ -144,7 +144,8 @@ class Universal_Voice_Search_Settings_Page
                             <div class="uvs-basic-config-sub-row">
                                 <div><?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['selectLanguage']; ?>
                                     <select  id="uvsLanguage" class="uvs-language" name="<?php echo self:: BASIC_CONFIG_OPTION_NAMES['selected_language']; ?>">
-                                        <option value="English" <?php selected('English', $this->uvs_selected_language);?>>English</option>
+                                        <option value="English" <?php selected('English', $this->uvs_selected_language);?>>English(US)</option>
+                                        <option value="British English" <?php selected('British English', $this->uvs_selected_language);?> >British English</option>
                                         <option value="German"  <?php selected('German', $this->uvs_selected_language);?> >German</option>
                                         <option value="Portuguese"  <?php selected('Portuguese', $this->uvs_selected_language);?> >Portuguese</option>
                                         <option value="Chinese"  <?php selected('Chinese', $this->uvs_selected_language);?> >Chinese</option>

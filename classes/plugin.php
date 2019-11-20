@@ -20,7 +20,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     /**
      * Plugin version.
      */
-    const VERSION = '1.1.0';
+    const VERSION = '1.1.1';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
@@ -62,6 +62,18 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         if ( self::$is_chrome == true 
             || (self::$is_chrome == false && !empty(self::$uvs_license_key) && !empty(self::$uvs_api_access_key)) ) {
             $this->hook( 'wp_enqueue_scripts', 'enqueue_frontend_scripts' );
+        }
+
+        // Register action to hook into admin_notices to display dashboard notice for non-HTTPS site
+        if (is_ssl() == false) {
+            add_action( 'admin_notices', function(){
+    ?>          <div class="notice notice-error is-dismissible">
+                    <p> <?php echo self::$uvs_admin_notice_logo; ?>
+                        <br/> <?php echo UVS_LANGUAGE_LIBRARY['other']['nonHttpsNotice']; ?>
+                    </p>        
+                </div>
+    <?php
+            });
         }
 
         // Register the STT service call action
@@ -127,6 +139,9 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         switch (strtolower(self::$uvs_selected_language)) {
             case 'german':
                 $stt_model = '&model=de-DE_BroadbandModel';
+                break;
+            case 'british english':
+                $stt_model = '&model=en-GB_BroadbandModel';
                 break;
             case 'portuguese':
                 $stt_model = '&model=pt-BR_BroadbandModel';

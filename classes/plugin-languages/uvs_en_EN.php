@@ -16,11 +16,7 @@ class uvs_en_EN {
                 'goPro' => 'Go Pro',
                 'supportMoreBrowsers' => ' and support more browsers like iOS, MS Edge, FireFox and more.'
             ),
-            'licenseKeyInvalid'  => array(
-                'yourLicenseKeyInvalid' => 'Your license key is invalid or expired. Checkout our plans ',
-                'here'                  => 'here',
-                'toBuyOrRenew'          => ' to renew your license. Without the license key "Voice to Text" service will not work.'
-            )
+            'nonHttpsNotice' => "Not secure! You are on non-HTTPS site which restricts microphone access."
         )
     );
 }

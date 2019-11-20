@@ -2,9 +2,9 @@
 Contributors:      mspanwa2   
 Tags:              voice search, iOS voice search, Microsoft Edge voice search, multi platform voice search, voice, AI, speech, FireFox voice search, api,  
 Requires at least: 2.6  
-Tested up to:      5.2  
+Tested up to:      5.3  
 Requires PHP:      5.3
-Stable tag:        1.1.0 
+Stable tag:        1.1.1 
 License:           GPLv2 or later  
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -176,4 +176,8 @@ personally, identifiable data. The transcript remains anonymous in the logs and 
 *   Japanese
 *   Korean
 *   Spanish
+
+= 1.1.1 =
+* Added support for British English
+* Added warning for missing SSL cert
 

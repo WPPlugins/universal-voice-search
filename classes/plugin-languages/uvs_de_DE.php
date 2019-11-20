@@ -15,12 +15,8 @@ class uvs_de_DE {
             'goProNotice' => array(
                 'goPro' => 'Gehen Sie Pro',
                 'supportMoreBrowsers' => ' und unterstützt mehr Browser wie iOS, MS Edge, FireFox und mehr.'
-            ),   
-            'licenseKeyInvalid'  => array(
-                'yourLicenseKeyInvalid' => 'Ihr Lizenzschlüssel ist ungültig oder abgelaufen. Testen Sie ',
-                'here'                  => 'hier',
-                'toBuyOrRenew'          => ' um Ihre Lizenz zu erneuern. Ohne den Lizenzschlüssel funktioniert der "Voice to Text" -Dienst nicht.'
-            )
+            ),
+            'nonHttpsNotice' => "Nicht sicher! Sie befinden sich auf einer Nicht-HTTPS-Site, die den Mikrofonzugriff einschränkt."
         )
     );
 }
