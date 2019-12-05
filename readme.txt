@@ -4,7 +4,7 @@ Tags:              voice search, iOS voice search, Microsoft Edge voice search, 
 Requires at least: 2.6  
 Tested up to:      5.3  
 Requires PHP:      5.3
-Stable tag:        1.1.1 
+Stable tag:        1.1.2 
 License:           GPLv2 or later  
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -181,3 +181,5 @@ personally, identifiable data. The transcript remains anonymous in the logs and 
 * Added support for British English
 * Added warning for missing SSL cert
 
+= 1.1.2 =
+* Fixed Formating Issue where Mic is not centered correctly
