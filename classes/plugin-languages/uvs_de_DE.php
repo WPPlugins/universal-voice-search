@@ -9,7 +9,9 @@ class uvs_de_DE {
             'licenseKey'          => 'Lizenz',
             'copyYourLicenseKey'  => 'Kopieren Sie hier Ihre Lizenz. Sie können sich unter speak2web.com/wp anmelden',
             'saveSettings'        => 'Speichern',
-            'floatingMic'         => 'Floating Mic mit Suchleiste'
+            'floatingMic'         => 'Floating Mic mit Suchleiste',
+            'floatingMicOptions'  => 'Floating Mic-Optionen',
+            'selectFloatingMicPosition' => 'Wählen Sie Floating Mic Position'
         ),
         'other' =>  array(
             'goProNotice' => array(

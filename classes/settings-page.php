@@ -8,13 +8,15 @@ class Universal_Voice_Search_Settings_Page
         'license_key'           => 'uvs_license_key',
         'mic_listening_timeout' => 'uvs_mic_listening_timeout',
         'selected_language'     => 'uvs_selected_language',
-        'floating_mic'          => 'uvs_floating_mic'
+        'floating_mic'          => 'uvs_floating_mic',
+        'floating_mic_position' => 'uvs_floating_mic_position'
     );
 
     private $uvs_license_key           = '';
     private $uvs_mic_listening_timeout = null;
     private $uvs_selected_language     = 'English';
     private $uvs_floating_mic          = null;
+    private $uvs_floating_mic_position = 'Middle Right';
 
     /**
      * Start up
@@ -108,6 +110,10 @@ class Universal_Voice_Search_Settings_Page
 
         // For floating mic
         $this->uvs_floating_mic = strip_tags(stripslashes(get_option(self::BASIC_CONFIG_OPTION_NAMES['floating_mic'], null)));
+
+        // For Mic Position
+        $this->uvs_floating_mic_position = strip_tags(stripslashes(get_option( 
+            self::BASIC_CONFIG_OPTION_NAMES['floating_mic_position'], 'Middle Right')));
 ?>
         <div class="wrap">
             <div id="uvsavigationSettingsWrapper">
@@ -192,6 +198,22 @@ class Universal_Voice_Search_Settings_Page
                                     > <?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMic']; ?> 
                                 </label>
                             </div>
+                            <!-- Floating Mic Position -->
+                                <div class="uvs-basic-config-sub-row">
+                                    <label for="<?php echo self::BASIC_CONFIG_OPTION_NAMES['floating_mic_position']; ?>">
+                                        <b><?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMicOptions']; ?></b>
+                                    </label><br>
+                                    <div><?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['selectFloatingMicPosition']; ?> <select id="uvsFloatingMicPosition" name="<?php echo self:: BASIC_CONFIG_OPTION_NAMES['floating_mic_position']; ?>">
+                                            <option value="Middle Right" <?php selected('Middle Right', $this->uvs_floating_mic_position);?>>Middle Right</option>
+                                            <option value="Middle Left" <?php selected('Middle Left', $this->uvs_floating_mic_position);?>>Middle Left</option>
+                                            <option value="Top Right" <?php selected('Top Right', $this->uvs_floating_mic_position);?>>Top Right</option>
+                                            <option value="Top Left" <?php selected('Top Left', $this->uvs_floating_mic_position);?>>Top Left</option>
+                                            <option value="Bottom Right" <?php selected('Bottom Right', $this->uvs_floating_mic_position);?>>Bottom Right</option>
+                                            <option value="Bottom Left" <?php selected('Bottom Left', $this->uvs_floating_mic_position);?>>Bottom Left</option>                                                                                 
+                                        </select>
+                                    </div>
+                                </div>
+                            <!-- END Floating Mic Position --> 
                         </div>
 
                         <div class="uvs-setting-basic-config-column-3 uvs-basic-config-sub-row">
@@ -223,6 +245,7 @@ class Universal_Voice_Search_Settings_Page
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['mic_listening_timeout']);
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['selected_language']);
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['floating_mic']);
+        register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['floating_mic_position']);
     }
 }
 

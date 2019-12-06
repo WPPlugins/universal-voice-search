@@ -14,13 +14,14 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     public static $uvs_api_access_key = null;
     public static $uvs_admin_notice_logo = "";
     public static $uvs_selected_language = "English";
+    public static $uvs_floating_mic_position = "Middle Right";
     public static $uvs_file_type  = '.min';
     //public static $uvs_file_type = ''; // For debugging
 
     /**
      * Plugin version.
      */
-    const VERSION = '1.1.2';
+    const VERSION = '1.1.3';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
@@ -126,6 +127,14 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
 
         if ($is_uvs_floating_mic_exist === false) {
             update_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['floating_mic'], 'yes');
+        }
+
+        // Get floating mic position from DB
+        self::$uvs_floating_mic_position = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['floating_mic_position']);
+
+        if (self::$uvs_floating_mic_position === false) {
+            update_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['floating_mic_position'], 'Middle Right');
+            self::$uvs_floating_mic_position = 'Middle Right';
         }
     }
 
@@ -284,6 +293,9 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         $uvs_floating_mic = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['floating_mic'], null);
         $uvs_floating_mic = self::uvs_sanitize_variable_for_local_script($uvs_floating_mic);
         wp_localize_script( 'universal-voice-search', 'uvsFloatingMic', $uvs_floating_mic);
+
+        // Make selected Mic Position available to 'voice-forms.js'
+        wp_localize_script( 'universal-voice-search', 'uvsSelectedMicPosition', self::$uvs_floating_mic_position);
 
         // Make button message and talk message available to 'universal-voice-search.js'
         wp_localize_script( 'universal-voice-search', 'universal_voice_search', array(

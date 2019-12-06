@@ -4,7 +4,7 @@ Tags:              voice search, iOS voice search, Microsoft Edge voice search, 
 Requires at least: 2.6  
 Tested up to:      5.3  
 Requires PHP:      5.3
-Stable tag:        1.1.2 
+Stable tag:        1.1.3 
 License:           GPLv2 or later  
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -183,3 +183,7 @@ personally, identifiable data. The transcript remains anonymous in the logs and 
 
 = 1.1.2 =
 * Fixed Formating Issue where Mic is not centered correctly
+
+= 1.1.3 =
+* Allow floating Microphone position to change - 6 possible positions to choose from
+* Fixed formating issue of disappearing mic

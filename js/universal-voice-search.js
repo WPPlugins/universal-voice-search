@@ -483,11 +483,42 @@
         let uvsDocFragment = document.createDocumentFragment();
         // Create root/widget wrapper
         let uvsWidgetWrapper = document.createElement('div');
-        uvsWidgetWrapper.setAttribute('class', 'uvs-widget-wrapper');
+
+        let uvsWrapperMicPositionClass = 'uvs-widget-wrapper-middle-right';
+        let uvsChatWrapperMicPositionClass = 'uvs-widget-chat-wrapper-middle-right';
+        let uvsMicPosition =  uvsSelectedMicPosition ? uvsSelectedMicPosition.toLowerCase() : 'middle right';
+    
+        switch (uvsMicPosition) {
+            case 'middle left':
+                uvsWrapperMicPositionClass = 'uvs-widget-wrapper-middle-left';
+                uvsChatWrapperMicPositionClass = 'uvs-widget-chat-wrapper-middle-left';
+                break;
+            case 'top right':
+                uvsWrapperMicPositionClass = 'uvs-widget-wrapper-top-right';
+                uvsChatWrapperMicPositionClass = 'uvs-widget-chat-wrapper-top-right';
+                break;
+            case 'top left':
+                uvsWrapperMicPositionClass = 'uvs-widget-wrapper-top-left';
+                uvsChatWrapperMicPositionClass = 'uvs-widget-chat-wrapper-top-left';
+                break; 
+            case 'bottom right':
+                uvsWrapperMicPositionClass = 'uvs-widget-wrapper-bottom-right';
+                uvsChatWrapperMicPositionClass = 'uvs-widget-chat-wrapper-bottom-right';
+                break;
+            case 'bottom left':
+                uvsWrapperMicPositionClass = 'uvs-widget-wrapper-bottom-left';
+                uvsChatWrapperMicPositionClass = 'uvs-widget-chat-wrapper-bottom-left';
+                break;
+            default:
+                uvsWrapperMicPositionClass = 'uvs-widget-wrapper-middle-right';
+                uvsChatWrapperMicPositionClass = 'uvs-widget-chat-wrapper-middle-right';
+        }
+
+        uvsWidgetWrapper.setAttribute('class', 'uvs-widget-wrapper '+ uvsWrapperMicPositionClass +'');
 
         // Create chat wrapper
         let uvsWidgetChatWrapper = document.createElement('div');
-        uvsWidgetChatWrapper.setAttribute('class', 'uvs-widget-chat-wrapper');
+        uvsWidgetChatWrapper.setAttribute('class', 'uvs-widget-chat-wrapper '+ uvsChatWrapperMicPositionClass + '');
 
         // ############################ Widget Fields (Input section) ############################
         // Create widget text field and mic (Input Section)

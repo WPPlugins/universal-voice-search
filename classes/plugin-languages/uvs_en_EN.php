@@ -9,7 +9,9 @@ class uvs_en_EN {
             'licenseKey'          =>  'License Key',
             'copyYourLicenseKey'  => 'Copy your license key here. You can subscribe at speak2web.com/wp',
             'saveSettings'        => 'Save Settings',
-            'floatingMic'         => 'Floating Mic with search bar'
+            'floatingMic'         => 'Floating Mic with search bar',
+            'floatingMicOptions'  => 'Floating Mic Options',
+            'selectFloatingMicPosition' => 'Select Floating Mic Position'
         ),
         'other' =>  array(
             'goProNotice' => array(
