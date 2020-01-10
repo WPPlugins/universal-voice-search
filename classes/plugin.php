@@ -18,10 +18,29 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     public static $uvs_file_type  = '.min';
     //public static $uvs_file_type = ''; // For debugging
 
+    /*
+     * Note: This map of language name as value (Eg: English) maps to value being saved to DB for plugin language option on settings page
+     *
+     * The keys of map (eg: en_US) are taken into account as of Wordpress version 5.3.2
+     */
+    public static $uvs_auto_detect_lang_map = array(
+        'en_US' => 'English',
+        'en_GB' => 'British English',
+        'de_DE' => 'German',
+        'pt_PT' => 'Portuguese',
+        'zh_CN' => 'Chinese',
+        'zh_TW' => 'Chinese',
+        'fr_FR' => 'French',
+        'ja'    => 'Japanese',
+        'ja_JP' => 'Japanese',
+        'ko_KR' => 'Korean',
+        'es_ES' => 'Spanish'
+    );
+
     /**
      * Plugin version.
      */
-    const VERSION = '1.1.3';
+    const VERSION = '1.1.4';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
@@ -555,6 +574,16 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
             if (empty($uvs_first_activation) && empty(trim($uvs_license_key))) {
                 // Mark first activation activity flag in local DB 
                 update_option('uvs_first_activation', true);// Store first activation flag in DB
+
+                // Detect site language and set the plugin language
+                $uvs_site_language_code = get_locale();
+
+                if (!empty($uvs_site_language_code) && array_key_exists($uvs_site_language_code, self::$uvs_auto_detect_lang_map)) {
+                    update_option(
+                        Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'],
+                        self::$uvs_auto_detect_lang_map[$uvs_site_language_code]
+                    );
+                }
 
                 // Generate UUID and store in DB
                 $uvs_new_uuid = wp_generate_uuid4();

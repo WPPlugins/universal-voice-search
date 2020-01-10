@@ -2,9 +2,9 @@
 Contributors:      mspanwa2   
 Tags:              voice search, iOS voice search, Microsoft Edge voice search, multi platform voice search, voice, AI, speech, FireFox voice search, api,  
 Requires at least: 2.6  
-Tested up to:      5.3  
+Tested up to:      5.3.2  
 Requires PHP:      5.3
-Stable tag:        1.1.3 
+Stable tag:        1.1.4 
 License:           GPLv2 or later  
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -187,3 +187,6 @@ personally, identifiable data. The transcript remains anonymous in the logs and 
 = 1.1.3 =
 * Allow floating Microphone position to change - 6 possible positions to choose from
 * Fixed formating issue of disappearing mic
+
+= 1.1.4 =
+* Auto detect language settings and default search languge to page settings
