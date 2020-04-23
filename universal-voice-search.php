@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Universal Voice Search
  * Description: Allows any serach box on the page to be searchable via voice.
- * Version:     1.1.4
+ * Version:     2.0.0
  * Author:      speak2web
  * Author URI:  https://speak2web.com/
  * Text Domain: universal-voice-search
@@ -39,15 +39,18 @@ $universal_voice_search_requirements_check = new Universal_Voice_Search_Requirem
 ));
 
 if ( $universal_voice_search_requirements_check->passes() ) {
+    // To get all active plugins.
+    $uvs_all_active_plugins = (array) null;
+
     // Get selected language from DB and load local translation library
-    $uvs_selected_language = get_option( 'uvs_selected_language', 'english' );
-    $uvs_selected_language = empty($uvs_selected_language) ? 'english' : trim($uvs_selected_language);
-    $uvs_language_file_name = strtolower($uvs_selected_language) === 'german' ? 'uvs_de_DE' : 'uvs_en_EN';
+    $uvs_selected_language = get_option( 'uvs_selected_language', 'en-US' );
+    $uvs_selected_language = empty($uvs_selected_language) ? 'en-US' : trim($uvs_selected_language);
+    $uvs_language_file_name = strtolower($uvs_selected_language) === 'de-DE' ? 'uvs_de_DE' : 'uvs_en_EN';
     include( dirname( __FILE__ ) . '/classes/plugin-languages/'.$uvs_language_file_name.'.php');
 
      try {
         switch (strtolower($uvs_selected_language)) {
-            case 'german':
+            case 'de-DE':
                 define('UVS_LANGUAGE_LIBRARY', uvs_de_DE::UVS_LANGUAGE_LIB);
                 break;
             default:
@@ -57,9 +60,17 @@ if ( $universal_voice_search_requirements_check->passes() ) {
         // Do nothing for now
     }
 
+    define('UVS_PLUGIN', array(
+        'ABS_PATH' => plugin_dir_path(__FILE__),
+        'ABS_URL' => plugin_dir_url(__FILE__),
+        'BASE_NAME' => plugin_basename( __FILE__ ),
+        'SHORT_PHRASES' => array('root' => 'short_phrases/', 'general' => 'general/', 'random' => 'random/')
+    ));
+
     // Pull in the plugin classes and initialize
     include( dirname( __FILE__ ) . '/lib/wp-stack-plugin.php' );
     include( dirname( __FILE__ ) . '/classes/uvs-admin-notices.php');
+    include( dirname( __FILE__ ) . '/classes/languages/languages.php');
     include( dirname( __FILE__ ) . '/classes/plugin.php' );
     include( dirname( __FILE__ ) . '/classes/settings-page.php' );
 
@@ -83,17 +94,74 @@ if ( $universal_voice_search_requirements_check->passes() ) {
 
     // Hook into plugin activation
     register_activation_hook(__FILE__, function() {
-        $vdn_path   = 'voice-dialog-navigation/voice-dialog-navigation.php';
-        $vf_path    = 'voice-forms/voice-forms.php';
-        $plugin_url = plugin_dir_url(__FILE__ );
+        $uvs_setting_update_ts = Universal_Voice_Search_Settings_Page::uvs_settings_modified_timestamp('set');
+        unset($uvs_setting_update_ts);
 
-        if (is_plugin_active($vf_path) || is_plugin_active($vdn_path)) {
-            wp_die(Uvs_Admin_Notices::uvs_denied_activation_notice($plugin_url));
+        // Get active plugins
+        $uvs_all_active_plugins = get_option('active_plugins');
+        
+        // Get higher version active plugins path
+        $vdn_path = uvs_get_active_plugin_path('voice-dialog-navigation', $uvs_all_active_plugins);
+        $vf_path = uvs_get_active_plugin_path('voice-forms', $uvs_all_active_plugins);
+        
+        $uvs_plugin_url = plugin_dir_url(__FILE__ );
+
+        // Display activation denied notice and stop activating this plugin
+        if (
+            (!empty($vf_path) && is_plugin_active($vf_path)) 
+            || (!empty($vdn_path) && is_plugin_active($vdn_path))
+        ) {
+            wp_die(Uvs_Admin_Notices::uvs_denied_activation_notice($uvs_plugin_url));
+        }
+
+        //###########################################################################################################################################
+        // Transition code to preserve admin's language choice before upgrading/updating to additional 130 language support feature 
+        // 
+        // Here admin's language choice is check against fallback array which maps the old way of storing language name as value with language code
+        //###########################################################################################################################################
+        $uvs_selected_language = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'], 'en-US');
+        $uvs_selected_language = isset($uvs_selected_language) && !empty($uvs_selected_language) ? $uvs_selected_language : 'en-US';
+
+        if (in_array($uvs_selected_language, Universal_Voice_Search_Plugin::$uvs_fallback_lang_map)) {
+            $uvs_lang_code = array_search($uvs_selected_language, Universal_Voice_Search_Plugin::$uvs_fallback_lang_map);
+            update_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'], $uvs_lang_code);
         }
 
         // Register plugin
         Universal_Voice_Search_Plugin::uvs_register_plugin();
     });
+
+    /**
+     * Function to get path of active plugin
+     *
+     * @param $uvs_plugin_file_name  String  Name of the plugin file (Without extension)
+     * @param $uvs_active_plugins  Array  Array of active plugins path
+     *
+     * @return $uvs_active_plugin_path  String  Path of active plugin otherwise NULL
+     *
+     */
+    function uvs_get_active_plugin_path($uvs_plugin_file_name = "", $uvs_active_plugins = array()) {
+        $uvs_active_plugin_path = null;
+
+        try {
+            if (!!$uvs_active_plugins && !!$uvs_plugin_file_name) {
+                $uvs_plugin_file_name = trim($uvs_plugin_file_name);
+
+                foreach ($uvs_active_plugins as $key => $active_plugin) {
+                    $plugin_name_pos = stripos($active_plugin, $uvs_plugin_file_name.".php");
+
+                    if ($plugin_name_pos !== false) {
+                        $uvs_active_plugin_path = $active_plugin;
+                        break;
+                    }
+                }
+            }
+        } catch(\Exception $ex) {
+            $uvs_active_plugin_path = null;
+        }
+        
+        return $uvs_active_plugin_path;
+    }
 }
 
 unset( $universal_voice_search_requirements_check );

@@ -13,13 +13,17 @@ var uvsAudioInput   = null,
 uvsRealAudioInput   = null,
 uvsInputPoint       = null,
 uvsAudioRecorder    = null;
-var uvsRecIndex = 0;
-var uvsToken    = "";
-var initCB      = null;
-let uvsStream   = null;
+var uvsRecIndex     = 0;
+var initCB          = null;
+let uvsStream       = null;
 
-function uvsGetToken() {
-    if (!(typeof(uvsXApiKey) != 'undefined' && uvsXApiKey !== null)) return;
+/**
+ * Function to initialize capture audio resources
+ * 
+ * @param { cb: function } A callback function
+ */
+function uvsInitAudio(cb) {
+    initCB = cb;
 
     // Check when last service log was updated
     try {
@@ -41,38 +45,22 @@ function uvsGetToken() {
     } catch (err) {
         // do nothing
     }
+    
+    uvsAudioContext = new AudioContext();
 
-    // Check if token locally preserved. If yes then get it locally.
-    var locallyPreservedToken = uvsGetLocallyPreservedToken();
-
-    if (typeof(locallyPreservedToken) != 'undefined' 
-        && locallyPreservedToken !== null 
-        && locallyPreservedToken.length != 0) {
-        uvsToken = locallyPreservedToken;
-        return;
-    }
-
-    var xhttp = new XMLHttpRequest();
-    xhttp.onreadystatechange = function () {
-        if (this.readyState == 4 && this.status == 200) {
-            //alert(this.responseText);
-            var res = JSON.parse(this.responseText);
-            uvsToken = res.token;
-            // Preserve token locally
-            uvsPreserveToken(uvsToken);
+    navigator.mediaDevices.getUserMedia({ "audio": !0 })
+        .then(uvsGotStream)
+        .catch(function (e) {
+            console.log("VF: We caught en error while gaining access to audio input due to: ", e.message);
         }
-    };
-
-    try {
-        xhttp.open("GET", uvsTokenApiUrl, true);
-        xhttp.setRequestHeader("Content-type", "application/json");
-        xhttp.setRequestHeader("x-api-key", uvsXApiKey);
-        xhttp.send();
-    } catch(err) {
-        console.log('We had an error while availing token. Error:' + err.message);
-    }
+    );
 }
 
+/**
+ * A callback function to obtain audio stream
+ * 
+ * @param { stream: MediaStream } An audio track 
+ */
 function uvsGotStream(stream) {
     uvsInputPoint = uvsAudioContext.createGain();
     uvsStream = stream;
@@ -81,22 +69,9 @@ function uvsGotStream(stream) {
     uvsRealAudioInput = uvsAudioContext.createMediaStreamSource(stream);
     uvsAudioInput     = uvsRealAudioInput;
     uvsAudioInput.connect(uvsInputPoint);
-    
+
     uvsAudioRecorder = new Recorder(uvsInputPoint);
     initCB(uvsAudioRecorder);
-}
-
-function uvsInitAudio(cb) {
-    uvsGetToken();
-    initCB = cb;
-    uvsAudioContext = new AudioContext();
-
-    navigator.mediaDevices.getUserMedia({ "audio": !0 })
-        .then(uvsGotStream)
-        .catch(function (e) {
-            console.log("We caught en error while gaining access to audio input", e.message);
-        }
-    );
 }
 
 /**

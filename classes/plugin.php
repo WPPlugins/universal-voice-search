@@ -13,40 +13,98 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     public static $uvs_license_key = "";
     public static $uvs_api_access_key = null;
     public static $uvs_admin_notice_logo = "";
-    public static $uvs_selected_language = "English";
+    public static $uvs_selected_language = "en-US";
     public static $uvs_floating_mic_position = "Middle Right";
-    public static $uvs_file_type  = '.min';
-    //public static $uvs_file_type = ''; // For debugging
+    //public static $uvs_file_type  = '.min';
+    public static $uvs_file_type = ''; // For debugging
+    public static $uvs_settings_updated_ts  = null;
 
-    /*
-     * Note: This map of language name as value (Eg: English) maps to value being saved to DB for plugin language option on settings page
+    /**
+     * This map of language name as value (Eg: English) maps to value being saved to DB for plugin language option on settings page
      *
-     * The keys of map (eg: en_US) are taken into account as of Wordpress version 5.3.2
+     * With additional 130 language support feature this fallback is needed to preserve plugin language while upgrading/updating existing plugin on their site
      */
-    public static $uvs_auto_detect_lang_map = array(
-        'en_US' => 'English',
-        'en_GB' => 'British English',
-        'de_DE' => 'German',
-        'pt_PT' => 'Portuguese',
-        'zh_CN' => 'Chinese',
-        'zh_TW' => 'Chinese',
-        'fr_FR' => 'French',
-        'ja'    => 'Japanese',
-        'ja_JP' => 'Japanese',
-        'ko_KR' => 'Korean',
-        'es_ES' => 'Spanish'
+    public static $uvs_fallback_lang_map = array(
+        'en-US' => 'English',
+        'en-GB' => 'British English',
+        'de-DE' => 'German',
+        'pt-PT' => 'Portuguese',
+        'zh-CN' => 'Chinese',
+        'zh-TW' => 'Chinese',
+        'fr-FR' => 'French',
+        'ja-JP' => 'Japanese',
+        'ko-KR' => 'Korean',
+        'es-ES' => 'Spanish'
+    );
+
+    // For access keys
+    public static $uvs_voice_services_access_keys = array(
+        'api_url' => "https://yjonpgjqs9.execute-api.us-east-1.amazonaws.com/V2",
+        'db_col_name' => 'uvs_navigation_voice_services_access_keys',
+        'value' => array(
+            'ibm_stt_token' => null,
+            'g_stt_key'     => null,
+            'g_tts_key'     => null,
+            'synched_at'    => null
+        )
+    );
+
+    // For browser and OS detection
+    public static $uvs_client_info = array(
+        'chrome'       => false,
+        'firefox'      => false,
+        'safari'       => false,
+        'edge'         => false,
+        'ie'           => false,
+        'macIE'        => false,
+        'winIE'        => false,
+        'iphoneSafari' => false,
+        'ns4'          => false,
+        'opera'        => false,
+        'mac'          => false,
+        'opera'        => false,
+        'opera'        => false
     );
 
     /**
      * Plugin version.
      */
-    const VERSION = '1.1.4';
+    const VERSION = '2.0.0';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
      */
     protected function __construct()
     {
+        global
+        $is_iphone, // (boolean) iPhone Safari
+        $is_chrome, // (boolean) Google Chrome
+        $is_safari, // (boolean) Safari
+        $is_NS4, // (boolean) Netscape 4
+        $is_opera, // (boolean) Opera
+        $is_macIE, // (boolean) Mac Internet Explorer
+        $is_winIE, // (boolean) Windows Internet Explorer
+        $is_gecko, // (boolean) FireFox
+        $is_lynx, // (boolean)
+        $is_IE, // (boolean) Internet Explorer
+        $is_edge; // (boolean) Microsoft Edge
+
+        // Browser detection
+        self::$uvs_client_info['chrome'] = $is_chrome;
+        self::$uvs_client_info['firefox'] = $is_gecko;
+        self::$uvs_client_info['safari'] = $is_safari;
+        self::$uvs_client_info['edge'] = $is_edge;
+        self::$uvs_client_info['ie'] = $is_IE;
+        self::$uvs_client_info['macIE'] = $is_macIE;
+        self::$uvs_client_info['winIE'] = $is_winIE;
+        self::$uvs_client_info['iphoneSafari'] = $is_iphone;
+        self::$uvs_client_info['ns4'] = $is_NS4;
+        self::$uvs_client_info['opera'] = $is_opera;
+
+        // OS Detection
+        self::$uvs_client_info['mac'] = stristr( $_SERVER['HTTP_USER_AGENT'],"mac") ? true : false;
+        self::$uvs_client_info['linux'] = $is_lynx === true || stristr( $_SERVER['HTTP_USER_AGENT'],"linux") ? true : false;
+        self::$uvs_client_info['windows'] = stristr( $_SERVER['HTTP_USER_AGENT'],"windows") ? true : false;
         // Get database values
         self::$uvs_license_key = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['license_key'], null);
         self::$uvs_license_key = self::uvs_sanitize_variable_for_local_script(self::$uvs_license_key);
@@ -66,21 +124,53 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
 
         if (!($iPod == false && $iPhone == false && $iPad == false)) { /*self::$uvs_ios = true;*/ }
 
-        if ($chrome_browser != false) { self::$is_chrome = true; }
+        if ($chrome_browser != false) { /*self::$is_chrome = true;*/ }
 
         $this->hook( 'plugins_loaded', 'add_hooks' );
     }
+
+    /**
+     * Static method to get third party voice services access keys
+     *
+     */
+    public static function uvs_get_access_keys_from_db()
+    {
+        $temp_access_keys_from_db = get_option(self::$uvs_voice_services_access_keys['db_col_name'], null);
+
+        if (!!$temp_access_keys_from_db && is_array($temp_access_keys_from_db)) {
+            if (array_key_exists('ibm_stt_token', $temp_access_keys_from_db)) {
+                self::$uvs_voice_services_access_keys['value']['ibm_stt_token'] = $temp_access_keys_from_db['ibm_stt_token'];
+            }
+
+            if (array_key_exists('g_stt_key', $temp_access_keys_from_db)) {
+                self::$uvs_voice_services_access_keys['value']['g_stt_key'] = $temp_access_keys_from_db['g_stt_key'];
+            }
+
+            if (array_key_exists('g_tts_key', $temp_access_keys_from_db)) {
+                self::$uvs_voice_services_access_keys['value']['g_tts_key'] = $temp_access_keys_from_db['g_tts_key'];
+            }
+
+            if (array_key_exists('synched_at', $temp_access_keys_from_db)) {
+                self::$uvs_voice_services_access_keys['value']['synched_at'] = $temp_access_keys_from_db['synched_at'];
+            }
+
+            unset($temp_access_keys_from_db);
+        }
+    }
+
 
     /**
      * Adds hooks.
      */
     public function add_hooks()
     {
+        self::$uvs_settings_updated_ts = Universal_Voice_Search_Settings_Page::uvs_settings_modified_timestamp('set');
+
         $this->hook( 'init' );
         $this->hook( 'admin_enqueue_scripts', 'enqueue_admin_scripts' );
 
-        if ( self::$is_chrome == true 
-            || (self::$is_chrome == false && !empty(self::$uvs_license_key) && !empty(self::$uvs_api_access_key)) ) {
+        if ((!empty(self::$uvs_license_key) && !empty(self::$uvs_api_access_key)) ||
+            (self::$uvs_client_info['chrome'] === true && UvsLanguage::gcp_supported(self::$uvs_selected_language))) {
             $this->hook( 'wp_enqueue_scripts', 'enqueue_frontend_scripts' );
         }
 
@@ -99,6 +189,10 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         // Register the STT service call action
         add_action ( 'wp_ajax_' . 'uvs_log_service_call', array($this, 'uvs_log_service_call'));
         add_action ( 'wp_ajax_nopriv_' . 'uvs_log_service_call', array($this, 'uvs_log_service_call'));
+
+        // Register the action for HTTP Ajax request to refresh voice services token and keys
+        add_action ( 'wp_ajax_nopriv_'.'uvs_refresh_access_keys', array($this, 'uvs_refresh_access_keys'));
+        add_action ( 'wp_ajax_'.'uvs_refresh_access_keys', array($this, 'uvs_refresh_access_keys'));
 
         // Register action to hook into admin_notices to display dahsboard notices when license key is missing or invalid
         if (empty(self::$uvs_license_key) || empty(self::$uvs_api_access_key)) {
@@ -155,82 +249,76 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
             update_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['floating_mic_position'], 'Middle Right');
             self::$uvs_floating_mic_position = 'Middle Right';
         }
+
+        // load access keys of third party voice services from local DB
+        self::uvs_get_access_keys_from_db();
+
+        // Obtain third party voice services token and keys from api
+        self::uvs_synch_voice_access_keys();
+
+        // Inject short audio phrases
+        Universal_Voice_Search_Settings_Page::uvs_inject_short_audio_phrases(empty(self::$uvs_selected_language) ? 'en-US' : self::$uvs_selected_language);
     }
 
     /**
-     * Class method to broadcast 'settings' page data in 'uvs.speech-handler.js'
+     * Static method to get data related to file
+     *
+     * @param $intent - string : 'url' or 'timestamp'
+     * @param $partial_file_path - string : Path of file (Partial and mostly relative path)
+     * @param $file_extension - string : 'js' or 'css'
+     *
+     * $returns $uvs_file_data - string : Time as a Unix timestamp or absolute url to the file
      */
-    public static function broadcast_api_meta_data()
+    public static function uvs_get_file_meta_data($intent = "", $partial_file_path = "", $file_extension = "")
     {
-        $stt_model = '&model=en-US_BroadbandModel';
+        $uvs_file_data = "";
 
-        switch (strtolower(self::$uvs_selected_language)) {
-            case 'german':
-                $stt_model = '&model=de-DE_BroadbandModel';
-                break;
-            case 'british english':
-                $stt_model = '&model=en-GB_BroadbandModel';
-                break;
-            case 'portuguese':
-                $stt_model = '&model=pt-BR_BroadbandModel';
-                break;
-            case 'chinese':
-                $stt_model = '&model=zh-CN_BroadbandModel';
-                break;
-            case 'french':
-                $stt_model = '&model=fr-FR_BroadbandModel';
-                break;
-            case 'japanese':
-                $stt_model = '&model=ja-JP_BroadbandModel';
-                break;
-            case 'korean':
-                $stt_model = '&model=ko-KR_BroadbandModel';
-                break;
-            case 'spanish':
-                $stt_model = '&model=es-ES_BroadbandModel';
-                break;
-            default:
-               $stt_model = '&model=en-US_BroadbandModel';
-                break;
+        try {
+            if (empty($file_extension) || empty($partial_file_path) || empty($intent)) throw new Exception("VDN: Error while getting file data.", 1);
+
+            $intent = strtolower(trim($intent));
+            $file_ext = '.' . str_replace(".", "", trim($file_extension));
+            $partial_file_path = trim($partial_file_path);
+
+            if ($intent == 'timestamp') {
+                if (!empty(self::$uvs_settings_updated_ts)) {
+                    $uvs_file_data = self::$uvs_settings_updated_ts;
+                } else {
+                    $uvs_file_data = filemtime(UVS_PLUGIN['ABS_PATH'] . $partial_file_path . self::$uvs_file_type . $file_ext);
+                }
+            } else if ($intent == 'url') {
+                $uvs_file_data = UVS_PLUGIN['ABS_URL'] . $partial_file_path . self::$uvs_file_type . $file_ext;
+            }
+        } catch (\Exception $ex) {
+            $uvs_file_data = "";
         }
 
-        $web_socket_url = array(
-            'url'     => 'wss://stream.watsonplatform.net/speech-to-text/api/v1/recognize',
-            'tokenQs' => '?access_token=',
-            'otherQs' => $stt_model
-        );
-        $token_api_url = 'https://yjonpgjqs9.execute-api.us-east-1.amazonaws.com/V2';
-
-        // Make web socket url and token url available to 'uvs.speech-handler.js'
-        wp_localize_script( 'uvs.speech-handler', 'uvsWebSocketUrl', $web_socket_url);
-        wp_localize_script( 'uvs.speech-handler', 'uvsTokenApiUrl', $token_api_url);
-
-        // Make token url available to 'uvs.audio-input-handler.js'
-        wp_localize_script( 'uvs.audio-input-handler', 'uvsTokenApiUrl', $token_api_url);
+        return $uvs_file_data;
     }
 
     /**
      * Method to enqueue JS scripts and CSS of Admin for loading 
      */
     public function enqueue_admin_scripts()
-    {
-        // Enqueue JS: uvs-settings.js
-        wp_enqueue_script(
-            'uvs-settings',
-            $this->get_url() . 'js/settings/uvs-settings'.self::$uvs_file_type.'.js',
-            array(),
-            filemtime(self::$plugin_directory_path.'js/settings/uvs-settings'.self::$uvs_file_type.'.js'),
-            true
-        );
-
+    {   
         // Enqueue CSS: uvs-settings.css
         wp_enqueue_style(
             'uvs_settings_css',
-            $this->get_url() . '/css/settings/uvs-settings'.self::$uvs_file_type.'.css',
+            self::uvs_get_file_meta_data('url', 'css/settings/uvs-settings', 'css'),
             array(),
-            filemtime(self::$plugin_directory_path.'css/settings/uvs-settings'.self::$uvs_file_type.'.css'),
+            self::uvs_get_file_meta_data('timestamp', 'css/settings/uvs-settings', 'css'),
             'screen'
         );
+        
+        // Enqueue JS: uvs-settings.js
+        wp_enqueue_script(
+            'uvs-settings',
+            self::uvs_get_file_meta_data('url', 'js/settings/uvs-settings', 'js'),
+            array(),
+            self::uvs_get_file_meta_data('timestamp', 'js/settings/uvs-settings', 'js'),
+            true
+        );
+
     }
 
     /**
@@ -238,100 +326,136 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
      */
     public function enqueue_frontend_scripts()
     {
-        // Enqueue JS: uvs.text-library.js
+        //################################################################################
+        //
+        // Enqueue 'universal-voice-search' CSS file to load at front end
+        //
+        //################################################################################
+        wp_enqueue_style(
+            'universal-voice-search',
+            self::uvs_get_file_meta_data('url', 'css/universal-voice-search', 'css'),
+            array(),
+            self::uvs_get_file_meta_data('timestamp', 'css/universal-voice-search', 'css'),
+            'screen'
+        );
+
+        //################################################################################
+        //
+        // Enqueue 'uvs.text-library' javasctipt file to load at front end
+        //
+        //################################################################################        
         wp_enqueue_script(
             'uvs.text-library',
-            $this->get_url() . 'js/uvs.text-library'.self::$uvs_file_type.'.js',
+            self::uvs_get_file_meta_data('url', 'js/uvs.text-library', 'js'),
             array(),
-            filemtime(self::$plugin_directory_path.'js/uvs.text-library'.self::$uvs_file_type.'.js'),
+            self::uvs_get_file_meta_data('timestamp', 'js/uvs.text-library', 'js'),
             true
         );
 
-        // Make selected language available to 'uvs.text-library.js'
+        //##################################################################################################################
+        // Determine STT language context for plugin
+        //##################################################################################################################
+        $uvs_stt_language_context = array(
+            'isChrome' => self::$is_chrome === true ? 'Y' : 'N',
+            'ibm' => array(
+                'stt' => 'N',
+                'endPoint' => null,
+                'token' => null,
+                'model' => null,
+                'qs' => array('token' => null, 'model' => null)
+            ),
+            'gcp' => array(
+                'stt' => 'N',
+                'langCode' => null,
+                'endPoint' => null,
+                'key' => null,
+                'qs' => array('key' => null)
+            )
+        );
+
+        $uvs_gcp_supported = UvsLanguage::gcp_supported(self::$uvs_selected_language);
+        $uvs_ibm_supported = UvsLanguage::ibm_supported(self::$uvs_selected_language);
+        $uvs_lang_not_supported_by_vendors = false;
+
+        if (self::$is_chrome === true) {
+            if ($uvs_gcp_supported === true) {
+                $uvs_stt_language_context['gcp']['stt'] = 'Y';
+            } else if ($uvs_ibm_supported === true) {
+                $uvs_stt_language_context['ibm']['stt'] = 'Y';
+            } else {
+                $uvs_stt_language_context['gcp']['stt'] = 'Y';
+                $uvs_lang_not_supported_by_vendors = true;
+            }
+        } else {
+            if ($uvs_ibm_supported === true) {
+                $uvs_stt_language_context['ibm']['stt'] = 'Y';
+            } else if ($uvs_gcp_supported === true) {
+                $uvs_stt_language_context['gcp']['stt'] = 'Y';
+            } else {
+                $uvs_stt_language_context['ibm']['stt'] = 'Y';
+                $uvs_lang_not_supported_by_vendors = true;
+            }
+        }
+
+        if ($uvs_lang_not_supported_by_vendors === true) {
+            self::$uvs_selected_language = 'en-US';
+            update_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'], self::$uvs_selected_language);
+        }
+
+        if ($uvs_stt_language_context['ibm']['stt'] == 'Y') {
+            $uvs_ibm_model = UvsLanguage::$ibm_language_set[self::$uvs_selected_language][UvsLanguage::LANG_CODE];
+            $uvs_ibm_token = self::$uvs_voice_services_access_keys['value']['ibm_stt_token'];
+
+            $uvs_stt_language_context['ibm']['endPoint'] = 'wss://stream.watsonplatform.net/speech-to-text/api/v1/recognize';
+            $uvs_stt_language_context['ibm']['token'] = $uvs_ibm_token;
+            $uvs_stt_language_context['ibm']['model'] = $uvs_ibm_model;
+            $uvs_stt_language_context['ibm']['qs']['token'] = '?access_token=';
+            $uvs_stt_language_context['ibm']['qs']['model'] = '&model=';
+        }
+
+        if ($uvs_stt_language_context['gcp']['stt'] == 'Y') {
+            $uvs_gcp_lang_code = UvsLanguage::$gcp_language_set[self::$uvs_selected_language][UvsLanguage::LANG_CODE];
+            $uvs_gcp_key = self::$uvs_voice_services_access_keys['value']['g_stt_key'];
+            
+            $uvs_stt_language_context['gcp']['endPoint'] = 'https://speech.googleapis.com/v1/speech:recognize';
+            $uvs_stt_language_context['gcp']['langCode'] = $uvs_gcp_lang_code;
+            $uvs_stt_language_context['gcp']['key'] = $uvs_gcp_key;
+            $uvs_stt_language_context['gcp']['qs']['key'] = '?key=';
+        }
+
         wp_localize_script( 'uvs.text-library', 'uvsSelectedLanguage', self::$uvs_selected_language);
+        wp_localize_script( 'uvs.text-library', '_uvsSttLanguageContext', $uvs_stt_language_context);
+        wp_localize_script( 'uvs.text-library', 'uvsIsttT', self::$uvs_voice_services_access_keys['value']['ibm_stt_token']);
+        wp_localize_script( 'uvs.text-library', '_uvsTextPhrases', UvsLanguage::$textual_phrases[self::$uvs_selected_language]);
 
-        // Enqueue JS: uvs.speech-handler.js
-        wp_enqueue_script(
-            'uvs.speech-handler',
-            $this->get_url() . 'js/uvs.speech-handler'.self::$uvs_file_type.'.js',
-            array(),
-            filemtime(self::$plugin_directory_path.'js/uvs.speech-handler'.self::$uvs_file_type.'.js'),
-            true
-        );
+        wp_localize_script( 'uvs.text-library', 'uvsImagesPath', self::$uvs_url . 'images/');
+        wp_localize_script( 'uvs.text-library', '_uvsPath', UVS_PLUGIN['ABS_URL']);
 
-        // Make images path available to 'uvs.speech-handler.js'
-        wp_localize_script( 'uvs.speech-handler', 'uvsImagesPath', self::$uvs_url . 'images/');
-
-        // Make ajax obj available to 'uvs.speech-handler.js'
         $count_nonce = wp_create_nonce( 'service_call_count' );
+        $uvs_keys_refresh_nonce = wp_create_nonce( 'keys_refresh' );
 
-        wp_localize_script( 'uvs.speech-handler', 'uvsAjaxObj', array(
-            'ajax_url' => admin_url( 'admin-ajax.php' ),
-            'nonce'    => $count_nonce,
+        wp_localize_script( 'uvs.text-library', 'uvsAjaxObj', array(
+            'ajax_url'   => admin_url( 'admin-ajax.php' ),
+            'nonce'      => $count_nonce,
+            'keys_nonce' => $uvs_keys_refresh_nonce
         ));
 
-        // Make host name available to 'uvs.speech-handler.js'
         $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
         $domainName = $_SERVER['SERVER_NAME'];
-        wp_localize_script( 'uvs.speech-handler', 'uvsCurrentHostName', $protocol.$domainName);
+        wp_localize_script( 'uvs.text-library', 'uvsCurrentHostName', $protocol.$domainName);
 
-        // Enqueue JS: uvs.audio-input-handler.js
-        wp_enqueue_script(
-            'uvs.audio-input-handler',
-            $this->get_url() . 'js/uvs.audio-input-handler'.self::$uvs_file_type.'.js',
-            array(),
-            filemtime(self::$plugin_directory_path.'js/uvs.audio-input-handler'.self::$uvs_file_type.'.js'),
-            true
-        );
+        wp_localize_script( 'uvs.text-library', 'uvsWorkerPath', $this->get_url(). 'js/recorderjs/uvs.audio-recorder-worker'.self::$uvs_file_type.'.js');
 
-        // Making API meta data broadcasted in JS file(s)
-        self::broadcast_api_meta_data();
-
-        // Enqueue JS: uvs.audio-recorder.js
-        wp_enqueue_script(
-            'uvs.audio-recorder',
-            $this->get_url() . 'js/recorderjs/uvs.audio-recorder'.self::$uvs_file_type.'.js',
-            array(),
-            filemtime(self::$plugin_directory_path.'js/recorderjs/uvs.audio-recorder'.self::$uvs_file_type.'.js'),
-            true
-        );
-
-        // Make worker path available to 'uvs.audio-recorder.js'
-        wp_localize_script( 'uvs.audio-recorder', 'uvsWorkerPath', $this->get_url(). 'js/recorderjs/uvs.audio-recorder-worker'.self::$uvs_file_type.'.js');
-
-        // Enqueue JS: universal-voice-search.js
-        wp_enqueue_script(
-            'universal-voice-search',
-            $this->get_url() . 'js/universal-voice-search'.self::$uvs_file_type.'.js',
-            array(),
-            filemtime(self::$plugin_directory_path.'js/universal-voice-search'.self::$uvs_file_type.'.js'),
-            true
-        );
-
-        // Make floating mic status available to 'universal-voice-search.js'
         $uvs_floating_mic = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['floating_mic'], null);
         $uvs_floating_mic = self::uvs_sanitize_variable_for_local_script($uvs_floating_mic);
-        wp_localize_script( 'universal-voice-search', 'uvsFloatingMic', $uvs_floating_mic);
+        wp_localize_script( 'uvs.text-library', 'uvsFloatingMic', $uvs_floating_mic);
+        wp_localize_script( 'uvs.text-library', 'uvsSelectedMicPosition', self::$uvs_floating_mic_position);
 
-        // Make selected Mic Position available to 'voice-forms.js'
-        wp_localize_script( 'universal-voice-search', 'uvsSelectedMicPosition', self::$uvs_floating_mic_position);
-
-        // Make button message and talk message available to 'universal-voice-search.js'
-        wp_localize_script( 'universal-voice-search', 'universal_voice_search', array(
+        wp_localize_script( 'uvs.text-library', 'universal_voice_search', array(
             'button_message' => __( 'Speech Input', 'universal-voice-search' ),
             'talk_message'   => __( 'Start Talking…', 'universal-voice-search' ),
         ));
 
-        // Enqueue CSS: universal-voice-search.css
-        wp_enqueue_style(
-            'universal-voice-search',
-            $this->get_url() . 'css/universal-voice-search'.self::$uvs_file_type.'.css',
-            array(),
-            filemtime(self::$plugin_directory_path.'css/universal-voice-search'.self::$uvs_file_type.'.css'),
-            'screen'
-        );
-
-        // Get auto timeout value from Database
         $uvs_mic_listening_timeout = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['mic_listening_timeout'], null);
         $uvs_mic_listening_timeout = self::uvs_sanitize_variable_for_local_script($uvs_mic_listening_timeout);
 
@@ -340,28 +464,73 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
             $uvs_mic_listening_timeout = '8';
         }
 
-        // Make mic auto timeout value and images path available to 'universal-voice-search.js'
-        wp_localize_script( 'universal-voice-search', 'uvsMicListenTimeoutDuration', $uvs_mic_listening_timeout);
-        wp_localize_script( 'universal-voice-search', 'uvsImagesPath', self::$uvs_url . 'images/');
-
-        // Make 'X API Key' available to 'uvs.speech-handler.js', 'uvs.audio-input-handler.js' and 'universal-voice-search.js'
-        wp_localize_script( 'uvs.speech-handler', 'uvsXApiKey', self::$uvs_api_access_key);
-        wp_localize_script( 'uvs.audio-input-handler', 'uvsXApiKey', self::$uvs_api_access_key);
-        wp_localize_script( 'universal-voice-search', 'uvsXApiKey', self::$uvs_api_access_key);
+        wp_localize_script( 'uvs.text-library', 'uvsMicListenTimeoutDuration', $uvs_mic_listening_timeout);
+        wp_localize_script( 'uvs.text-library', 'uvsXApiKey', self::$uvs_api_access_key);
 
         $uvs_current_value = get_option('uvs_current_value', "0");
         $uvs_last_value = get_option('uvs_last_value', "0");
         $uvs_last_value_updated_at = get_option('uvs_last_value_updated_at', null);
         $uvs_last_value_updated_at = self::uvs_sanitize_variable_for_local_script($uvs_last_value_updated_at);
 
-        // Make 'Service logs' available to 'uvs.speech-handler.js'
         $uvs_service_logs = array(
             'updatedAt' => $uvs_last_value_updated_at,
             'currentValue' => $uvs_current_value,
             'lastValue' => $uvs_last_value,
         );
 
-        wp_localize_script( 'uvs.speech-handler', 'uvsServiceLogs', $uvs_service_logs);
+        wp_localize_script( 'uvs.text-library', 'uvsServiceLogs', $uvs_service_logs);
+
+        //################################################################################
+        //
+        // Enqueue 'uvs.speech-handler' javasctipt file to load at front end
+        //
+        //################################################################################
+        wp_enqueue_script(
+            'uvs.speech-handler',
+            self::uvs_get_file_meta_data('url', 'js/uvs.speech-handler', 'js'),
+            array(),
+            self::uvs_get_file_meta_data('timestamp', 'js/uvs.speech-handler', 'js'),
+            true
+        );
+
+        //################################################################################
+        //
+        // Enqueue 'uvs.audio-input-handler' javasctipt file to load at front end
+        //
+        //################################################################################
+        wp_enqueue_script(
+            'uvs.audio-input-handler',
+            self::uvs_get_file_meta_data('url', 'js/uvs.audio-input-handler', 'js'),
+            array(),
+            self::uvs_get_file_meta_data('timestamp', 'js/uvs.audio-input-handler', 'js'),
+            true
+        );
+
+        //################################################################################
+        //
+        // Enqueue 'vdn.audio-recorder' javasctipt file to load at front end
+        //
+        //################################################################################
+        wp_enqueue_script(
+            'uvs.audio-recorder',
+            self::uvs_get_file_meta_data('url', 'js/recorderjs/uvs.audio-recorder', 'js'),
+            array(),
+            self::uvs_get_file_meta_data('timestamp', 'js/recorderjs/uvs.audio-recorder', 'js'),
+            true
+        );
+
+        //################################################################################
+        //
+        // Enqueue 'universal-voice-search' javasctipt file to load at front end
+        //
+        //################################################################################
+        wp_enqueue_script(
+            'universal-voice-search',
+            self::uvs_get_file_meta_data('url', 'js/universal-voice-search', 'js'),
+            array(),
+            self::uvs_get_file_meta_data('timestamp', 'js/universal-voice-search', 'js'),
+            true
+        );
     }
 
     /**
@@ -577,12 +746,10 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
 
                 // Detect site language and set the plugin language
                 $uvs_site_language_code = get_locale();
+                $uvs_site_language_code = str_replace('_', '-', $uvs_site_language_code);
 
-                if (!empty($uvs_site_language_code) && array_key_exists($uvs_site_language_code, self::$uvs_auto_detect_lang_map)) {
-                    update_option(
-                        Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'],
-                        self::$uvs_auto_detect_lang_map[$uvs_site_language_code]
-                    );
+                if (!empty($uvs_site_language_code) && array_key_exists($uvs_site_language_code, UvsLanguage::get_all_languages())) {
+                    update_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'],$uvs_site_language_code);
                 }
 
                 // Generate UUID and store in DB
@@ -622,6 +789,121 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
             // Do nothing for now               
         }
     }
+
+    /**
+     * Method as HTTP request handler to obtain refreshed voice services token and keys
+     *
+     * @return JSON $uvs_refreshed_keys Containing IBM Watson STT token for now.
+     *
+     */
+    public function uvs_refresh_access_keys()
+    {
+        check_ajax_referer('keys_refresh');
+
+        self::uvs_synch_voice_access_keys(true);
+
+        $uvs_refreshed_keys = array(
+            'token' => self::$uvs_voice_services_access_keys['value']['ibm_stt_token'],
+            'gStt' => self::$uvs_voice_services_access_keys['value']['g_stt_key']
+        );
+
+        wp_send_json($uvs_refreshed_keys);
+    }
+
+    /**
+     * Static method to obtain access keys for Google STT & TTS and IBN Watson token
+     *
+     * @param boolean $forced_synch To by-pass validation to obtain token and keys from API
+     *
+     */
+    public static function uvs_synch_voice_access_keys($forced_synch = false)
+    {
+        try {
+            $uvs_do_synch = false;
+
+            $uvs_ibm_stt_token = self::$uvs_voice_services_access_keys['value']['ibm_stt_token'];
+            $uvs_g_stt_key     = self::$uvs_voice_services_access_keys['value']['g_stt_key'];
+            $uvs_g_tts_key     = self::$uvs_voice_services_access_keys['value']['g_tts_key'];
+            $uvs_synched_at    = self::$uvs_voice_services_access_keys['value']['synched_at'];
+
+            if (
+                empty($uvs_ibm_stt_token) || 
+                empty($uvs_g_stt_key) || 
+                empty($uvs_g_tts_key) || 
+                empty($uvs_synched_at) ||
+                $forced_synch === true
+            ) {
+                $uvs_do_synch = true;
+            }
+
+            if ( !!$uvs_synched_at && $uvs_do_synch === false ) {
+                $uvs_synched_at_threshold = $uvs_synched_at + (60 * 60 * 6);
+                $uvs_current_time = time();
+
+                if ($uvs_current_time > $uvs_synched_at_threshold) {
+                    $uvs_do_synch = true;
+                }
+            }
+
+            if ($uvs_do_synch === false ) return;
+
+            $uvs_args = array(
+                'timeout' => '90',
+                'headers' => array(
+                    'Content-Type' => 'application/json',
+                    'x-api-key'    => self::$uvs_api_access_key
+                )
+            );
+
+            $uvs_response = wp_remote_get(self::$uvs_voice_services_access_keys['api_url'], $uvs_args);
+
+            // Check the response code
+            $response_code = wp_remote_retrieve_response_code( $uvs_response );
+
+            if ($response_code == 200) {
+                $response_body = wp_remote_retrieve_body($uvs_response);
+                $uvs_result = @json_decode($response_body, true);
+
+                $uvs_ibm_stt_token = array_key_exists('token',$uvs_result) ? $uvs_result['token'] : null;
+                $uvs_google_stt_key = array_key_exists('gSTT',$uvs_result) ? $uvs_result['gSTT'] : null;
+                $uvs_google_tts_key = array_key_exists('TTS',$uvs_result) ? $uvs_result['TTS'] : null;
+
+                /**
+                 * Deliberate separation of if blocks, do not merge them for optimization as 
+                 * it would ruin the flexibility and independency of response values (none of them depend on each other anyway).
+                 *
+                 */
+                $uvs_synchable_local_keys = 0;
+
+                if (!!$uvs_ibm_stt_token) {
+                    self::$uvs_voice_services_access_keys['value']['ibm_stt_token'] = $uvs_ibm_stt_token;
+                    $uvs_synchable_local_keys += 1; 
+                }
+
+                if (!!$uvs_google_stt_key) {
+                    self::$uvs_voice_services_access_keys['value']['g_stt_key'] = $uvs_google_stt_key;
+                    $uvs_synchable_local_keys += 1;
+                }
+
+                if (!!$uvs_google_tts_key) {
+                    self::$uvs_voice_services_access_keys['value']['g_tts_key'] = $uvs_google_tts_key;
+                    $uvs_synchable_local_keys += 1;
+                }
+
+                if ($uvs_synchable_local_keys > 0) {
+                    self::$uvs_voice_services_access_keys['value']['synched_at'] = time();
+                    update_option(self::$uvs_voice_services_access_keys['db_col_name'], self::$uvs_voice_services_access_keys['value']);  
+                }
+            }
+        } catch(\Exception $ex) {
+            // Nullify keys
+            self::$uvs_voice_services_access_keys['value']['ibm_stt_token'] = null;
+            self::$uvs_voice_services_access_keys['value']['g_stt_key'] = null;
+            self::$uvs_voice_services_access_keys['value']['g_tts_key'] = null;
+            self::$uvs_voice_services_access_keys['value']['synched_at'] = null;
+        }
+    }
+
 }
 
 

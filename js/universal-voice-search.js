@@ -244,7 +244,7 @@
             var final_transcript = "";
             var ignore_onend;
 
-            if ('webkitSpeechRecognition' in window) {
+            if ('webkitSpeechRecognition' in window && uvsSttLanguageContext['ibm']['stt'] === false) {
                 var recognition = new webkitSpeechRecognition();
                 recognition.continuous = true;
                 recognition.interimResults = true;
@@ -259,8 +259,12 @@
                     recognizing = false;
 
                     if (event.error == 'no-speech') {
-                        inputEl.placeholder = uvsAlternativeResponse['notAudible'];
-                        tts(uvsAlternativeResponse['notAudible'], function(){});
+                        inputEl.placeholder = uvsMessages['unableToHear'];
+
+                        // Play 'notAudible' playback
+                        uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                        uvsAudioPlayer.play();
+
                         ignore_onend = true;
                     }
                     if (event.error == 'audio-capture') {
@@ -286,11 +290,10 @@
                     if (typeof(finalTranscript) != 'undefined' && finalTranscript.length != 0) {
                         inputEl.value = final_transcript;
 
-                        tts(uvsAlternativeResponse['basic'], function () {
-                            speechInputWrapper.submit();
-                        });
+                        // Play 'basic' playback
+                        uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function () { speechInputWrapper.submit(); });
+                        uvsAudioPlayer.play();
                     } else {
-                        // tts(uvsAlternativeResponse['notAudible'], function(){});
                         inputEl.placeholder = uvsMessages['ask'];
                     }
                 };
@@ -308,7 +311,11 @@
                         recognition.onend = null;
                         recognition.stop();
                         inputEl.placeholder = uvsMessages['unableToHear'];
-                        tts(uvsAlternativeResponse['micConnect'], function () { });
+
+                        // Play 'micConnect' playback
+                        uvsAudioPlayer.configure(uvsAlternativeResponse['micConnect']);
+                        uvsAudioPlayer.play();
+                        
                         return;
                     }
 
@@ -355,6 +362,11 @@
                     }
 
                     if (recognizing) {
+                        // Stop ongoing playback if nay
+                        if (uvsAudioPlayer.isPlaying()) {
+                            uvsAudioPlayer.stop();
+                        }
+                        
                         if (isAndroid == false) {
                             processEnd();
                             recognition.stop();
@@ -362,10 +374,15 @@
                     } else {
                         micBtn.classList.add('listening');
                         event.preventDefault();
-                        tts_stop();
+
+                        // Stop ongoing playback if nay
+                        if (uvsAudioPlayer.isPlaying()) {
+                            uvsAudioPlayer.stop();
+                        }
+
                         inputEl.value = finalTranscript = '';
                         recognizing = true;
-                        recognition.lang = uvsSelectedLang;
+                        recognition.lang = !!uvsSttLanguageContext['gcp']['stt'] ? uvsSttLanguageContext['gcp']['langCode'] : 'en-US';;
                         recognition.start();
                         ignore_onend = false;
                     }
@@ -393,7 +410,10 @@
                     function listenEvent() {
                         // If API system key is unavailable then acknowledge service unavailability and stop voice navigation.
                         if (!(typeof (uvsXApiKey) != 'undefined' && uvsXApiKey !== null)) {
-                            tts(uvsAlternativeResponse['unavailable'], function () { });
+                            // Play 'unavailable' playback
+                            uvsAudioPlayer.configure(uvsAlternativeResponse['unavailable']);
+                            uvsAudioPlayer.play();
+                            
                             return false;
                         }
 
@@ -431,14 +451,19 @@
                             // Stop access to audio resource
                             uvsStopAudio();
 
+                            // Stop ongoing playback if nay
+                            if (uvsAudioPlayer.isPlaying()) {
+                                uvsAudioPlayer.stop();
+                            }
+
                             //replace recording with mic icon
                             micBtn.classList.remove('listening');
 
                             micBtn.style.setProperty("color", "white");
                             inputEl.placeholder = uvsMessages['transcribeText'];
 
-                            tts("", function () {
-                                uvsAudioRecorder.getBuffers(function (buffers) {
+                            uvsAudioRecorder.getBuffers(function (buffers) {
+                                if (!!uvsSttLanguageContext['ibm']['stt']) {
                                     uvsAudioRecorder.exportWAV(function (blob) {
                                         uvsRecIndex++;
 
@@ -446,25 +471,67 @@
                                             if (typeof(request) != 'undefined' && request.length != 0) {
                                                 inputEl.value = request;
 
-                                                tts(uvsAlternativeResponse['basic'], function(){
-                                                    speechInputWrapper.submit();
+                                                // Play 'basic' playback
+                                                uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
+                                                    speechInputWrapper.submit(); 
                                                 });
+                                                
+                                                uvsAudioPlayer.play();
                                             } else {
-                                                tts(uvsAlternativeResponse['notAudible'], function(){});
+                                                // Play 'unavailable' playback
+                                                uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                                uvsAudioPlayer.play();
+
                                                 inputEl.placeholder = uvsMessages['ask'];
                                             }
                                         });
                                     });
-                                });
-                            });
+                                } else if (!!uvsSttLanguageContext['gcp']['stt']) {
+                                    uvsAudioRecorder.exportMonoWAV(function(blob){
+                                        uvsAudioRecorder.convertBlobToBase64(blob).then(function(resultedBase64){
+                                            uvsGcpStt(resultedBase64).then(function(transcriptResult){
+                                                inputEl.value = transcriptResult;
 
+                                                // Play 'basic' playback
+                                                uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
+                                                    speechInputWrapper.submit();
+                                                });
+                                                uvsAudioPlayer.play();
+                                            }).catch(function(error) {
+                                                // Play 'notAudible' playback
+                                                uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                                uvsAudioPlayer.play();
+
+                                                inputEl.placeholder = uvsMessages['ask'];
+                                            })
+                                        }).catch(function(error){
+                                            // Play 'notAudible' playback
+                                            uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                            uvsAudioPlayer.play();
+
+                                            inputEl.placeholder = uvsMessages['ask'];
+                                        });
+                                    });
+                                } else {
+                                    // Play 'notAudible' playback
+                                    uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                    uvsAudioPlayer.play();
+
+                                    inputEl.placeholder = uvsMessages['ask'];
+                                }
+                            });
+                            
                             recognizing = false;
                             return;
                         } else {// User started recording by clicking mic
                             micBtn.classList.add('listening');
                             event.preventDefault();
 
-                            tts_stop();
+                            // Stop ongoing playback if nay
+                            if (uvsAudioPlayer.isPlaying()) {
+                                uvsAudioPlayer.stop();
+                            }
+
                             inputEl.value = finalTranscript = '';
 
                             recognizing = true;
@@ -610,7 +677,7 @@
         let widget_final_transcript = "";
         let widget_ignore_onend;
 
-        if ('webkitSpeechRecognition' in window) {
+        if ('webkitSpeechRecognition' in window && uvsSttLanguageContext['ibm']['stt'] === false) {
             let widgetRecognition = new webkitSpeechRecognition();
             widgetRecognition.continuous = true;
             widgetRecognition.interimResults = true;
@@ -624,9 +691,12 @@
                 widgetRecognizing = false;
 
                 if (event.error == 'no-speech') {
-                    tts(uvsAlternativeResponse['notAudible'], function(){});
+                    // Play feature unavailable playback
+                    uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                    uvsAudioPlayer.play();
+
                     widget_ignore_onend = true;
-                    uvsWidgetSearch.placeholder = uvsAlternativeResponse['notAudible'];
+                    uvsWidgetSearch.placeholder = uvsMessages['unableToHear'];
                 }
 
                 if (event.error == 'audio-capture') {
@@ -650,12 +720,17 @@
                 
                 if (typeof(widgetFinalTranscript) != 'undefined' && widgetFinalTranscript.length != 0) {
                     uvsWidgetSearch.value = widgetFinalTranscript;
-                    
-                    tts(uvsAlternativeResponse['basic'], function () {
+
+                    // Play 'basic' playback
+                    uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
                         uvsWidgetForm.submit();
                     });
+                    uvsAudioPlayer.play();
                 } else {
-                    tts(uvsAlternativeResponse['notAudible'], function(){});
+                    // Play 'notAudible' playback
+                    uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                    uvsAudioPlayer.play();
+
                     uvsWidgetSearch.placeholder = uvsMessages['ask'];
                 }
 
@@ -672,7 +747,11 @@
                     widgetRecognition.onend = null;
                     widgetRecognition.stop();
                     uvsWidgetSearch.placeholder = uvsMessages['unableToHear'];
-                    tts(uvsAlternativeResponse['micConnect'], function () { });
+
+                    // Play 'micConnect' playback
+                    uvsAudioPlayer.configure(uvsAlternativeResponse['micConnect']);
+                    uvsAudioPlayer.play();
+
                     return;
                 }
 
@@ -723,6 +802,11 @@
                 }
 
                 if (widgetRecognizing) {
+                    // Stop ongoing playback if nay
+                    if (uvsAudioPlayer.isPlaying()) {
+                        uvsAudioPlayer.stop();
+                    }
+
                     if (isAndroid == false) {
                         widgetProcessEnd();
                         widgetRecognition.stop();
@@ -730,10 +814,15 @@
                 } else {
                     uvsWidgetMic.classList.add('listening');
                     event.preventDefault();
-                    tts_stop();
+
+                    // Stop ongoing playback if nay
+                    if (uvsAudioPlayer.isPlaying()) {
+                        uvsAudioPlayer.stop();
+                    }
+
                     widgetFinalTranscript = '';
                     widgetRecognizing = true;
-                    widgetRecognition.lang = uvsSelectedLang;
+                    widgetRecognition.lang = !!uvsSttLanguageContext['gcp']['stt'] ? uvsSttLanguageContext['gcp']['langCode'] : 'en-US';
                     widgetRecognition.start();
                     widget_ignore_onend = false;
                 }
@@ -761,7 +850,10 @@
                 function widgetListenEvent() {
                     // If API system key is unavailable then acknowledge service unavailability and stop voice navigation.
                     if (!(typeof (uvsXApiKey) != 'undefined' && uvsXApiKey !== null)) {
-                        tts(uvsAlternativeResponse['unavailable'], function () { });
+                        // Play 'unavailable' playback
+                        uvsAudioPlayer.configure(uvsAlternativeResponse['unavailable']);
+                        uvsAudioPlayer.play();
+
                         return false;
                     }
 
@@ -800,13 +892,18 @@
                         // Stop access to audio resource
                         uvsStopAudio();
 
+                        // Stop ongoing playback if nay
+                        if (uvsAudioPlayer.isPlaying()) {
+                            uvsAudioPlayer.stop();
+                        }
+
                         //replace recording with mic icon
                         uvsWidgetMic.classList.remove('listening');
 
                         uvsWidgetSearch.placeholder = uvsMessages['transcribeText'];
-
-                        tts("", function () {
-                            uvsAudioRecorder.getBuffers(function (buffers) {
+                        
+                        uvsAudioRecorder.getBuffers(function (buffers) {
+                            if (!!uvsSttLanguageContext['ibm']['stt']) {
                                 uvsAudioRecorder.exportWAV(function (blob) {
                                     uvsRecIndex++;
                                 
@@ -814,16 +911,53 @@
                                         if (typeof(request) != 'undefined' && request.length != 0) {
                                             uvsWidgetSearch.value = request;
 
-                                            tts(uvsAlternativeResponse['basic'], function(){
+                                            // Play 'basic' playback
+                                            uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
                                                 uvsWidgetForm.submit();
                                             });
+                                            uvsAudioPlayer.play();                                            
                                         } else {
-                                            tts(uvsAlternativeResponse['notAudible'], function(){});
+                                            // Play 'notAudible' playback
+                                            uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                            uvsAudioPlayer.play();
+
                                             uvsWidgetSearch.placeholder = uvsMessages['ask'];
                                         }
                                     });
                                 });
-                            });
+                            } else if (!!uvsSttLanguageContext['gcp']['stt']) {
+                                uvsAudioRecorder.exportMonoWAV(function(blob){
+                                    uvsAudioRecorder.convertBlobToBase64(blob).then(function(resultedBase64){
+                                        uvsGcpStt(resultedBase64).then(function(transcriptResult){
+                                            uvsWidgetSearch.value = transcriptResult;
+
+                                            // Play 'basic' playback
+                                            uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
+                                                uvsWidgetForm.submit();
+                                            });
+                                            uvsAudioPlayer.play();
+                                        }).catch(function(error) {
+                                            // Play 'notAudible' playback
+                                            uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                            uvsAudioPlayer.play();
+
+                                            uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                                        })
+                                    }).catch(function(error){
+                                        // Play 'notAudible' playback
+                                        uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                        uvsAudioPlayer.play();
+
+                                        uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                                    });
+                                });
+                            } else {
+                                // Play 'notAudible' playback
+                                uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                uvsAudioPlayer.play();
+
+                                uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                            }
                         });
 
                         widgetRecognizing = false;
@@ -832,7 +966,11 @@
                         uvsWidgetMic.classList.add('listening');
                         event.preventDefault();
 
-                        tts_stop();
+                        // Stop ongoing playback if nay
+                        if (uvsAudioPlayer.isPlaying()) {
+                            uvsAudioPlayer.stop();
+                        }
+
                         widgetFinalTranscript = '';
 
                         widgetRecognizing = true;

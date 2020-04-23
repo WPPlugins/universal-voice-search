@@ -4,7 +4,7 @@ Tags:              voice search, iOS voice search, Microsoft Edge voice search, 
 Requires at least: 2.6  
 Tested up to:      5.3.2  
 Requires PHP:      5.3
-Stable tag:        1.1.4 
+Stable tag:        2.0.0 
 License:           GPLv2 or later  
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -25,9 +25,9 @@ Simply go to (https://speak2web.com/plugin) and select your plan.
 
 
 == Supported Languages ==
-This plugin support multiple languges. 
+This plugin supports 130 different languges. 
 PLEASE MAKE SURE TO SELECT the languge that matches your web page.
-Languages:
+Example languages supported:
 *   English
 *   German
 *   Portuguese
@@ -36,6 +36,14 @@ Languages:
 *   Japanese
 *   Korean
 *   Spanish
+*   Arabic
+*   Danish
+*   Dutch
+*   Norwegian
+*   Hindi
+*   Polish
+*   Russian
+*   and many more
 
 
 == Installation ==
@@ -190,3 +198,7 @@ personally, identifiable data. The transcript remains anonymous in the logs and 
 
 = 1.1.4 =
 * Auto detect language settings and default search languge to page settings
+
+= 2.0.0 =
+* Addes support for 130 languages
+* Added high quality voice audio response

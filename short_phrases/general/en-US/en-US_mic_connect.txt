@@ -1,0 +1,3 @@
+en-US : I am sorry but I am unable to access your microphone, Please connect a microphone or you can also type your question if needed
+en-US : I am sorry but I am unable to access your microphone, Please connect a microphone or you can also type your question if needed
+Language Code used for TTS: en-US

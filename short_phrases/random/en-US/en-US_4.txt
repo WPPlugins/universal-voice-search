@@ -1,0 +1,3 @@
+en-US : You seem to work too hard, Get your self a coffee and I will find it up for you
+en-US : You seem to work too hard, Get your self a coffee and I will find it up for you
+Language Code used for TTS: en-US

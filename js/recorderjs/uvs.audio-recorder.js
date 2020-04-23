@@ -180,6 +180,36 @@
             });
         }
 
+        this.convertBlobToBase64 = function(blobObj) {
+            return new Promise(function(resolve, reject){
+                if (!(typeof blobObj != 'undefined' && !!blobObj && blobObj instanceof Blob)) {
+                    reject(null);
+                    return;
+                }
+
+                let reader = new FileReader();
+                reader.readAsDataURL(blobObj); 
+                
+                reader.onload = function() {
+                    let base64data = reader.result;
+
+                    if (typeof base64data != 'undefined' && !!base64data && base64data.indexOf(',') !== -1) {
+                        resolve(base64data.split(',')[1]);
+                    } else {
+                        reject(null);
+                    }
+                }
+
+                reader.onerror = function(event) {
+                    reader.abort();
+                };
+
+                reader.onabort = function() {
+                    reject(null);
+                }
+            });
+        }
+
         worker.onmessage = function (e) {
             var blob = e.data;
             currCallback(blob);

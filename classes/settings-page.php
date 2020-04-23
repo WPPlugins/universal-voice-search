@@ -14,9 +14,10 @@ class Universal_Voice_Search_Settings_Page
 
     private $uvs_license_key           = '';
     private $uvs_mic_listening_timeout = null;
-    private $uvs_selected_language     = 'English';
+    private $uvs_selected_language     = 'en-US';
     private $uvs_floating_mic          = null;
     private $uvs_floating_mic_position = 'Middle Right';
+    private $uvs_all_languages = array();
 
     /**
      * Start up
@@ -26,9 +27,194 @@ class Universal_Voice_Search_Settings_Page
         add_action( 'admin_menu', array( $this, 'uvs_add_plugin_page' ) );
         add_action( 'admin_init', array( $this, 'uvs_page_init' ) );
 
+        //### THIS FILTERS HOOK INTO A PROCESS BEFORE OPTION GETTING STORED TO DB
+        // Register filters for basic config options
+        foreach (self::BASIC_CONFIG_OPTION_NAMES as $key => $option) {
+            add_filter( 'pre_update_option_'.$option, array($this, 'uvs_pre_update_basic_config'), 10, 3 );
+        }
+
         // Register callback to hook into post create and update (License key) option action
         add_action( 'add_option_'.self::BASIC_CONFIG_OPTION_NAMES['license_key'], array( $this, 'uvs_post_adding_license_key'), 10, 2 );
         add_action( 'update_option_'.self::BASIC_CONFIG_OPTION_NAMES['license_key'], array( $this, 'uvs_post_update_license_key'), 10, 2 );
+    }
+
+    /**
+     * Static method to get timestamp from and set timestamp to DB (Timestamp of setting option update)
+     *
+     * @param $action - string : 'get' or 'set'
+     * 
+     * $returns $uvs_modified_timestamp - string : Time as a Unix timestamp
+     */
+    public static function uvs_settings_modified_timestamp($action = null)
+    {
+        $uvs_modified_timestamp = null;
+
+        try {
+            if (empty($action)) return $uvs_modified_timestamp;
+
+            if ($action == 'get') {
+                $uvs_modified_timestamp = get_option('uvs_settings_updated_timestamp', null);
+            } else if ($action == 'set') {
+                $vdn_timestamp = time();
+                update_option('uvs_settings_updated_timestamp', $vdn_timestamp);
+                $uvs_modified_timestamp = $vdn_timestamp;
+            }
+        } catch (\Exception $ex) {
+            $uvs_modified_timestamp = null;
+        }
+
+        return $uvs_modified_timestamp;
+    }
+
+    /**
+     * Method as callback to handle basic config options data before storing to DB
+     *
+     * @param $old_value - string : Existing Option value from database
+     * @param $new_value - string : New Option value to be stored in database
+     * @param $option_name - string : Name of the option
+     */
+    public function uvs_pre_update_basic_config($new_value, $old_value, $option_name) {
+        /**
+         * Comparing two string values to check if option data modified.
+         *
+         * Preserve settings updated timestamp 
+         */
+        if ($old_value != $new_value) {
+            $uvs_setting_update_ts = self::uvs_settings_modified_timestamp('set');
+            unset($uvs_setting_update_ts);
+
+            if ($option_name == self::BASIC_CONFIG_OPTION_NAMES['selected_language']) {
+                self::uvs_inject_short_audio_phrases(trim($new_value));
+            }
+        }
+
+        return $new_value;
+    }
+
+    /**
+     * Static method to fetch short audio phrases from 'speak2web.com' and create local audio file for it.
+     *
+     * @param String  $uvs_lang_code  Language code (eg: en-US)
+     *
+     */
+    public static function uvs_inject_short_audio_phrases($uvs_lang_code)
+    {
+        $uvs_lang_file_path = $uvs_lang_code.'/'.$uvs_lang_code;
+        $uvs_general = UVS_PLUGIN['ABS_PATH'].UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['general'];
+        $uvs_random = UVS_PLUGIN['ABS_PATH'].UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['random'];
+
+        $uvs_general_lang_mismatch = false;
+
+        if (file_exists($uvs_general.$uvs_lang_code) && file_exists($uvs_general.$uvs_lang_code.'/lang_mismatch.txt')) {
+            unlink($uvs_general.$uvs_lang_code.'/lang_mismatch.txt');
+            $uvs_general_lang_mismatch = true;
+        }
+
+        // Check folder exist with language name in 'general' folder
+        if (!file_exists($uvs_general.$uvs_lang_code) || $uvs_general_lang_mismatch === true) {
+            // Create 'general' folder
+            if (!file_exists($uvs_general.$uvs_lang_code)) {
+                $oldmask = umask(0);
+                mkdir($uvs_general.$uvs_lang_code, 0777);
+                umask($oldmask);
+            }
+
+            $uvs_general_file_names = array(
+                '_basic',
+                '_mic_connect',
+                '_not_audible',
+                '_unavailable'
+            );
+
+            $uvs_lang_mismatch = false;
+
+            for ($i = 0; $i < count($uvs_general_file_names); $i++) {
+                $uvs_file_name = $uvs_general_file_names[$i];
+                $uvs_file_data = file_get_contents('https://speak2web.com/'.UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['general'].$uvs_lang_file_path.$uvs_file_name.'.mp3');
+
+                if ($uvs_file_data !== false) {
+                    if (file_exists($uvs_general.$uvs_lang_file_path.$uvs_file_name.'.mp3')) {
+                        unlink($uvs_general.$uvs_lang_file_path.$uvs_file_name.'.mp3');
+                    }
+
+                    $uvs_local_file = fopen($uvs_general.$uvs_lang_file_path.$uvs_file_name.'.mp3', "w");
+
+                    if ($uvs_local_file) {
+                        // Write contents to the file
+                        fwrite($uvs_local_file, $uvs_file_data);
+
+                        // Close the file
+                        fclose($uvs_local_file);
+                    }
+                } else {
+                    $uvs_src_file = $uvs_general.'en-US/en-US'.$uvs_file_name.'.mp3';
+                    $uvs_dest_file = $uvs_general.$uvs_lang_file_path.$uvs_file_name.'.mp3';
+                    copy($uvs_src_file, $uvs_dest_file);
+
+                    if ($uvs_lang_mismatch !== true) {
+                        $uvs_lang_mismatch = true;
+                    }
+                }
+            }
+
+            if ($uvs_lang_mismatch === true) {
+                $uvs_lang_mismatch = false;
+                touch($uvs_general.$uvs_lang_code.'/lang_mismatch.txt');
+            }
+        }
+
+        $uvs_random_lang_mismatch = false;
+
+        if (file_exists($uvs_random.$uvs_lang_code) && file_exists($uvs_random.$uvs_lang_code.'/lang_mismatch.txt')) {
+            unlink($uvs_random.$uvs_lang_code.'/lang_mismatch.txt');
+            $uvs_random_lang_mismatch = true;
+        }
+
+        // Check folder exist with language name in 'random' folder
+        if (!file_exists($uvs_random.$uvs_lang_code) || $uvs_random_lang_mismatch === true) {
+            // Create 'random' folder
+            if (!file_exists($uvs_random.$uvs_lang_code)) {
+                $oldmask = umask(0);
+                mkdir($uvs_random.$uvs_lang_code, 0777);
+                umask($oldmask);
+            }
+
+            $uvs_lang_mismatch = false;
+
+            for ($j = 0; $j < 10; $j++) {
+                $uvs_file_name = '_'.$j;
+                $uvs_file_data = file_get_contents('https://speak2web.com/'.UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['random'].$uvs_lang_file_path.$uvs_file_name.'.mp3');
+
+                if ($uvs_file_data !== false) {
+                    if (file_exists($uvs_random.$uvs_lang_file_path.$uvs_file_name.'.mp3')) {
+                        unlink($uvs_random.$uvs_lang_file_path.$uvs_file_name.'.mp3');
+                    }
+
+                    $uvs_local_file = fopen($uvs_random.$uvs_lang_file_path.$uvs_file_name.'.mp3', "w");
+
+                    if ($uvs_local_file) {
+                        // Write contents to the file
+                        fwrite($uvs_local_file, $uvs_file_data);
+
+                        // Close the file
+                        fclose($uvs_local_file);
+                    }
+                } else {
+                    $uvs_src_file = $uvs_random.'en-US/en-US'.$uvs_file_name.'.mp3';
+                    $uvs_dest_file = $uvs_random.$uvs_lang_file_path.$uvs_file_name.'.mp3';
+                    copy($uvs_src_file, $uvs_dest_file);
+
+                    if ($uvs_lang_mismatch !== true) {
+                        $uvs_lang_mismatch = true;
+                    }
+                }
+            }
+
+            if ($uvs_lang_mismatch === true) {
+                $uvs_lang_mismatch = false;
+                touch($uvs_random.$uvs_lang_code.'/lang_mismatch.txt');
+            }
+        }
     }
 
     /**
@@ -37,10 +223,13 @@ class Universal_Voice_Search_Settings_Page
      * @param $option_name - string : Option name
      * @param $option_value - string : Option value
      */
-    public function uvs_post_adding_license_key( $option_name, $option_value)
+    public function uvs_post_adding_license_key($option_name, $option_value)
     {
         try {
             Universal_Voice_Search_Plugin::uvs_get_api_key_from_license_key(trim($option_value), true);
+            
+            $uvs_setting_update_ts = self::uvs_settings_modified_timestamp('set');
+            unset($uvs_setting_update_ts);
         } catch (\Exception $ex) {
             // Do nothing for now
         }
@@ -59,6 +248,9 @@ class Universal_Voice_Search_Settings_Page
             
             if ($old_value != trim($option_value)) {
                 Universal_Voice_Search_Plugin::uvs_get_api_key_from_license_key(trim($option_value), true);
+                
+                $uvs_setting_update_ts = self::uvs_settings_modified_timestamp('set');
+                unset($uvs_setting_update_ts);
             }
         } catch (\Exception $ex) {
             // Do nothing for now
@@ -106,7 +298,7 @@ class Universal_Voice_Search_Settings_Page
 
         // For language
         $this->uvs_selected_language = strip_tags(stripslashes(get_option( 
-            self::BASIC_CONFIG_OPTION_NAMES['selected_language'], 'English')));
+            self::BASIC_CONFIG_OPTION_NAMES['selected_language'], 'en-US')));
 
         // For floating mic
         $this->uvs_floating_mic = strip_tags(stripslashes(get_option(self::BASIC_CONFIG_OPTION_NAMES['floating_mic'], null)));
@@ -114,6 +306,9 @@ class Universal_Voice_Search_Settings_Page
         // For Mic Position
         $this->uvs_floating_mic_position = strip_tags(stripslashes(get_option( 
             self::BASIC_CONFIG_OPTION_NAMES['floating_mic_position'], 'Middle Right')));
+
+        $this->uvs_all_languages = UvsLanguage::get_all_languages();
+        $this->uvs_all_languages = isset($this->uvs_all_languages) ? $this->uvs_all_languages : array('en-US' => array(UvsLanguage::NAME => 'English (United States)', UvsLanguage::LANG_CODE => 'en-US'));
 ?>
         <div class="wrap">
             <div id="uvsavigationSettingsWrapper">
@@ -150,15 +345,16 @@ class Universal_Voice_Search_Settings_Page
                             <div class="uvs-basic-config-sub-row">
                                 <div><?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['selectLanguage']; ?>
                                     <select  id="uvsLanguage" class="uvs-language" name="<?php echo self:: BASIC_CONFIG_OPTION_NAMES['selected_language']; ?>">
-                                        <option value="English" <?php selected('English', $this->uvs_selected_language);?>>English(US)</option>
-                                        <option value="British English" <?php selected('British English', $this->uvs_selected_language);?> >British English</option>
-                                        <option value="German"  <?php selected('German', $this->uvs_selected_language);?> >German</option>
-                                        <option value="Portuguese"  <?php selected('Portuguese', $this->uvs_selected_language);?> >Portuguese</option>
-                                        <option value="Chinese"  <?php selected('Chinese', $this->uvs_selected_language);?> >Chinese</option>
-                                        <option value="French"  <?php selected('French', $this->uvs_selected_language);?> >French</option>
-                                        <option value="Japanese"  <?php selected('Japanese', $this->uvs_selected_language);?> >Japanese</option>
-                                        <option value="Korean"  <?php selected('Korean', $this->uvs_selected_language);?> >Korean</option>
-                                        <option value="Spanish"  <?php selected('Spanish', $this->uvs_selected_language);?> >Spanish</option>
+                                        <?php
+                                            foreach($this->uvs_all_languages as $langCode => $lang) {
+                                        ?>
+                                            <option
+                                                <?php selected($langCode, $this->uvs_selected_language);?>
+                                                value=<?php echo $langCode;?>><?php echo $lang[UvsLanguage::NAME];?>
+                                            </option>
+                                        <?php
+                                            }
+                                        ?>
                                     </select>
                                 </div>                            
                             </div>

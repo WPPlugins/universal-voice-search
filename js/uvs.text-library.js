@@ -8,228 +8,162 @@
 //******************************************************************************************************
 
 
-// Get selected language for plugin from plugin's settings/configurations
+//####################################
+// PLUGIN LANGUAGE
+//####################################
 var uvsTypeOfSelectedLanguage = (typeof(uvsSelectedLanguage) != 'undefined' && uvsSelectedLanguage !== null) ? uvsSelectedLanguage.trim() : 'English';
+var uvsSelectedLang = (typeof(uvsSelectedLanguage) != 'undefined' && uvsSelectedLanguage !== null) ? uvsSelectedLanguage.trim() : 'en-US';
 
-// English: Language param for speech/speaking
-var uvsSelectedLang = 'en-US';
-
-var uvsAlternativeResponse = '';
-
-var uvsMessages = '';
-var uvsWidgetMessages = { 'placeholder': '' };
-
-switch (uvsTypeOfSelectedLanguage.toLowerCase()) {
-    case 'german':
-        uvsSelectedLang = 'de-DE';
-
-        uvsAlternativeResponse = {
-            'basic'  : 'Lass mich danach suchen.', 
-            'randomLib' : [
-                "Eine Sekunde bitte.", 
-                "Ich bin dabei.", 
-                "Kein Problem.", 
-                "Einen Moment, ich brauche eine kurze Pause.", 
-                "Sie scheinen zu hart zu arbeiten. Holen Sie sich einen Kaffee, und ich werde es für Sie nachschlagen.", 
-                "Ich komme gleich.", 
-                "Ich werde mein Bestes geben", 
-                "Alles für dich. Ich werde gleich loslegen.", 
-                "Daran zu arbeiten. Einen Moment bitte.", 
-                "Beep - Beep - Beep, nur ein Scherz. Einen Moment bitte."
-            ],
-            'micConnect' : 'Es tut mir leid, aber ich kann nicht auf Ihr Mikrofon zugreifen. Bitte schließen Sie ein Mikrofon an oder geben Sie bei Bedarf Ihre Frage ein.',
-            'unavailable' : 'Die Sprachnavigation ist derzeit nicht verfügbar. Bitte versuchen Sie es nach einiger Zeit erneut.',
-            'notAudible': 'Ich kann dich nicht hören',
-            'simonShortIntro': "Hallo, ich heiße Simon. Ich bin Ihr virtueller Webassistent."
-        };
-
-        // German: Common messages/text 
-        uvsMessages = {
-            'micNotAccessible': 'Ich kann nicht auf das Mikrofon zugreifen.',
-            'browserDenyMicAccess': "Ihre Browsersicherheit erlaubt mir nicht, auf das Mikrofon zuzugreifen.",
-            'transcribeText': ' Transkribieren ....',
-            'unableToHear': 'Ich kann dich nicht hören.',
-            'ask': ' Sage es noch einmal ....',
-            'cantAccessMicrophone' : 'kann nicht auf das Mikrofon zugreifen',
-        }
-
-        uvsWidgetMessages.placeholder = 'Geben Sie eine Abfrage ein';
-        break;
-
-    case 'portuguese':
-        uvsSelectedLang = 'pt-BR';
-
-        uvsAlternativeResponse = {
-            'basic'  : '',
-            'randomLib' : ["","","", "","", "", "", "","",""],
-            'micConnect' : 'I am sorry but I am unable to access your microphone. Please connect a microphone or you can also type your question if needed.',
-            'unavailable' : 'Voice navigation is currently unavailable. Please try again after some time.',
-            'notAudible': 'I am unable to hear you',
-            'simonShortIntro': ""
-        };
-
-        uvsMessages = {    
-            'micNotAccessible': 'Não consigo acessar o microfone.',
-            'browserDenyMicAccess': "A segurança do seu navegador não me permite acessar o microfone.",
-            'transcribeText': ' Transcrição ....',
-            'unableToHear': 'Eu sou incapaz de ouvir você.',
-            'ask': ' Diga isso de novo ....',
-            'cantAccessMicrophone': 'não consigo acessar o microfone'
-        };
-
-        uvsWidgetMessages.placeholder = 'Digite uma consulta';
-        break;
-
-    case 'chinese':
-        uvsSelectedLang = 'zh-CN';
-
-        uvsAlternativeResponse = {
-            'basic'  : '',
-            'randomLib' : ["","","", "","", "", "", "","",""],
-            'micConnect' : 'I am sorry but I am unable to access your microphone. Please connect a microphone or you can also type your question if needed.',
-            'unavailable' : 'Voice navigation is currently unavailable. Please try again after some time.',
-            'notAudible': 'I am unable to hear you',
-            'simonShortIntro': ""
-        };
-
-        uvsMessages = {    
-            'micNotAccessible': '我无法使用麦克风。',
-            'browserDenyMicAccess': "您的浏览器安全性不允许我访问麦克风。",
-            'transcribeText': ' 抄写....',
-            'unableToHear': '我听不到您的声音。',
-            'ask': ' 再说一遍 ....',
-            'cantAccessMicrophone': '无法访问麦克风'
-        };
-
-        uvsWidgetMessages.placeholder = '输入查询';     
-        break;
-
-    case 'french':
-        uvsSelectedLang = 'fr-FR';
-
-        uvsAlternativeResponse = {
-            'basic'  : '',
-            'randomLib' : ["","","", "","", "", "", "","",""],
-            'micConnect' : 'I am sorry but I am unable to access your microphone. Please connect a microphone or you can also type your question if needed.',
-            'unavailable' : 'Voice navigation is currently unavailable. Please try again after some time.',
-            'notAudible': 'I am unable to hear you',
-            'simonShortIntro': ""
-        };
-
-        uvsMessages = {    
-            'micNotAccessible': 'Je ne parviens pas à accéder au microphone.',
-            'browserDenyMicAccess': "La sécurité de votre navigateur ne me permet pas d'accéder au micro.",
-            'transcribeText': ' Transcription ....',
-            'unableToHear': 'Je suis incapable de vous entendre.',
-            'ask': ' Dis le encore ....',
-            'cantAccessMicrophone': 'ne peut pas accéder au microphone'
-        };
-
-        uvsWidgetMessages.placeholder = 'Tapez une requête';
-        break;
-
-    case 'japanese':
-        uvsSelectedLang = 'ja-JP';
-
-        uvsAlternativeResponse = {
-            'basic'  : '',
-            'randomLib' : ["","","", "","", "", "", "","",""],
-            'micConnect' : 'I am sorry but I am unable to access your microphone. Please connect a microphone or you can also type your question if needed.',
-            'unavailable' : 'Voice navigation is currently unavailable. Please try again after some time.',
-            'notAudible': 'I am unable to hear you',
-            'simonShortIntro': ""
-        };
-
-        uvsMessages = {    
-            'micNotAccessible': 'マイクにアクセスできません。',
-            'browserDenyMicAccess': "ブラウザのセキュリティにより、マイクにアクセスできません。",
-            'transcribeText': '転写....',
-            'unableToHear': 'あなたの声が聞こえません。',
-            'ask': ' もう一度言ってください ....',
-            'cantAccessMicrophone': 'マイクにアクセスできません'
-        };
-
-        uvsWidgetMessages.placeholder = 'クエリを入力します';
-        break;
-
-    case 'korean':
-        uvsSelectedLang = 'ko-KR';
-
-        uvsAlternativeResponse = {
-            'basic'  : '',
-            'randomLib' : ["","","", "","", "", "", "","",""],
-            'micConnect' : 'I am sorry but I am unable to access your microphone. Please connect a microphone or you can also type your question if needed.',
-            'unavailable' : 'Voice navigation is currently unavailable. Please try again after some time.',
-            'notAudible': 'I am unable to hear you',
-            'simonShortIntro': ""
-        };
-
-        uvsMessages = {    
-            'micNotAccessible': '마이크에 액세스 할 수 없습니다.',
-            'browserDenyMicAccess': "브라우저 보안으로 마이크에 액세스 할 수 없습니다.",
-            'transcribeText': ' 전사 ....',
-            'unableToHear': '나는 당신을들을 수 없습니다.',
-            'ask': ' 다시 말해봐 ....',
-            'cantAccessMicrophone': '마이크에 액세스 할 수 없습니다'
-        };
-
-        uvsWidgetMessages.placeholder = '검색어를 입력하십시오';
-        break;
-
-    case 'spanish':
-        uvsSelectedLang = 'es-ES';
-
-        uvsAlternativeResponse = {
-            'basic'  : '',
-            'randomLib' : ["","","", "","", "", "", "","",""],
-            'micConnect' : 'I am sorry but I am unable to access your microphone. Please connect a microphone or you can also type your question if needed.',
-            'unavailable' : 'Voice navigation is currently unavailable. Please try again after some time.',
-            'notAudible': 'I am unable to hear you',
-            'simonShortIntro': ""
-        };
-
-        uvsMessages = {    
-            'micNotAccessible': 'No puedo acceder al micrófono.',
-            'browserDenyMicAccess': "La seguridad de su navegador no me permite acceder al micrófono.",
-            'transcribeText': ' Transcribiendo ...',
-            'unableToHear': 'No puedo escucharte.',
-            'ask': ' Dilo otra vez ....',
-            'cantAccessMicrophone': 'no puedo acceder al micrófono'
-        };
-
-        uvsWidgetMessages.placeholder = 'Escribe una consulta';
-        break;   
-
-    default:
-        uvsSelectedLang = (uvsTypeOfSelectedLanguage.toLowerCase() === 'british english') ? 'en-GB' : 'en-US';
-
-        uvsAlternativeResponse = {
-            'basic'  : 'Let me search for that.', 
-            'randomLib' : [
-                "Just a second please.",
-                "I am on it.", 
-                "No problem.",
-                "Just a moment, I need a brief rest.",
-                "You seem to work too hard. Get your self a coffee, and I will look it up for you.",
-                "Coming right up.",
-                "I will do my best","Anything for you. I will get right on it.",
-                "Working on it. One moment please.", 
-                "Beep - Beep - Beep, just kidding. One moment please."
-            ],
-            'micConnect' : 'I am sorry but I am unable to acces your microphone. Please connect a microphone or you can also type your question if needed.',
-            'unavailable' : 'Voice navigation is currently unavailable. Please try again after some time.',
-            'notAudible': 'I am unable to hear you',
-            'simonShortIntro': "Hello, my name is Simon. I am your web virtual assistant."
-        };
-
-        uvsMessages = {     
-            'micNotAccessible': 'I am unable to access the microphone.',
-            'browserDenyMicAccess': "Your browser security doesn't allow me to access the mic.",
-            'transcribeText': ' Transcribing ....',
-            'unableToHear': 'I am unable to hear you.',
-            'ask': ' Say it again ....',
-            'cantAccessMicrophone' : 'can"t access the microphone'
-        };
-
-        uvsWidgetMessages.placeholder = 'Type a query';
+var uvsIsSttLangCtx = typeof _uvsSttLanguageContext != 'undefined' && !!_uvsSttLanguageContext && _uvsSttLanguageContext instanceof Object ? true : false;
+var uvsSttLanguageContext = {
+    'ibm': {
+        'stt': null,
+        'endPoint': null,
+        'token': null,
+        'model': null,
+        'qs': {'token': null, 'model': null}
+    },
+    'gcp': {
+        'stt': null,
+        'langCode': null,
+        'endPoint': null,
+        'key': null,
+        'qs': {'key': null}
+    }
 }
+
+if (uvsIsSttLangCtx === true) {
+    //###############################
+    // IBM
+    //###############################
+    let ibm = 'ibm' in _uvsSttLanguageContext && _uvsSttLanguageContext['ibm'] instanceof Object ? _uvsSttLanguageContext['ibm'] : {};
+    uvsSttLanguageContext['ibm']['stt'] = 'stt' in ibm && ibm['stt'] == 'Y' ? true : false;
+
+    if (!!uvsSttLanguageContext['ibm']['stt']) {
+        uvsSttLanguageContext['ibm']['endPoint'] = 'endPoint' in ibm && typeof ibm['endPoint'] != 'undefined' && !!ibm['endPoint'] ? ibm['endPoint'] : null;
+        uvsSttLanguageContext['ibm']['token'] = 'token' in ibm && typeof ibm['token'] != 'undefined' && !!ibm['token'] ? ibm['token'] : null;
+        uvsSttLanguageContext['ibm']['model'] = 'model' in ibm && typeof ibm['model'] != 'undefined' && !!ibm['model'] ? ibm['model'] : null;
+
+        let qs = 'qs' in ibm && ibm['qs'] instanceof Object ? ibm['qs'] : {};
+        uvsSttLanguageContext['ibm']['qs']['token'] = 'token' in qs && typeof qs['token'] != 'undefined' && !!qs['token'] ? qs['token'] : null;
+        uvsSttLanguageContext['ibm']['qs']['model'] = 'model' in qs && typeof qs['model'] != 'undefined' && !!qs['model'] ? qs['model'] : null;
+    }
+
+    //###############################
+    // GCP
+    //###############################
+    let gcp = 'gcp' in _uvsSttLanguageContext && _uvsSttLanguageContext['gcp'] instanceof Object ? _uvsSttLanguageContext['gcp'] : {};
+    uvsSttLanguageContext['gcp']['stt'] = 'stt' in gcp && gcp['stt'] == 'Y' ? true : false;
+
+    if (!!uvsSttLanguageContext['gcp']['stt']) {
+        uvsSttLanguageContext['gcp']['endPoint'] = 'endPoint' in gcp && typeof gcp['endPoint'] != 'undefined' && !!gcp['endPoint'] ? gcp['endPoint'] : null;
+        uvsSttLanguageContext['gcp']['key'] = 'key' in gcp && typeof gcp['key'] != 'undefined' && !!gcp['key'] ? gcp['key'] : null;
+        uvsSttLanguageContext['gcp']['langCode'] = 'langCode' in gcp && typeof gcp['langCode'] != 'undefined' && !!gcp['langCode'] ? gcp['langCode'] : null;
+
+        let qs = 'qs' in gcp && gcp['qs'] instanceof Object ? gcp['qs'] : {};
+        uvsSttLanguageContext['gcp']['qs']['key'] = 'key' in qs && typeof qs['key'] != 'undefined' && !!qs['key'] ? qs['key'] : null;
+    }
+}
+
+//####################################
+// CLIENT INFO
+//####################################
+let uvsNavigator = { 'navigatorUserAgent': navigator.userAgent.toLowerCase(), 'navigatorPlatform': navigator.platform };
+var uvsClientInfo = {
+    'safari': uvsNavigator.navigatorUserAgent.indexOf('safari') > -1,
+    'chrome': uvsIsSttLangCtx === true && 'isChrome' in _uvsSttLanguageContext && _uvsSttLanguageContext['isChrome'] === 'Y' ? true : false,
+    'firefox': uvsNavigator.navigatorUserAgent.indexOf('firefox') > -1,
+    'ios': !!uvsNavigator.navigatorPlatform && /iPad|iPhone|iPod/.test(uvsNavigator.navigatorPlatform),
+    'android': uvsNavigator.navigatorUserAgent.indexOf("android") > -1,
+    'windows': uvsNavigator.navigatorUserAgent.indexOf("windows") > -1
+};
+
+/**
+ * Path map for audio files of short phrases
+ * 
+ */
+var uvsAudioShortPharasesPaths = {
+    'root': 'short_phrases/',
+    'voice': uvsSelectedLang + '/',
+    'random': 'random/',
+    'general': 'general/',
+    'getRandomVoicesPath': function() {
+        return this.root + this.random + this.voice + uvsSelectedLang + '_';
+    },
+    'getGeneralVoicesPath': function() {
+        return this.root + this.general +  this.voice + uvsSelectedLang + '_';
+    }
+}
+
+let uvsRandomShortPhrasePath = uvsAudioShortPharasesPaths.getRandomVoicesPath();
+let uvsGeneralShortPhrasePath = uvsAudioShortPharasesPaths.getGeneralVoicesPath();
+let uvsSilenceSoundPath = uvsAudioShortPharasesPaths.root + 'silence.mp3';
+
+/**
+ * Alternative response audio files to be played/spoken
+ *
+ */
+var uvsAlternativeResponse = {
+    /**
+     * Text in audio file: Let me search it
+     */ 
+    'basic'  : uvsGeneralShortPhrasePath + "basic.mp3", 
+    /**
+     * Text in audio file: I am sorry but I am unable to access your microphone, Please connect a microphone or you can also type your question if needed
+     */ 
+    'micConnect' : uvsGeneralShortPhrasePath + "mic_connect.mp3",
+    /**
+     * Text in audio file: Voice search is currently unavailable, Please try again after some time
+     */
+    'unavailable' : uvsGeneralShortPhrasePath + "unavailable.mp3",
+    /**
+     * Text in audio file: I am unable to hear you
+     */
+    'notAudible': uvsGeneralShortPhrasePath + "not_audible.mp3",
+    'randomLib' : [
+        /**
+         * Text in audio file: Just a second please
+         */ 
+        uvsRandomShortPhrasePath + "0.mp3", 
+        /**
+         * Text in audio file: I am on it
+         */ 
+        uvsRandomShortPhrasePath + "1.mp3",
+        /**
+         * Text in audio file: No problem
+         */
+        uvsRandomShortPhrasePath + "2.mp3",
+        /**
+         * Text in audio file: Just a moment, I need a brief rest
+         */
+        uvsRandomShortPhrasePath + "3.mp3",
+        /**
+         * Text in audio file: You seem to work too hard, Get your self a coffee and I will find it up for you
+         */
+        uvsRandomShortPhrasePath + "4.mp3",
+        /**
+         * Text in audio file: Coming right up
+         */
+        uvsRandomShortPhrasePath + "5.mp3",
+        /**
+         * Text in audio file: I will do my best
+         */
+        uvsRandomShortPhrasePath + "6.mp3",
+        /**
+         * Text in audio file: Anything for you. I will get right on it
+         */
+        uvsRandomShortPhrasePath + "7.mp3",
+        /**
+         * Text in audio file: Working on it, One moment please
+         */
+        uvsRandomShortPhrasePath + "8.mp3",
+        /**
+         * Text in audio file: Beep - Beep - Beep, just kidding, One moment please
+         */
+        uvsRandomShortPhrasePath + "9.mp3"
+    ],
+};
+
+var uvsMessages = _uvsTextPhrases['uvsMessages'];
+var uvsErrorLibrary = _uvsTextPhrases['uvsErrorLibrary'];
+var uvsWidgetMessages = _uvsTextPhrases['uvsWidgetMessages'];

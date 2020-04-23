@@ -10,138 +10,130 @@
 if (typeof String.prototype.trim !== 'function') { String.prototype.trim = function() { return this.replace(/^\s+|\s+$/g, ''); } }
 
 var respTimeOut = false;
-var errcnt    = 0;
-var myStatus  = {};
-var myContext = {};
-var voice     = undefined;
-var win1      = -1;
-var win2      = -1;
-var isTalking = false;
-var isLoaded  = false;
-var lang      = uvsSelectedLang;
-
+var errcnt = 0;
 let uvsHostName = typeof(uvsCurrentHostName) != 'undefined' ? uvsCurrentHostName : null;
 
-var uvsPreservedText = null, uvsPreservedCallback = null, uvsVoicesPopulated = false;
-
-var uvsDummySpeakButton = document.createElement('button');
-uvsDummySpeakButton.setAttribute('type', 'button');
-
 /**
- * Function to get availale list of voices in the browser
+ * An audio player handler Object
+ *
  */
-function uvsPopulateVoiceList() {
-    var speechSynthesis = window.speechSynthesis;
-
-    if (typeof speechSynthesis === 'undefined') { return; }
-
-    voices = speechSynthesis.getVoices();
-
-    // Local function to get specific voice from available voices in browser
-    var uvsGetVoice = function(uvsVoices, uvsVoiceName = null, uvsObjProp = 'name'){
-        var uvsFoundedVoice = null;
+var uvsAudioPlayer = {
+    'htmlAudioElement': document.createElement('AUDIO'),
+    'lastFilePath': null,
+    'antiMuteButtonPlaybacks': [uvsSilenceSoundPath],
+    'isAntiMutePlayback': false,
+    'configure': function(filePath = null, playbackEndedCallback = null) {
         try {
-            for (uvsI = 0; uvsI < uvsVoices.length; uvsI++) {
-                if (uvsVoices[uvsI][uvsObjProp].indexOf(uvsVoiceName) != -1) {
-                    uvsFoundedVoice = uvsVoices[uvsI];
-                    break;
+            let pathOfFile = typeof filePath != 'undefined' && filePath ? filePath : null;
+
+            if (pathOfFile) {
+                this.htmlAudioElement.src = _uvsPath + pathOfFile;
+                this.htmlAudioElement.preload = 'auto';
+                this.lastFilePath = pathOfFile;
+
+                if (this.antiMuteButtonPlaybacks.indexOf(pathOfFile) !== -1) {
+                    this.isAntiMutePlayback = true;
+                } else {
+                    this.isAntiMutePlayback = false;
                 }
+            } else {
+                this.htmlAudioElement.src = '';
+                this.isAntiMutePlayback = false;
             }
-        } catch (err) { 
-            uvsFoundedVoice = null; 
+
+            /**
+             * The play event occurs when the audio has been started or is no longer paused.
+             */
+            this.htmlAudioElement.onplay = function() {
+                // Do nothing for now
+            }.bind(this);
+
+            /**
+             * The ended event occurs when the audio has reached the end.
+             */
+            this.htmlAudioElement.onended = function() {
+                this.htmlAudioElement.src = ''
+                this.isAntiMutePlayback = false;
+
+                // Callback to be executed when video playback ends
+                if (pathOfFile && (typeof playbackEndedCallback === "function")) {
+                    playbackEndedCallback();
+                    playbackEndedCallback = null;
+                }
+            }.bind(this);
+
+            /**
+             * The error event occurs when an error occurred during the loading of an audio
+             */
+            this.htmlAudioElement.onerror = function() {
+                this.isAntiMutePlayback = false;
+            }.bind(this);
+
+            /**
+             * The playing event occurs when the audio is playing after having been paused or stopped for buffering.
+             */
+            this.htmlAudioElement.onplaying = function() {
+                // Do nothing for now
+            }.bind(this);
+        } catch (err) {
+            this.clear();
+            this.isAntiMutePlayback = false;
         }
+    },
+    'play': function() {
+        try {
+            if (this.htmlAudioElement && !!this.htmlAudioElement.src) {
+                this.htmlAudioElement.play().catch(function(error){
+                    console.log('VDN Exception: Failed to play audio.');
+                });
+            }
+        } catch (err) {
+            this.clear();
+        }
+    },
+    'stop': function() {
+        try {
+            this.clear();
+        } catch (err) {
+            this.clear();
+        }
+    },
+    'clear': function() {
+        try {
+            if (this.htmlAudioElement) {
+                let duration = isNaN(this.htmlAudioElement.duration) ? 0 : this.htmlAudioElement.duration;
+                this.htmlAudioElement.currentTime = duration;
+            }
 
-        return uvsFoundedVoice;
-    };
+            this.lastFilePath = null;
+        } catch (err) {
+            this.lastFilePath = null;
+            this.isAntiMutePlayback = false;
+        }
+    },
+    'isPlaying': function() {
+        let currentTime = isNaN(this.htmlAudioElement.currentTime) ? 0 : this.htmlAudioElement.currentTime;
+        let duration = isNaN(this.htmlAudioElement.duration) ? 0 : this.htmlAudioElement.duration;
 
-    //$$$$$$ AS OF NOW (2019 FIRST QUARTER) FIREFOX ON LINUX ONLY SUPPORT ROBOTIC MALE VOICE 
-    //$$$$$$ THEREFORE THERE WILL ALWAYS BE A MALE VOICE ON DESKTOP LINUX AND ANDROID DEVICES
-    switch (uvsTypeOfSelectedLanguage.toLowerCase()) {
-        case 'german':
-            // Windows OS
-            voice = uvsGetVoice(voices, 'Hedda');
-
-            //Chrome Browser
-            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Google Deutsch'); }
-
-            // Everything else
-            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'German'); }
-            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'german'); }
-            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'de-DE', 'lang'); }
-            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'de-DE', 'languageCode'); }
-            if (typeof (voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'de-DE'); }
-
-            break;
-
-        case 'british english':
-            // On Windows not Available
-            // Browsers on Mac and iOS
-            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Daniel'); } // en-GB
-            // Linux Chrome
-            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Google UK English Male'); }
-            // Linux Firefox
-            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'english_rp'); } // en-GB
-            //Android chrome
-            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'English United Kingdom'); } // en-GB
-            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'en_GB', 'lang'); }
-            //Android Firefox
-            if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'English (United Kingdom)'); } // en-GB
-            
-            break;
-        
-        default:
-            // Do nothing for now
+        return currentTime < duration;
     }
-
-    if (typeof(voice) == 'undefined' || voice === null) {
-        // Browsers on Windows OS 
-        voice = uvsGetVoice(voices, 'David');
-
-
-        // Browsers on Mac and iOS
-        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Alex')}; // en-US
-        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Fred')}; // en-US
-        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Daniel')}; // en-GB
-
-        // Firefox browser on Linux
-        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'english-us')}; // en-US
-        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'english_rp')}; // en-GB
-        
-        // Chrome Browser on any platform
-        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'Google UK English Male')};
-    }
-
-    if (!(typeof(voice) != 'undefined' && voice !== null)) {
-        voice = uvsGetVoice(voices, 'en-US', 'lang');
-        
-        if (typeof(voice) == 'undefined' || voice === null) { voice = uvsGetVoice(voices, 'en_US', 'lang')}; // en_US (For android)
-    }
-}
-
-uvsPopulateVoiceList();
-
-// Handle asynch behavior of Chrome browser to populate voice
-if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
-    speechSynthesis.onvoiceschanged = function() {
-        uvsVoicesPopulated = true;
-        uvsPopulateVoiceList();
-
-        if (typeof(uvsPreservedText) != 'undefined' && uvsPreservedText !== null) {
-            tts(uvsPreservedText, uvsPreservedCallback);
-        } 
-
-        uvsPreservedText = null;
-        uvsPreservedCallback = null;
-    }
-}
+};
 
 function stt(blob, errorRecovery, cb) {
+    if (!(!!uvsSttLanguageContext['ibm']['endPoint'] && !!uvsSttLanguageContext['ibm']['token'] && !!uvsSttLanguageContext['ibm']['model'])) {
+        if (typeof cb  == 'function') cb(null);
+        return;
+    }
+    
     if (errorRecovery == false) {
         let i = Math.floor(Math.random() * 10); 
         let resp = uvsAlternativeResponse['randomLib'];
         
         if (respTimeOut == false) {
-            tts(resp[i], function () { });
+            // Play 'random' playback
+            uvsAudioPlayer.configure(resp[i]);
+            uvsAudioPlayer.play();
+
             respTimeOut = true;
             
             setTimeout(function () {
@@ -149,8 +141,10 @@ function stt(blob, errorRecovery, cb) {
             }, 6000);
         }
     }
+    let url = uvsSttLanguageContext['ibm']['endPoint'];
+    let qs = uvsSttLanguageContext['ibm']['qs']['token'] + uvsSttLanguageContext['ibm']['token'] + uvsSttLanguageContext['ibm']['qs']['model'] + uvsSttLanguageContext['ibm']['model'];
 
-    var wsURI           = uvsWebSocketUrl.url + uvsWebSocketUrl.tokenQs + uvsToken + uvsWebSocketUrl.otherQs;
+    var wsURI           = url + qs;
     var websocket       = new WebSocket(wsURI);
     websocket.onopen    = function (evt) { onOpen(evt) };
     websocket.onclose   = function (evt) { onClose(evt) };
@@ -203,158 +197,133 @@ function stt(blob, errorRecovery, cb) {
         errcnt++;
         websocket.close();
 
-        if (!(typeof(uvsXApiKey) != 'undefined' && uvsXApiKey !== null)) { return; }
+        if (!(typeof(uvsXApiKey) != 'undefined' && uvsXApiKey !== null)) return;
 
         if (errcnt < 2) {
             //$$$$$$$$$$$$$$$ FETCH NEW TOKEN MIGHT HAVE EXPIRED $$$$$$$$$$$$$$$$$$
-            let xhttp = new XMLHttpRequest();
-            
-            xhttp.onreadystatechange = function () {
-                if (this.readyState == 4 && this.status == 200) {
-                    let res = JSON.parse(this.responseText);
-                    uvsToken   = res.token;
-
-                    // Preserve token locally
-                    uvsPreserveToken(uvsToken);
-
-                    stt(blob,true,cb);
-                }
-            };
-
-            try {
-                xhttp.open("GET", uvsTokenApiUrl, true);
-                xhttp.setRequestHeader("Content-type", "application/json");
-                xhttp.setRequestHeader("x-api-key", uvsXApiKey);
-                xhttp.send();
-            } catch(err) {
-                console.log('We had an error while availing expired token agina. Error:' + err.message);
-            }
+            uvsRefreshVoiceServicesKeys().then(function(result) {
+                uvsSttLanguageContext['ibm']['token'] = result;
+                stt(blob,true,cb);
+            }).catch(function(error) {
+                alert(error);
+            });
+        } else {
+            if (typeof cb  == 'function') cb(null);
         }
     }
 
     function onClose(evt) { /* do nothing for now*/ }
 }
 
-function tts (text, callback) {
-    let u = new SpeechSynthesisUtterance();
-    let speechSynthesis = window.speechSynthesis;
-    
-    try {
-        var l = document.getElementById("l1");
-
-        if (l) { l.textContent = text; }
-    } catch (err) { 
-        // Do nothing
-    }
-
-    u.text = text;
-    u.lang = lang;
-
-    if (voice != 'undefined' && voice != null) { u.voice = voice; }
-
-    if (uvsVoicesPopulated === false && voice === null) {
-        uvsPreservedText = text;
-        uvsPreservedCallback = callback;
-        return;
-    } else {
-        uvsVoicesPopulated = false;
-    }
-
-    u.onend = function () {
-        isTalking = false;
-        
-        if (callback) { callback(); }
-    };
-
-    u.onerror = function (e) {
-        // In chrome 71 and above If page is reloaded or user have not yet 
-        // interacted with page then 'not-allowed' constraint imposed.
-        if (typeof(e.type) != 'undefined' && typeof(e.error) != 'undefined' 
-            && e.type == 'error' && e.error == 'not-allowed') {
-            isTalking = false;
-            console.log('speechSynthesis not available');
+/**
+ * Function to make asynch call to GCP server for STT
+ *
+ * @param String base64AudioStr  Base64 String representation of Audio Blob
+ * @retur Promise
+ *
+ */
+function uvsGcpStt(base64AudioStr) {
+    return new Promise(function(resolve, reject){
+        if (!(
+            !!uvsSttLanguageContext['gcp']['endPoint'] &&
+            !!uvsSttLanguageContext['gcp']['key'] &&
+            !!uvsSttLanguageContext['gcp']['langCode'] &&
+            typeof base64AudioStr != 'undefined' &&
+            !!base64AudioStr
+            ))
+        {
+            reject(null);
             return;
         }
 
-        if (callback) {
-            //alert("Unable to speak!");
-            callback(e);
+        if (errcnt == 0) {
+            let i = Math.floor(Math.random() * 10); 
+            let resp = uvsAlternativeResponse['randomLib'];
+
+            // Play 'random' playback
+            uvsAudioPlayer.configure(resp[i]);
+            uvsAudioPlayer.play();
         }
-    };
 
-    // Starting in Chrome 71, the speech synthesis API now requires some kind of user activation on the page 
-    // before it’ll work. This brings it in line with other autoplay policies. 
-    // If you try to use it before the user has interacted with the page, it will fire an error.
-    try {
-        isTalking = true;
-        uvsDummySpeakButton.onclick = function() { speechSynthesis.speak(u) };
-        uvsDummySpeakButton.click();
-    } catch (err) {
-        console.log('uvs: speechSynthesis not available. Error:' + err.message);
-    }
-}
+        let uvsXhr = new XMLHttpRequest();
 
-function tts_stop() {
-    speechSynthesis.cancel();
-}
+        uvsXhr.onreadystatechange = function () {
+            if (this.readyState == 4) { 
+                try {
+                    let res = JSON.parse(this.response);
+                    
+                    if (this.status === 200) {
+                        errcnt = 0;
+                        let results = typeof res != 'undefined' && res instanceof Object && 'results' in res ? res['results'] : [];
+                        let efficientResult = !!results && results.length > 0 && results[0] instanceof Object ? results[0] : {};
+                        let alternatives = 'alternatives' in efficientResult && !!efficientResult['alternatives'] ? efficientResult['alternatives'] : [];
+                        let alternativeObj = alternatives.length > 0 && alternatives[0] instanceof Object ? alternatives[0] : {};
+                        let transcript = 'transcript' in alternativeObj && !!alternativeObj['transcript'] ? alternativeObj['transcript'] : null;
 
-/**
- * Function to locally preserve token
- * 
- * @param uvsToken - string : Token
- */
-function uvsPreserveToken(uvsThisToken = null) {
-    try {
-        if (uvsThisToken === null) return;
+                        if (typeof transcript != 'undefined' && !!transcript) {
+                            resolve(transcript);
+                        } else {
+                            reject(null);
+                        }
+                    } else {
+                        // Handle response errors
+                        let error = 'error' in res ? res['error'] : {};
+                        let message = 'message' in error && !!error['message'] ? error['message'].toLowerCase() : '';
 
-        var currentUtcTimestamp = Math.round(new Date().getTime()/1000);
-        uvsThisToken = uvsThisToken + '_uvs_ts_' + currentUtcTimestamp;
+                        if (errcnt < 1 && !!message && message.indexOf('api key') !== -1) {
+                            errcnt++;
 
-        window.localStorage.setItem('uvsToken', uvsThisToken);
-    } catch (err) {
-        console.log('uvs: Not able to preserve token. Error:' + err.message);
-    }
-}
+                            //$$$$$$$$$$$$$$$ FETCH NEW TOKEN MIGHT HAVE EXPIRED $$$$$$$$$$$$$$$$$$
+                            uvsRefreshVoiceServicesKeys().then(function(result) {
+                                uvsSttLanguageContext['gcp']['key'] = result;
 
-/**
- * Function to retrieve a token from local storage
- *
- * @returns preservedToken - string: A token if preserved for more than 6 hours otherwise null.
- */
-function uvsGetLocallyPreservedToken() {
-    var preservedToken = null;
-
-    try {
-        let localToken = window.localStorage.getItem('uvsToken');
-
-        if (!(localToken !== null  && localToken.length > 0)) { return preservedToken; }
-
-        let tokenData = localToken.split('_uvs_ts_');
-
-        if (!(typeof(tokenData) != 'undefined' && tokenData !== null)) { return preservedToken; }
-
-        if (tokenData.length < 2) { return preservedToken; }
-
-        let tokenPreservanceTimestamp = tokenData[1];
-        tokenPreservanceTimestamp     = Number(tokenPreservanceTimestamp);
-        let currentUtcTimestamp       = Math.round(new Date().getTime()/1000);
-
-        if (isNaN(tokenPreservanceTimestamp)) return preservedToken;
-
-        // Add 6 hours to preservance time
-        tokenPreservanceTimestamp = tokenPreservanceTimestamp + (6 * 3600);
-
-        // Check if token has been preserved for more than 6 hours. If not then retrieve locally preserved token
-        if (!(currentUtcTimestamp >= tokenPreservanceTimestamp)) {
-            preservedToken = tokenData[0];
-        } else {
-            window.localStorage.removeItem('uvsToken');
+                                // Try to transcript again with updated key
+                                uvsGcpStt().then(function(res){
+                                    if (!!res) {
+                                        resolve(res);
+                                    } else {
+                                        errcnt = 0;
+                                        reject(null);
+                                    }
+                                }).catch(function(err){
+                                    errcnt = 0;
+                                    reject(null);
+                                })
+                            }).catch(function(error) {
+                                alert(error);
+                                errcnt = 0;
+                                reject(null);
+                            });
+                        } else {
+                            errcnt = 0;
+                            reject(null);
+                        }
+                    }
+                } catch(err) {
+                    reject(null);
+                }
+            }
         }
-    } catch (err) {
-        preservedToken = null;
-    }
 
-    return preservedToken;
+        // Handle parsing or transmission errors
+        uvsXhr.onerror = function(error) { reject(null); }
+        
+        uvsXhr.open("POST", uvsSttLanguageContext['gcp']['endPoint'] + uvsSttLanguageContext['gcp']['qs']['key'] + uvsSttLanguageContext['gcp']['key'], true); 
+        uvsXhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+
+        let recognitionConfig = { 
+            'config': {
+                'encoding': 'ENCODING_UNSPECIFIED',
+                'languageCode': uvsSttLanguageContext['gcp']['langCode'],
+                'enableWordTimeOffsets': false,
+            },
+            'audio': {
+                'content': base64AudioStr
+            },
+        };
+
+        uvsXhr.send(JSON.stringify(recognitionConfig, null, true));
+    })
 }
 
 /**
@@ -415,5 +384,48 @@ function uvsGetCurrentHostURL() {
  */
 function uvsGetHostName() {
     return uvsHostName;
+}
+
+/**
+ * Function to obtain voice services token and keys
+ *
+ */
+function uvsRefreshVoiceServicesKeys() {   
+    return new Promise(function(resolve, reject){
+        let uvsXhr = new XMLHttpRequest();
+
+        uvsXhr.onreadystatechange = function () {
+            if (this.readyState == 4) { 
+                if (this.status === 200) {
+                    let res = JSON.parse(this.response);
+
+                    if (typeof res == 'undefined') reject(uvsErrorLibrary['outOfService']);
+
+                    if (!!uvsSttLanguageContext['ibm']['stt'] && 'token' in res && !!res['token']) {
+                        resolve(res['token']);
+                        return;
+                    }
+
+                    if (!!uvsSttLanguageContext['gcp']['stt'] && 'gStt' in res && !!res['gStt']) {
+                        resolve(res['gStt']);
+                        return;
+                    }
+
+                    reject(uvsErrorLibrary['outOfService']);
+                } else {
+                    // Handle response errors
+                    reject(uvsErrorLibrary['outOfService']);
+                }
+            }
+        };
+
+        let queryString = "?action=uvs_refresh_access_keys&_ajax_nonce=" + uvsAjaxObj.keys_nonce;
+        uvsXhr.open("GET", uvsAjaxObj.ajax_url + queryString , true); 
+
+        // Handle parsing or transmission errors
+        uvsXhr.onerror = function(error) { reject(uvsErrorLibrary['outOfService']); }
+        
+        uvsXhr.send(null);
+    });
 }
 
