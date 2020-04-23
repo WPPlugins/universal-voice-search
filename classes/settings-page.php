@@ -99,6 +99,8 @@ class Universal_Voice_Search_Settings_Page
      */
     public static function uvs_inject_short_audio_phrases($uvs_lang_code)
     {
+        if (trim($uvs_lang_code) == 'en-US') return;
+
         $uvs_lang_file_path = $uvs_lang_code.'/'.$uvs_lang_code;
         $uvs_general = UVS_PLUGIN['ABS_PATH'].UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['general'];
         $uvs_random = UVS_PLUGIN['ABS_PATH'].UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['random'];
@@ -106,7 +108,6 @@ class Universal_Voice_Search_Settings_Page
         $uvs_general_lang_mismatch = false;
 
         if (file_exists($uvs_general.$uvs_lang_code) && file_exists($uvs_general.$uvs_lang_code.'/lang_mismatch.txt')) {
-            unlink($uvs_general.$uvs_lang_code.'/lang_mismatch.txt');
             $uvs_general_lang_mismatch = true;
         }
 
@@ -130,10 +131,11 @@ class Universal_Voice_Search_Settings_Page
 
             for ($i = 0; $i < count($uvs_general_file_names); $i++) {
                 $uvs_file_name = $uvs_general_file_names[$i];
-                $uvs_file_data = file_get_contents('https://speak2web.com/'.UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['general'].$uvs_lang_file_path.$uvs_file_name.'.mp3');
+                $uvs_file_exist = file_exists($uvs_general.$uvs_lang_file_path.$uvs_file_name.'.mp3');
+                $uvs_file_data = $uvs_general_lang_mismatch === true || !$uvs_file_exist ? file_get_contents('https://speak2web.com/'.UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['general'].$uvs_lang_file_path.$uvs_file_name.'.mp3') : false;
 
                 if ($uvs_file_data !== false) {
-                    if (file_exists($uvs_general.$uvs_lang_file_path.$uvs_file_name.'.mp3')) {
+                    if ($uvs_file_exist) {
                         unlink($uvs_general.$uvs_lang_file_path.$uvs_file_name.'.mp3');
                     }
 
@@ -146,11 +148,15 @@ class Universal_Voice_Search_Settings_Page
                         // Close the file
                         fclose($uvs_local_file);
                     }
-                } else {
+                } else if (!$uvs_file_exist) {
                     $uvs_src_file = $uvs_general.'en-US/en-US'.$uvs_file_name.'.mp3';
                     $uvs_dest_file = $uvs_general.$uvs_lang_file_path.$uvs_file_name.'.mp3';
                     copy($uvs_src_file, $uvs_dest_file);
 
+                    if ($uvs_lang_mismatch !== true) {
+                        $uvs_lang_mismatch = true;
+                    }
+                } else {
                     if ($uvs_lang_mismatch !== true) {
                         $uvs_lang_mismatch = true;
                     }
@@ -159,14 +165,20 @@ class Universal_Voice_Search_Settings_Page
 
             if ($uvs_lang_mismatch === true) {
                 $uvs_lang_mismatch = false;
-                touch($uvs_general.$uvs_lang_code.'/lang_mismatch.txt');
+
+                if ($uvs_general_lang_mismatch === false) {
+                    touch($uvs_general.$uvs_lang_code.'/lang_mismatch.txt');
+                }
+            } else  {
+                if ($uvs_general_lang_mismatch === true) {
+                    unlink($uvs_general.$uvs_lang_code.'/lang_mismatch.txt');
+                }
             }
         }
 
         $uvs_random_lang_mismatch = false;
 
         if (file_exists($uvs_random.$uvs_lang_code) && file_exists($uvs_random.$uvs_lang_code.'/lang_mismatch.txt')) {
-            unlink($uvs_random.$uvs_lang_code.'/lang_mismatch.txt');
             $uvs_random_lang_mismatch = true;
         }
 
@@ -183,10 +195,11 @@ class Universal_Voice_Search_Settings_Page
 
             for ($j = 0; $j < 10; $j++) {
                 $uvs_file_name = '_'.$j;
-                $uvs_file_data = file_get_contents('https://speak2web.com/'.UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['random'].$uvs_lang_file_path.$uvs_file_name.'.mp3');
+                $uvs_file_exist = file_exists($uvs_random.$uvs_lang_file_path.$uvs_file_name.'.mp3');
+                $uvs_file_data = $uvs_random_lang_mismatch === true || !$uvs_file_exist  ? file_get_contents('https://speak2web.com/'.UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['random'].$uvs_lang_file_path.$uvs_file_name.'.mp3') : false;
 
                 if ($uvs_file_data !== false) {
-                    if (file_exists($uvs_random.$uvs_lang_file_path.$uvs_file_name.'.mp3')) {
+                    if ($uvs_file_exist) {
                         unlink($uvs_random.$uvs_lang_file_path.$uvs_file_name.'.mp3');
                     }
 
@@ -199,11 +212,15 @@ class Universal_Voice_Search_Settings_Page
                         // Close the file
                         fclose($uvs_local_file);
                     }
-                } else {
+                } else if (!$uvs_file_exist) {
                     $uvs_src_file = $uvs_random.'en-US/en-US'.$uvs_file_name.'.mp3';
                     $uvs_dest_file = $uvs_random.$uvs_lang_file_path.$uvs_file_name.'.mp3';
                     copy($uvs_src_file, $uvs_dest_file);
 
+                    if ($uvs_lang_mismatch !== true) {
+                        $uvs_lang_mismatch = true;
+                    }
+                } else {
                     if ($uvs_lang_mismatch !== true) {
                         $uvs_lang_mismatch = true;
                     }
@@ -212,7 +229,14 @@ class Universal_Voice_Search_Settings_Page
 
             if ($uvs_lang_mismatch === true) {
                 $uvs_lang_mismatch = false;
-                touch($uvs_random.$uvs_lang_code.'/lang_mismatch.txt');
+
+                if ($uvs_random_lang_mismatch === false) {
+                    touch($uvs_random.$uvs_lang_code.'/lang_mismatch.txt');
+                }
+            } else {
+                if ($uvs_random_lang_mismatch === true) {
+                    unlink($uvs_random.$uvs_lang_code.'/lang_mismatch.txt');
+                }
             }
         }
     }

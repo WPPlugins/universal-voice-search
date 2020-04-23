@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Universal Voice Search
  * Description: Allows any serach box on the page to be searchable via voice.
- * Version:     2.0.0
+ * Version:     2.1.0
  * Author:      speak2web
  * Author URI:  https://speak2web.com/
  * Text Domain: universal-voice-search
@@ -121,14 +121,26 @@ if ( $universal_voice_search_requirements_check->passes() ) {
         //###########################################################################################################################################
         $uvs_selected_language = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'], 'en-US');
         $uvs_selected_language = isset($uvs_selected_language) && !empty($uvs_selected_language) ? $uvs_selected_language : 'en-US';
+        $uvs_lang_code = 'en-US';
 
         if (in_array($uvs_selected_language, Universal_Voice_Search_Plugin::$uvs_fallback_lang_map)) {
             $uvs_lang_code = array_search($uvs_selected_language, Universal_Voice_Search_Plugin::$uvs_fallback_lang_map);
             update_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'], $uvs_lang_code);
+        } else {
+            $uvs_lang_code = $uvs_selected_language;
         }
 
         // Register plugin
         Universal_Voice_Search_Plugin::uvs_register_plugin();
+
+        $uvs_general = UVS_PLUGIN['ABS_PATH'].UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['general'];
+
+        // Get language from database as 'Universal_Voice_Search_Plugin::uvs_register_plugin()' could have set auto detected language
+        $uvs_lang_code = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'], 'en-US');
+
+        if (!file_exists($uvs_general.$uvs_lang_code)) {
+            Universal_Voice_Search_Settings_Page::uvs_inject_short_audio_phrases($uvs_lang_code);
+        }
     });
 
     /**

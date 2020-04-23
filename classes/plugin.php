@@ -69,7 +69,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     /**
      * Plugin version.
      */
-    const VERSION = '2.0.0';
+    const VERSION = '2.1.0';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
@@ -255,9 +255,6 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
 
         // Obtain third party voice services token and keys from api
         self::uvs_synch_voice_access_keys();
-
-        // Inject short audio phrases
-        Universal_Voice_Search_Settings_Page::uvs_inject_short_audio_phrases(empty(self::$uvs_selected_language) ? 'en-US' : self::$uvs_selected_language);
     }
 
     /**
@@ -356,7 +353,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         // Determine STT language context for plugin
         //##################################################################################################################
         $uvs_stt_language_context = array(
-            'isChrome' => self::$is_chrome === true ? 'Y' : 'N',
+            'isChrome' => self::$uvs_client_info['chrome'] === true ? 'Y' : 'N',
             'ibm' => array(
                 'stt' => 'N',
                 'endPoint' => null,
@@ -377,7 +374,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         $uvs_ibm_supported = UvsLanguage::ibm_supported(self::$uvs_selected_language);
         $uvs_lang_not_supported_by_vendors = false;
 
-        if (self::$is_chrome === true) {
+        if (self::$uvs_client_info['chrome'] === true) {
             if ($uvs_gcp_supported === true) {
                 $uvs_stt_language_context['gcp']['stt'] = 'Y';
             } else if ($uvs_ibm_supported === true) {
