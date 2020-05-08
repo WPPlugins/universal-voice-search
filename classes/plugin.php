@@ -49,62 +49,16 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         )
     );
 
-    // For browser and OS detection
-    public static $uvs_client_info = array(
-        'chrome'       => false,
-        'firefox'      => false,
-        'safari'       => false,
-        'edge'         => false,
-        'ie'           => false,
-        'macIE'        => false,
-        'winIE'        => false,
-        'iphoneSafari' => false,
-        'ns4'          => false,
-        'opera'        => false,
-        'mac'          => false,
-        'opera'        => false,
-        'opera'        => false
-    );
-
     /**
      * Plugin version.
      */
-    const VERSION = '2.1.0';
+    const VERSION = '2.1.1';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
      */
     protected function __construct()
     {
-        global
-        $is_iphone, // (boolean) iPhone Safari
-        $is_chrome, // (boolean) Google Chrome
-        $is_safari, // (boolean) Safari
-        $is_NS4, // (boolean) Netscape 4
-        $is_opera, // (boolean) Opera
-        $is_macIE, // (boolean) Mac Internet Explorer
-        $is_winIE, // (boolean) Windows Internet Explorer
-        $is_gecko, // (boolean) FireFox
-        $is_lynx, // (boolean)
-        $is_IE, // (boolean) Internet Explorer
-        $is_edge; // (boolean) Microsoft Edge
-
-        // Browser detection
-        self::$uvs_client_info['chrome'] = $is_chrome;
-        self::$uvs_client_info['firefox'] = $is_gecko;
-        self::$uvs_client_info['safari'] = $is_safari;
-        self::$uvs_client_info['edge'] = $is_edge;
-        self::$uvs_client_info['ie'] = $is_IE;
-        self::$uvs_client_info['macIE'] = $is_macIE;
-        self::$uvs_client_info['winIE'] = $is_winIE;
-        self::$uvs_client_info['iphoneSafari'] = $is_iphone;
-        self::$uvs_client_info['ns4'] = $is_NS4;
-        self::$uvs_client_info['opera'] = $is_opera;
-
-        // OS Detection
-        self::$uvs_client_info['mac'] = stristr( $_SERVER['HTTP_USER_AGENT'],"mac") ? true : false;
-        self::$uvs_client_info['linux'] = $is_lynx === true || stristr( $_SERVER['HTTP_USER_AGENT'],"linux") ? true : false;
-        self::$uvs_client_info['windows'] = stristr( $_SERVER['HTTP_USER_AGENT'],"windows") ? true : false;
         // Get database values
         self::$uvs_license_key = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['license_key'], null);
         self::$uvs_license_key = self::uvs_sanitize_variable_for_local_script(self::$uvs_license_key);
@@ -113,7 +67,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         self::$uvs_api_access_key = get_option('uvs_api_system_key', null);
         self::$uvs_api_access_key = self::uvs_sanitize_variable_for_local_script(self::$uvs_api_access_key);
 
-        self::$uvs_selected_language = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'], null);
+        self::$uvs_selected_language = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'], 'en-US');
         self::$uvs_selected_language = self::uvs_sanitize_variable_for_local_script(self::$uvs_selected_language);
 
         // Detect OS by user agent
@@ -170,7 +124,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         $this->hook( 'admin_enqueue_scripts', 'enqueue_admin_scripts' );
 
         if ((!empty(self::$uvs_license_key) && !empty(self::$uvs_api_access_key)) ||
-            (self::$uvs_client_info['chrome'] === true && UvsLanguage::gcp_supported(self::$uvs_selected_language))) {
+            (UVS_CLIENT['chrome'] === true && UvsLanguage::gcp_supported(self::$uvs_selected_language))) {
             $this->hook( 'wp_enqueue_scripts', 'enqueue_frontend_scripts' );
         }
 
@@ -195,24 +149,25 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         add_action ( 'wp_ajax_'.'uvs_refresh_access_keys', array($this, 'uvs_refresh_access_keys'));
 
         // Register action to hook into admin_notices to display dahsboard notices when license key is missing or invalid
-        if (empty(self::$uvs_license_key) || empty(self::$uvs_api_access_key)) {
-            add_action( 'admin_notices', array($this, 'go_pro_notice'));          
+        if ((empty(self::$uvs_license_key) || empty(self::$uvs_api_access_key)) && UVS_CLIENT['chrome'] === false) {
+            add_action( 'admin_notices', array($this, 'notice_non_chrome'));
         } 
     }
 
     /**
-     * Method as action to invoke when license key is missing
+     * Method as action to invoke when license key is missing and browser is non chrome
      */
-    public function go_pro_notice() {
+    public function notice_non_chrome() {
     ?>
         <div class="notice notice-warning is-dismissible">
             <p> <?php echo self::$uvs_admin_notice_logo; ?>
                 <br/>
-                <a target="blank" href="https://speak2web.com/plugin/#plan"><?php echo UVS_LANGUAGE_LIBRARY['other']['goProNotice']['goPro']; ?></a><?php echo UVS_LANGUAGE_LIBRARY['other']['goProNotice']['supportMoreBrowsers']; ?>
+                <?php echo "<b>".UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['warning']."</b>".UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['thisPlugin']; ?>
+                <a target="blank" href="https://speak2web.com/plugin/#plan"><?php echo UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['goPro']; ?></a><?php echo UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['supportMoreBrowsers']; ?>
             </p>
         </div>
     <?php
-    }   
+    }
 
     /**
      * Initializes the plugin, registers textdomain, etc.
@@ -353,7 +308,6 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         // Determine STT language context for plugin
         //##################################################################################################################
         $uvs_stt_language_context = array(
-            'isChrome' => self::$uvs_client_info['chrome'] === true ? 'Y' : 'N',
             'ibm' => array(
                 'stt' => 'N',
                 'endPoint' => null,
@@ -374,7 +328,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         $uvs_ibm_supported = UvsLanguage::ibm_supported(self::$uvs_selected_language);
         $uvs_lang_not_supported_by_vendors = false;
 
-        if (self::$uvs_client_info['chrome'] === true) {
+        if (UVS_CLIENT['chrome'] === true) {
             if ($uvs_gcp_supported === true) {
                 $uvs_stt_language_context['gcp']['stt'] = 'Y';
             } else if ($uvs_ibm_supported === true) {
@@ -476,6 +430,10 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         );
 
         wp_localize_script( 'uvs.text-library', 'uvsServiceLogs', $uvs_service_logs);
+
+        $uvs_mute_audio_phrases = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['mute_audio_phrases'], null);
+        $uvs_mute_audio_phrases = self::uvs_sanitize_variable_for_local_script($uvs_mute_audio_phrases);
+        wp_localize_script( 'uvs.text-library', '_uvsMuteAudioPhrases', $uvs_mute_audio_phrases);
 
         //################################################################################
         //

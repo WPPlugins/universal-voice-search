@@ -27,7 +27,8 @@ var uvsAudioPlayer = {
             let pathOfFile = typeof filePath != 'undefined' && filePath ? filePath : null;
 
             if (pathOfFile) {
-                this.htmlAudioElement.src = _uvsPath + pathOfFile;
+                let partialFilePath = !!uvsIsMuteSimon ? uvsSilenceSoundPath : pathOfFile;
+                this.htmlAudioElement.src = _uvsPath + partialFilePath;
                 this.htmlAudioElement.preload = 'auto';
                 this.lastFilePath = pathOfFile;
 

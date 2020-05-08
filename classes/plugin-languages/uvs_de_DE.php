@@ -7,18 +7,22 @@ class uvs_de_DE {
             'autoTimeoutDuration' => 'Auto-Timeout-Dauer (in Sekunden) maximum Aufnahmezeit. Geben Sie einen Wert zwischen 8 und 20 ein',
             'selectLanguage'      => 'Sprache auswählen',
             'licenseKey'          => 'Lizenz',
-            'copyYourLicenseKey'  => 'Kopieren Sie hier Ihre Lizenz. Sie können sich unter speak2web.com/wp anmelden',
+            'copyYourLicenseKey'  => 'Kopieren Sie hier Ihren Lizenzschlüssel.',
+            'subscribe'           => 'Sie können unter abonnieren ',
             'saveSettings'        => 'Speichern',
             'floatingMic'         => 'Floating Mic mit Suchleiste',
             'floatingMicOptions'  => 'Floating Mic-Optionen',
-            'selectFloatingMicPosition' => 'Wählen Sie Floating Mic Position'
+            'selectFloatingMicPosition' => 'Wählen Sie Floating Mic Position',
+            'muteAudioPhrases' => 'Spielen Sie keine Audiophrasen ab'
         ),
         'other' =>  array(
-            'goProNotice' => array(
+            'nonChromeNotice' => array(
+                'warning' => 'Warnung: ',
+                'thisPlugin' => 'Diese kostenlose Version unterstützt nur Chrome-Browser. Verwenden Sie einen Chrome-Browser, um die Funktionalität zu überprüfen oder ',
                 'goPro' => 'Gehen Sie Pro',
-                'supportMoreBrowsers' => ' und unterstützt mehr Browser wie iOS, MS Edge, FireFox und mehr.'
+                'supportMoreBrowsers' => ' um andere Webbrowser zu unterstützen.'
             ),
-            'nonHttpsNotice' => "Nicht sicher! Sie befinden sich auf einer Nicht-HTTPS-Site, die den Mikrofonzugriff einschränkt."
+            'nonHttpsNotice' => "Nicht sicher! Sie befinden sich auf einer Nicht-HTTPS-Site, die den Mikrofonzugriff einschränkt.",
         )
     );
 }

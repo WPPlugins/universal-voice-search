@@ -244,7 +244,7 @@
             var final_transcript = "";
             var ignore_onend;
 
-            if ('webkitSpeechRecognition' in window && uvsSttLanguageContext['ibm']['stt'] === false) {
+            if ('webkitSpeechRecognition' in window && uvsClientInfo['chrome'] === true && uvsSttLanguageContext['ibm']['stt'] === false) {
                 var recognition = new webkitSpeechRecognition();
                 recognition.continuous = true;
                 recognition.interimResults = true;
@@ -677,7 +677,7 @@
         let widget_final_transcript = "";
         let widget_ignore_onend;
 
-        if ('webkitSpeechRecognition' in window && uvsSttLanguageContext['ibm']['stt'] === false) {
+        if ('webkitSpeechRecognition' in window && uvsClientInfo['chrome'] === true && uvsSttLanguageContext['ibm']['stt'] === false) {
             let widgetRecognition = new webkitSpeechRecognition();
             widgetRecognition.continuous = true;
             widgetRecognition.interimResults = true;

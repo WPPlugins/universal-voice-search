@@ -4,8 +4,7 @@
 
 /* Common CSS */
 .uvs-language { 
-    width: 155px !important;
-    cursor: pointer;
+    cursor: pointer !important;
 }
 #uvsavigationSettingsWrapper {
     background-color: #f1f1f1;
@@ -33,6 +32,14 @@
     min-width: 200px;
     height: 66px;
     float: right;
+}
+#uvsSubscribe {
+    font-size: 0.9em !important;
+    font-style: italic !important; 
+    text-align: right !important;
+    padding: 3px 10px 3px 3px !important; 
+    margin-bottom: 3px !important;
+    background-color: #29f48f !important;
 }
 .uvs-setting-header-column-1,
 .uvs-setting-header-column-2 { float: left; }
@@ -83,20 +90,21 @@
     border: 1px solid #ccc;
 }
 .uvs-autotimeout-mic { 
-    
     margin-top: 5px;
 }
 .uvs-autotimeout-label {
-    font-size: 12px;
     font-weight: normal;
-    letter-spacing: 1px;
 }
 #uvsavigationSettingsWrapper .uvs-basic-config-section-title {
-    background-color: #000000;
+    background-color: #144659 !important;
     color: #ffffff;
     padding: 5px;
     text-align: center;
     cursor: default;
+}
+.uvs-dotted-border {
+    border: 1px dotted black !important;
+    padding: 10px !important;
 }
 /* End of Basic Configuration sections */
 /* Card Effect */

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Universal Voice Search
  * Description: Allows any serach box on the page to be searchable via voice.
- * Version:     2.1.0
+ * Version:     2.1.1
  * Author:      speak2web
  * Author URI:  https://speak2web.com/
  * Text Domain: universal-voice-search
@@ -39,17 +39,68 @@ $universal_voice_search_requirements_check = new Universal_Voice_Search_Requirem
 ));
 
 if ( $universal_voice_search_requirements_check->passes() ) {
+    $uvs_client_info = array(
+        'chrome' => false,
+        'firefox' => false,
+        'edge' => false,
+        'ie' => false,
+        'macSafari' => false,
+        'iosSafari' => false,
+        'opera' => false
+    );
+
+    // Chrome
+    if(stripos($_SERVER['HTTP_USER_AGENT'], 'chrome') !== false) {
+        $uvs_client_info['chrome'] = true;
+    }
+
+    // Firefox
+    if(stripos($_SERVER['HTTP_USER_AGENT'], 'firefox') !== false) {
+        $uvs_client_info['firefox'] = true;
+    }
+
+    // Edge
+    if(stripos($_SERVER['HTTP_USER_AGENT'], 'edge') !== false || stripos($_SERVER['HTTP_USER_AGENT'], 'edg') !== false) {
+        $uvs_client_info['edge'] = true;
+    }
+
+    // IE
+    if(stripos($_SERVER['HTTP_USER_AGENT'], 'msie') !== false || stripos($_SERVER['HTTP_USER_AGENT'], 'trident') !== false) {
+        $uvs_client_info['ie'] = true;
+    }
+
+    // Mac Safari
+    if(stripos($_SERVER['HTTP_USER_AGENT'], 'macintosh') !== false && stripos($_SERVER['HTTP_USER_AGENT'], 'chrome') === false && stripos($_SERVER['HTTP_USER_AGENT'], 'safari') !== false) {
+        $uvs_client_info['macSafari'] = true;
+    }
+
+    // iOS
+    if((stripos($_SERVER['HTTP_USER_AGENT'], 'iphone') !== false || stripos($_SERVER['HTTP_USER_AGENT'], 'ipad') !== false || stripos($_SERVER['HTTP_USER_AGENT'], 'ipod') !== false) && stripos($_SERVER['HTTP_USER_AGENT'], 'safari') !== false) {
+        $uvs_client_info['iosSafari'] = true;
+    }
+
+    // Opera
+    if(stripos($_SERVER['HTTP_USER_AGENT'], 'opera') !== false || stripos($_SERVER['HTTP_USER_AGENT'], 'opr') !== false) {
+        $uvs_client_info['opera'] = true;
+    }
+
+    if ($uvs_client_info['chrome'] === true && ($uvs_client_info['opera'] === true || $uvs_client_info['edge'] === true)) {
+        $uvs_client_info['chrome'] = false;
+    }
+
+    define('UVS_CLIENT', $uvs_client_info);
+
     // To get all active plugins.
     $uvs_all_active_plugins = (array) null;
 
     // Get selected language from DB and load local translation library
     $uvs_selected_language = get_option( 'uvs_selected_language', 'en-US' );
     $uvs_selected_language = empty($uvs_selected_language) ? 'en-US' : trim($uvs_selected_language);
-    $uvs_language_file_name = strtolower($uvs_selected_language) === 'de-DE' ? 'uvs_de_DE' : 'uvs_en_EN';
+    $uvs_language_file_name = $uvs_selected_language == 'de-DE' ? 'uvs_de_DE' : 'uvs_en_EN';
     include( dirname( __FILE__ ) . '/classes/plugin-languages/'.$uvs_language_file_name.'.php');
 
      try {
-        switch (strtolower($uvs_selected_language)) {
+        switch ($uvs_selected_language) {
             case 'de-DE':
                 define('UVS_LANGUAGE_LIBRARY', uvs_de_DE::UVS_LANGUAGE_LIB);
                 break;
@@ -78,19 +129,6 @@ if ( $universal_voice_search_requirements_check->passes() ) {
 
     // Inline plugin notices
     $path = plugin_basename( __FILE__ );
-
-    // Register action to hook into 'after_plugin_row_' for displaying inline notice when license is missing or invalid
-    if (empty(Universal_Voice_Search_Plugin::$uvs_license_key) || empty(Universal_Voice_Search_Plugin::$uvs_api_access_key)) {
-        // Go Pro notice
-        add_action("after_plugin_row_{$path}", function( $plugin_file, $plugin_data, $status ) {
-            echo '<tr class="active">
-                <th style="border-left: 4px solid #FFB908; background-color:#FFF8E5;">&nbsp;</th>
-                <td colspan="2" style="background-color:#FFF8E5;">
-                    <a target="blank" href="https://speak2web.com/plugin/#plan">'.UVS_LANGUAGE_LIBRARY['other']['goProNotice']['goPro'].'</a> '.UVS_LANGUAGE_LIBRARY['other']['goProNotice']['supportMoreBrowsers'].'
-                </td>
-            </tr>';
-        }, 10, 3 );      
-    }
 
     // Hook into plugin activation
     register_activation_hook(__FILE__, function() {

@@ -70,13 +70,24 @@ if (uvsIsSttLangCtx === true) {
 //####################################
 let uvsNavigator = { 'navigatorUserAgent': navigator.userAgent.toLowerCase(), 'navigatorPlatform': navigator.platform };
 var uvsClientInfo = {
-    'safari': uvsNavigator.navigatorUserAgent.indexOf('safari') > -1,
-    'chrome': uvsIsSttLangCtx === true && 'isChrome' in _uvsSttLanguageContext && _uvsSttLanguageContext['isChrome'] === 'Y' ? true : false,
+    'chrome': uvsNavigator.navigatorUserAgent.indexOf('chrome') > -1,
     'firefox': uvsNavigator.navigatorUserAgent.indexOf('firefox') > -1,
+    'edge': uvsNavigator.navigatorUserAgent.indexOf('edge') > -1 || uvsNavigator.navigatorUserAgent.indexOf('edg') > -1,
+    'ie': uvsNavigator.navigatorUserAgent.indexOf('msie') > -1 || uvsNavigator.navigatorUserAgent.indexOf('trident') > -1,
+    'opera': uvsNavigator.navigatorUserAgent.indexOf('opera') > -1 || uvsNavigator.navigatorUserAgent.indexOf('opr') > -1,
+
     'ios': !!uvsNavigator.navigatorPlatform && /iPad|iPhone|iPod/.test(uvsNavigator.navigatorPlatform),
     'android': uvsNavigator.navigatorUserAgent.indexOf("android") > -1,
-    'windows': uvsNavigator.navigatorUserAgent.indexOf("windows") > -1
+    'windows': uvsNavigator.navigatorUserAgent.indexOf("windows") > -1,
+    'linux': uvsNavigator.navigatorUserAgent.indexOf("linux") > -1,
+    
+    'macSafari': uvsNavigator.navigatorUserAgent.indexOf('mac') > -1 && uvsNavigator.navigatorUserAgent.indexOf('safari') > -1 && uvsNavigator.navigatorUserAgent.indexOf('chrome') === -1,
+    'iosSafari': this.ios === true && uvsNavigator.navigatorUserAgent.indexOf('safari') > -1,
 };
+
+if (uvsClientInfo['chrome'] === true && (uvsClientInfo['opera'] === true || uvsClientInfo['edge'] === true)) {
+    uvsClientInfo['chrome'] = false;
+}
 
 /**
  * Path map for audio files of short phrases
@@ -167,3 +178,5 @@ var uvsAlternativeResponse = {
 var uvsMessages = _uvsTextPhrases['uvsMessages'];
 var uvsErrorLibrary = _uvsTextPhrases['uvsErrorLibrary'];
 var uvsWidgetMessages = _uvsTextPhrases['uvsWidgetMessages'];
+
+var uvsIsMuteSimon = typeof _uvsMuteAudioPhrases != 'undefined' && !!_uvsMuteAudioPhrases && _uvsMuteAudioPhrases == 'yes' ? true : false;

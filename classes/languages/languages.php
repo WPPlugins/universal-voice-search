@@ -36,7 +36,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -52,7 +52,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -68,7 +68,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -84,7 +84,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -100,7 +100,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -116,7 +116,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -132,7 +132,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -148,7 +148,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -164,7 +164,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -180,7 +180,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -196,7 +196,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -212,7 +212,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -228,7 +228,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -244,7 +244,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -260,7 +260,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -276,7 +276,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "لا يمكن الوصول إلى الميكروفون",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "اكتب استعلام"
+                self::PLACEHOLDER => "أو اكتب الاستعلام الخاص بك"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "البحث الصوتي خارج الخدمة ، يرجى المحاولة مرة أخرى بعد مرور بعض الوقت"
@@ -292,7 +292,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "kann nicht auf das Mikrofon zugreifen",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Geben Sie eine Abfrage ein"
+                self::PLACEHOLDER => "oder geben Sie Ihre Anfrage ein"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Die Sprachsuche ist außer Betrieb. Bitte versuchen Sie es nach einiger Zeit erneut"
@@ -308,7 +308,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -324,7 +324,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -340,7 +340,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -356,7 +356,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -372,7 +372,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -388,7 +388,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -404,7 +404,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -420,7 +420,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -436,7 +436,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -452,7 +452,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -468,7 +468,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -484,7 +484,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -500,7 +500,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -516,7 +516,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "can not access the microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Type a query"
+                self::PLACEHOLDER => "or type your query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Voice search is out of service, Please try again after some time"
@@ -532,7 +532,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -548,7 +548,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -564,7 +564,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -580,7 +580,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -596,7 +596,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -612,7 +612,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -628,7 +628,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -644,7 +644,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -660,7 +660,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -676,7 +676,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -692,7 +692,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -708,7 +708,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -724,7 +724,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -740,7 +740,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -756,7 +756,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -772,7 +772,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -788,7 +788,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -804,7 +804,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -820,7 +820,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -836,7 +836,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no puede acceder al micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe una consulta"
+                self::PLACEHOLDER => "o escriba su consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La búsqueda por voz está fuera de servicio. Vuelve a intentarlo después de un tiempo."
@@ -852,7 +852,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ne peut pas accéder au microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Tapez une requête"
+                self::PLACEHOLDER => "ou saisissez votre requête"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La recherche vocale est hors service, veuillez réessayer après un certain temps"
@@ -868,7 +868,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ne peut pas accéder au microphone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Tapez une requête"
+                self::PLACEHOLDER => "ou saisissez votre requête"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La recherche vocale est hors service, veuillez réessayer après un certain temps"
@@ -884,7 +884,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "impossibile accedere al microfono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Digita una query"
+                self::PLACEHOLDER => "o digita la tua query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La ricerca vocale è fuori servizio. Riprova tra qualche istante"
@@ -900,7 +900,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "マイクにアクセスできない",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "クエリを入力"
+                self::PLACEHOLDER => "またはクエリを入力します"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "音声検索は利用できません。しばらくしてからもう一度お試しください"
@@ -916,7 +916,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "마이크에 액세스 할 수 없습니다",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "검색어를 입력하십시오"
+                self::PLACEHOLDER => "또는 검색어를 입력하십시오"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "음성 검색이 작동하지 않습니다. 잠시 후 다시 시도하십시오."
@@ -932,7 +932,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "heeft geen toegang tot de microfoon",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Typ een zoekopdracht"
+                self::PLACEHOLDER => "of typ uw vraag"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Spraakgestuurd zoeken is buiten dienst. Probeer het later opnieuw"
@@ -948,7 +948,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "heeft geen toegang tot de microfoon",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Typ een zoekopdracht"
+                self::PLACEHOLDER => "of typ uw vraag"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Spraakgestuurd zoeken is buiten dienst. Probeer het later opnieuw"
@@ -957,14 +957,14 @@ class UvsLanguage
         'pl-PL' => array(
             self::MESSAGES => array(
                 self::MIC_NOT_ACCESSIBLE => "Nie mogę uzyskać dostępu do mikrofonu",
-                self::BROWSER_DENIED_ACCESS => "Zabezpieczenia przeglądarki nie pozwalają mi na dostęp do mikrofonu",
+                self::BROWSER_DENIED_ACCESS => "Bezpieczeństwo twojej przeglądarki nie pozwala mi na dostęp do mikrofonu",
                 self::TRANSCRIBING => " Przepisywanie ...",
                 self::UNABLE_TO_HEAR => "Nie słyszę cię",
                 self::ASK_AGAIN => " Powiedz to jeszcze raz ....",
                 self::CAN_NOT_ACCESS_MIC => "nie ma dostępu do mikrofonu",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Wpisz zapytanie"
+                self::PLACEHOLDER => "lub wpisz zapytanie"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Wyszukiwanie głosowe nie działa. Spróbuj ponownie po pewnym czasie"
@@ -980,7 +980,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "não pode acessar o microfone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Digite uma consulta"
+                self::PLACEHOLDER => "ou digite sua consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "A pesquisa por voz está fora de serviço. Tente novamente após algum tempo"
@@ -996,7 +996,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "не может получить доступ к микрофону",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Введите запрос"
+                self::PLACEHOLDER => "или введите свой запрос"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Голосовой поиск не работает. Повторите попытку через некоторое время."
@@ -1012,7 +1012,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ไม่สามารถเข้าถึงไมโครโฟน",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "พิมพ์แบบสอบถาม"
+                self::PLACEHOLDER => "หรือพิมพ์ข้อความค้นหาของคุณ"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "การค้นหาด้วยเสียงไม่พร้อมให้บริการโปรดลองอีกครั้งในภายหลัง"
@@ -1028,7 +1028,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "mikrofona erişilemiyor",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Bir sorgu yazın"
+                self::PLACEHOLDER => "veya sorgunuzu yazın"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Sesli arama hizmet dışı, Lütfen bir süre sonra tekrar deneyin"
@@ -1044,7 +1044,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "无法访问麦克风",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "输入查询"
+                self::PLACEHOLDER => "或输入查询"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "语音搜索已停止服务，请稍后再试"
@@ -1060,7 +1060,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "无法访问麦克风",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "输入查询"
+                self::PLACEHOLDER => "或输入查询"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "语音搜索已停止服务，请稍后再试"
@@ -1076,7 +1076,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "无法访问麦克风",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "输入查询"
+                self::PLACEHOLDER => "或输入查询"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "语音搜索已停止服务，请稍后再试"
@@ -1092,7 +1092,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "не може да получи достъп до микрофона",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Въведете заявка"
+                self::PLACEHOLDER => "или въведете заявката си"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Гласовото търсене не е в употреба. Моля, опитайте отново след известно време"
@@ -1108,7 +1108,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "no pot accedir al micròfon",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escriviu una consulta"
+                self::PLACEHOLDER => "o escriviu la vostra consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "La cerca per veu està fora de servei. Torneu-ho a provar després d'un temps"
@@ -1124,7 +1124,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "nelze přistupovat k mikrofonu",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Zadejte dotaz"
+                self::PLACEHOLDER => "nebo zadejte svůj dotaz"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Hlasové vyhledávání je mimo provoz, zkuste to prosím znovu po nějaké době"
@@ -1140,7 +1140,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "har ikke adgang til mikrofonen",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Skriv en forespørgsel"
+                self::PLACEHOLDER => "eller skriv din forespørgsel"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Stemmesøgning er ude af drift. Prøv igen efter et stykke tid"
@@ -1156,7 +1156,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "δεν είναι δυνατή η πρόσβαση στο μικρόφωνο",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Πληκτρολογήστε ένα ερώτημα"
+                self::PLACEHOLDER => "ή πληκτρολογήστε το ερώτημά σας"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Η φωνητική αναζήτηση δεν λειτουργεί, Δοκιμάστε ξανά μετά από λίγο"
@@ -1172,7 +1172,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ei pääse mikrofoniin",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Kirjoita kysely"
+                self::PLACEHOLDER => "tai kirjoita kyselysi"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Äänihaku on poissa käytöstä. Yritä uudelleen jonkin ajan kuluttua"
@@ -1184,11 +1184,11 @@ class UvsLanguage
                 self::BROWSER_DENIED_ACCESS => "אבטחת הדפדפן שלך לא מאפשרת לי לגשת למיקרופון",
                 self::TRANSCRIBING => " מתמלל….",
                 self::UNABLE_TO_HEAR => "אני לא מסוגל לשמוע אותך",
-                self::ASK_AGAIN => " תגיד את זה שוב ....",
+                self::ASK_AGAIN => " חזור שנית ....",
                 self::CAN_NOT_ACCESS_MIC => "לא יכול לגשת למיקרופון",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "הקלד שאילתה"
+                self::PLACEHOLDER => "או הקלד את השאילתה שלך"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "החיפוש הקולי אינו פועל, אנא נסה שוב לאחר זמן מה"
@@ -1204,7 +1204,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "माइक्रोफ़ोन तक नहीं पहुँच सकते",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "एक क्वेरी टाइप करें"
+                self::PLACEHOLDER => "या अपनी क्वेरी टाइप करें"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "ध्वनि खोज सेवा से बाहर है, कृपया कुछ समय बाद पुन: प्रयास करें"
@@ -1220,7 +1220,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ne može pristupiti mikrofonu",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Upišite upit"
+                self::PLACEHOLDER => "ili upišite svoj upit"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Glasovna pretraga nije u funkciji. Pokušajte ponovno nakon nekog vremena"
@@ -1229,14 +1229,14 @@ class UvsLanguage
         'hu-HU' => array(
             self::MESSAGES => array(
                 self::MIC_NOT_ACCESSIBLE => "Nem tudom elérni a mikrofont",
-                self::BROWSER_DENIED_ACCESS => "A böngésző biztonsága nem teszi lehetővé a mikrofon elérését",
+                self::BROWSER_DENIED_ACCESS => "Az Ön böngészőjének biztonsága nem teszi lehetővé a mikrofon elérését",
                 self::TRANSCRIBING => " Átírás ...",
                 self::UNABLE_TO_HEAR => "Nem hallom",
                 self::ASK_AGAIN => " Mondd újra ....",
                 self::CAN_NOT_ACCESS_MIC => "nem fér hozzá a mikrofonhoz",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Írja be a lekérdezést"
+                self::PLACEHOLDER => "vagy írja be a lekérdezést"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "A hangkeresés nem működik. Kérjük, próbálkozzon újra egy idő után"
@@ -1252,7 +1252,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "tidak dapat mengakses mikrofon",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Ketikkan kueri"
+                self::PLACEHOLDER => "atau ketikkan kueri Anda"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Pencarian suara tidak berfungsi, Harap coba lagi setelah beberapa waktu"
@@ -1268,7 +1268,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "negali pasiekti mikrofono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Įveskite užklausą"
+                self::PLACEHOLDER => "arba įveskite savo užklausą"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Paieška balsu neveikia. Bandykite dar kartą po kurio laiko"
@@ -1284,7 +1284,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "nevar piekļūt mikrofonam",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Ierakstiet vaicājumu"
+                self::PLACEHOLDER => "vai ierakstiet vaicājumu"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Meklēšana ar balsi nedarbojas. Lūdzu, pēc kāda laika mēģiniet vēlreiz"
@@ -1300,7 +1300,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "har ikke tilgang til mikrofonen",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Skriv inn en spørring"
+                self::PLACEHOLDER => "eller skriv inn spørringen"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Talesøket er ikke i bruk. Prøv igjen etter litt tid"
@@ -1316,7 +1316,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "não pode acessar o microfone",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Digite uma consulta"
+                self::PLACEHOLDER => "ou digite sua consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "A pesquisa por voz está fora de serviço. Tente novamente após algum tempo"
@@ -1332,7 +1332,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "nu poate accesa microfonul",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Tastați o interogare"
+                self::PLACEHOLDER => "sau introduceți întrebarea"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Căutarea vocală este în afara serviciului. Vă rugăm să încercați din nou după ceva timp"
@@ -1348,7 +1348,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "nemá prístup k mikrofónu",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Zadajte dopyt"
+                self::PLACEHOLDER => "alebo zadajte svoj dotaz"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Hlasové vyhľadávanie je mimo prevádzky. Skúste to znova po nejakom čase"
@@ -1364,7 +1364,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ne morejo dostopati do mikrofona",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Vnesite poizvedbo"
+                self::PLACEHOLDER => "ali vnesite poizvedbo"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Glasovno iskanje ni v uporabi. Poskusite znova čez nekaj časa"
@@ -1376,11 +1376,11 @@ class UvsLanguage
                 self::BROWSER_DENIED_ACCESS => "Сигурност вашег прегледача не дозвољава ми приступ микрофону",
                 self::TRANSCRIBING => " Трансцрибинг ....",
                 self::UNABLE_TO_HEAR => "Не могу те чути",
-                self::ASK_AGAIN => " Понови ....",
+                self::ASK_AGAIN => " Реци још једном ....",
                 self::CAN_NOT_ACCESS_MIC => "не може да приступи микрофону",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Упишите упит"
+                self::PLACEHOLDER => "или упишите упит"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Гласовна претрага није у функцији. Покушајте поново након неког времена"
@@ -1396,10 +1396,10 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "har inte åtkomst till mikrofonen",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Skriv en fråga"
+                self::PLACEHOLDER => "eller skriv din fråga"
             ),
             self::ERRORS => array(
-                self::OUT_OF_SERVICE => "Röstsökning är inte i bruk. Vänligen försök igen efter en tid"
+                self::OUT_OF_SERVICE => "Röstsökning är ur funktion. Försök igen efter en tid"
             )
         ),
         'uk-UA' => array(
@@ -1412,7 +1412,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "не може отримати доступ до мікрофона",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Введіть запит"
+                self::PLACEHOLDER => "або введіть запит"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Голосовий пошук не працює, повторіть спробу через деякий час"
@@ -1428,7 +1428,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "không thể truy cập micro",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Nhập truy vấn"
+                self::PLACEHOLDER => "hoặc nhập truy vấn của bạn"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Tìm kiếm bằng giọng nói đã hết dịch vụ, Vui lòng thử lại sau một thời gian"
@@ -1444,7 +1444,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "kan nie toegang tot die mikrofoon kry nie",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Tik 'n navraag in"
+                self::PLACEHOLDER => "of tik u navraag in"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Stemsoektog is buite werking. Probeer dit weer na 'n geruime tyd"
@@ -1460,7 +1460,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ማይክሮፎኑን መድረስ አልተቻለም",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "ጥያቄ ይተይቡ"
+                self::PLACEHOLDER => "ወይም ጥያቄዎን ይተይቡ"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "የድምፅ ፍለጋ ከአገልግሎት ውጭ ነው ፣ እባክዎ ከተወሰነ ጊዜ በኋላ እንደገና ይሞክሩ"
@@ -1476,7 +1476,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "mikrofona daxil ola bilmir",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Bir sorğu yazın"
+                self::PLACEHOLDER => "ya da sorğunuzu yazın"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Səs axtarışı işləmir, bir müddətdən sonra yenidən cəhd edin"
@@ -1492,7 +1492,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "মাইক্রোফোন অ্যাক্সেস করতে পারবেন না",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "একটি প্রশ্ন টাইপ করুন"
+                self::PLACEHOLDER => "অথবা আপনার ক্যোয়ারী টাইপ করুন"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "ভয়েস অনুসন্ধানের কাজ শেষ নয়, দয়া করে কিছুক্ষণ পরে আবার চেষ্টা করুন"
@@ -1508,7 +1508,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "মাইক্রোফোন অ্যাক্সেস করতে পারবেন না",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "একটি প্রশ্ন টাইপ করুন"
+                self::PLACEHOLDER => "অথবা আপনার ক্যোয়ারী টাইপ করুন"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "ভয়েস অনুসন্ধানের কাজ শেষ নয়, দয়া করে কিছুক্ষণ পরে আবার চেষ্টা করুন"
@@ -1524,10 +1524,10 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ei pääse mikrofonile juurde",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Tippige päring"
+                self::PLACEHOLDER => "või tippige oma päring"
             ),
             self::ERRORS => array(
-                self::OUT_OF_SERVICE => "Häälotsing pole kasutusel. Proovige mõne aja pärast uuesti"
+                self::OUT_OF_SERVICE => "Häälotsing ei tööta. Proovige mõne aja pärast uuesti"
             )
         ),
         'eu-ES' => array(
@@ -1540,7 +1540,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ezin da mikrofonoan sartu",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Idatzi kontsulta bat"
+                self::PLACEHOLDER => "edo idatzi zure kontsulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Ahots bidezko bilaketa kanpoan dago. Saiatu berriro denbora pixka bat igaro ondoren"
@@ -1556,7 +1556,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "نمی توانید به میکروفون دسترسی پیدا کنید",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "یک پرس و جو تایپ کنید"
+                self::PLACEHOLDER => "یا درخواست خود را تایپ کنید"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "جستجوی صوتی غیرفعال است ، لطفاً پس از مدتی دوباره امتحان کنید"
@@ -1572,7 +1572,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "hindi ma-access ang mikropono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "I-type ang isang query"
+                self::PLACEHOLDER => "o i-type ang iyong query"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Ang paghahanap ng boses ay wala sa serbisyo, Mangyaring subukang muli pagkatapos ng ilang oras"
@@ -1588,7 +1588,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "non pode acceder ao micrófono",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Escribe unha consulta"
+                self::PLACEHOLDER => "ou escriba a consulta"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "A busca por voz está fóra de servizo. Por favor, téntao de novo despois"
@@ -1604,7 +1604,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "માઇક્રોફોનને .ક્સેસ કરી શકતા નથી",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "ક્વેરી લખો"
+                self::PLACEHOLDER => "અથવા તમારી ક્વેરી લખો"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "અવાજની શોધ સેવાની બહાર છે, કૃપા કરીને થોડા સમય પછી ફરી પ્રયાસ કરો"
@@ -1620,7 +1620,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "չի կարող մուտք գործել խոսափողը",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Մուտքագրեք հարցումը"
+                self::PLACEHOLDER => "կամ մուտքագրեք ձեր հարցումը"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Ձայնի որոնումը ծառայությունից դուրս է: Խնդրում ենք փորձել որոշ ժամանակ անց"
@@ -1636,7 +1636,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "hefur ekki aðgang að hljóðnemanum",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Sláðu inn fyrirspurn"
+                self::PLACEHOLDER => "eða sláðu inn fyrirspurn þína"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Raddleit er ekki í notkun. Vinsamlegast reyndu aftur eftir nokkurn tíma"
@@ -1652,7 +1652,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ora bisa ngakses mikropon",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Ketik query"
+                self::PLACEHOLDER => "utawa ketik query sampeyan"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Panelusuran swara ora ana ing layanan, Coba nyoba maneh sawetara wektu"
@@ -1668,7 +1668,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "მიკროფონზე წვდომა შეუძლებელია",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "ჩაწერეთ მოთხოვნა"
+                self::PLACEHOLDER => "ან ჩაწერეთ თქვენი შეკითხვა"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "ხმოვანი ძებნა არ არის გამოსული, გთხოვთ, სცადოთ გარკვეული დროის შემდეგ"
@@ -1684,7 +1684,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "មិនអាចចូលប្រើមីក្រូហ្វូនបានទេ",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "វាយសំណួរ"
+                self::PLACEHOLDER => "ឬវាយសំណួររបស់អ្នក"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "ការស្វែងរកដោយសម្លេងអស់សេវាកម្មសូមព្យាយាមម្តងទៀតនៅពេលក្រោយ"
@@ -1700,7 +1700,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ಮೈಕ್ರೊಫೋನ್ ಪ್ರವೇಶಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ"
+                self::PLACEHOLDER => "ಅಥವಾ ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "ಧ್ವನಿ ಹುಡುಕಾಟವು ಸೇವೆಯಿಂದ ಹೊರಗಿದೆ, ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
@@ -1716,7 +1716,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ບໍ່ສາມາດເຂົ້າເຖິງໄມໂຄໂຟນໄດ້",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "ພິມ ຄຳ ຖາມ"
+                self::PLACEHOLDER => "ຫຼືພິມ ຄຳ ຖາມຂອງທ່ານ"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "ການຄົ້ນຫາດ້ວຍສຽງບໍ່ໄດ້ໃຫ້ບໍລິການ, ກະລຸນາລອງ ໃໝ່ ພາຍຫຼັງທີ່ໃຊ້ເວລາ"
@@ -1732,7 +1732,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "не можат да пристапат до микрофонот",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Напишете пребарување"
+                self::PLACEHOLDER => "или напишете го вашето барање"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Гласовното пребарување не е во функција, обидете се повторно по некое време"
@@ -1748,7 +1748,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "മൈക്രോഫോൺ ആക്സസ് ചെയ്യാൻ കഴിയില്ല",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "ഒരു ചോദ്യം ടൈപ്പുചെയ്യുക"
+                self::PLACEHOLDER => "അല്ലെങ്കിൽ നിങ്ങളുടെ ചോദ്യം ടൈപ്പുചെയ്യുക"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "വോയ്‌സ് തിരയൽ സേവനത്തിന് പുറത്താണ്, കുറച്ച് സമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക"
@@ -1760,11 +1760,11 @@ class UvsLanguage
                 self::BROWSER_DENIED_ACCESS => "Таны хөтөчийн аюулгүй байдал микрофонд нэвтрэхийг зөвшөөрөхгүй байна",
                 self::TRANSCRIBING => " Хөрвүүлж байна ...",
                 self::UNABLE_TO_HEAR => "Би та нарыг сонсох боломжгүй байна",
-                self::ASK_AGAIN => " Дахиад хэл дээ ....",
+                self::ASK_AGAIN => " Дахин хэлнэ үү ....",
                 self::CAN_NOT_ACCESS_MIC => "микрофон руу нэвтрэх боломжгүй байна",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Асуулга оруулна уу"
+                self::PLACEHOLDER => "эсвэл асуулгаа бичнэ үү"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Дуун хайлт идэвхгүй байна. Хэсэг хугацааны дараа дахин оролдоно уу"
@@ -1780,7 +1780,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "मायक्रोफोनवर प्रवेश करू शकत नाही",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "क्वेरी टाइप करा"
+                self::PLACEHOLDER => "किंवा आपली क्वेरी टाइप करा"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "व्हॉइस शोध सेवाबाहेर आहे, कृपया काही वेळानंतर पुन्हा प्रयत्न करा"
@@ -1796,7 +1796,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "tidak dapat mengakses mikrofon",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Taipkan pertanyaan"
+                self::PLACEHOLDER => "atau taipkan pertanyaan anda"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Pencarian suara tidak berfungsi, Sila cuba lagi setelah beberapa ketika"
@@ -1805,14 +1805,14 @@ class UvsLanguage
         'my-MM' => array(
             self::MESSAGES => array(
                 self::MIC_NOT_ACCESSIBLE => "ကျွန်ုပ်မိုက်ခရိုဖုန်းကိုသုံးလို့မရပါဘူး",
-                self::BROWSER_DENIED_ACCESS => "သင်၏ဘရောင်ဇာလုံခြုံရေးကကျွန်ုပ်ကိုမိုက်ကရိုဖုန်းထဲဝင်ရောက်ခွင့်မပြုပါ",
+                self::BROWSER_DENIED_ACCESS => "သင်၏ဘရောင်ဇာလုံခြုံရေးကကျွန်ုပ်အားမိုက်ကရိုဖုန်းကိုအသုံးပြုခွင့်မပြုပါ",
                 self::TRANSCRIBING => " ကူးယူခြင်း ....",
                 self::UNABLE_TO_HEAR => "သင့်စကားကိုနားမထောင်နိုင်ဘူး",
                 self::ASK_AGAIN => " ထပ်ပြောပါ ....",
                 self::CAN_NOT_ACCESS_MIC => "မိုက်ခရိုဖုန်းကိုသုံးလို့မရဘူး",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "စုံစမ်းမှုတစ်ခုကိုရိုက်ထည့်ပါ"
+                self::PLACEHOLDER => "သို့မဟုတ်သင်၏စုံစမ်းမှုကိုရိုက်ထည့်ပါ"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "အသံရှာဖွေမှုသည်ပျက်နေပါပြီ။ ကျေးဇူးပြု၍ ခဏကြာပြီးမှထပ်မံကြိုးစားပါ"
@@ -1828,7 +1828,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "माइक्रोफोन पहुँच गर्न सक्दैन",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "क्वेरी टाइप गर्नुहोस्"
+                self::PLACEHOLDER => "वा तपाईंको क्वेरी टाइप गर्नुहोस्"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "आवाज खोजी सेवा बाहिर छ, केहि समय पछि पुन: प्रयास गर्नुहोस्"
@@ -1844,7 +1844,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ਮਾਈਕ੍ਰੋਫੋਨ ਐਕਸੈਸ ਨਹੀਂ ਕਰ ਸਕਦਾ",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "ਕੋਈ ਪੁੱਛਗਿੱਛ ਲਿਖੋ"
+                self::PLACEHOLDER => "ਜਾਂ ਆਪਣੀ ਪੁੱਛਗਿੱਛ ਟਾਈਪ ਕਰੋ"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "ਅਵਾਜ਼ ਦੀ ਭਾਲ ਸੇਵਾ ਤੋਂ ਬਾਹਰ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
@@ -1860,7 +1860,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "මයික්‍රෝෆෝනයට ප්‍රවේශ විය නොහැක",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "විමසුමක් ටයිප් කරන්න"
+                self::PLACEHOLDER => "හෝ ඔබේ විමසුම ටයිප් කරන්න"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "හ search සෙවීම සේවයෙන් බැහැරයි, කරුණාකර ටික වේලාවකට පසු නැවත උත්සාහ කරන්න"
@@ -1876,7 +1876,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "nuk mund të hyni në mikrofon",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Shkruaj një pyetje"
+                self::PLACEHOLDER => "ose shtypni pyetjen tuaj"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Kërkimi me zë është jashtë shërbimit, Ju lutemi provoni përsëri pas disa kohësh"
@@ -1892,7 +1892,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "teu tiasa ngaksés mikropon",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Ketik query"
+                self::PLACEHOLDER => "atanapi ngetik pamundut anjeun"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Milarian sora parantos kaluar tina jasa, Punten cobian deui saatos sababaraha waktos"
@@ -1908,7 +1908,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "haiwezi kupata kipaza sauti",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Andika swali"
+                self::PLACEHOLDER => "au chapa swali lako"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Utaftaji wa sauti hautumiki, tafadhali jaribu tena baada ya muda"
@@ -1924,7 +1924,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "haiwezi kupata kipaza sauti",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Andika swali"
+                self::PLACEHOLDER => "au chapa swali lako"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Utaftaji wa sauti hautumiki, tafadhali jaribu tena baada ya muda"
@@ -1940,7 +1940,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "மைக்ரோஃபோனை அணுக முடியாது",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "வினவலைத் தட்டச்சு செய்க"
+                self::PLACEHOLDER => "அல்லது உங்கள் வினவலைத் தட்டச்சு செய்க"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "குரல் தேடல் சேவையில் இல்லை, சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்"
@@ -1956,7 +1956,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "மைக்ரோஃபோனை அணுக முடியாது",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "வினவலைத் தட்டச்சு செய்க"
+                self::PLACEHOLDER => "அல்லது உங்கள் வினவலைத் தட்டச்சு செய்க"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "குரல் தேடல் சேவையில் இல்லை, சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்"
@@ -1972,7 +1972,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "மைக்ரோஃபோனை அணுக முடியாது",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "வினவலைத் தட்டச்சு செய்க"
+                self::PLACEHOLDER => "அல்லது உங்கள் வினவலைத் தட்டச்சு செய்க"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "குரல் தேடல் சேவையில் இல்லை, சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்"
@@ -1988,7 +1988,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "மைக்ரோஃபோனை அணுக முடியாது",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "வினவலைத் தட்டச்சு செய்க"
+                self::PLACEHOLDER => "அல்லது உங்கள் வினவலைத் தட்டச்சு செய்க"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "குரல் தேடல் சேவையில் இல்லை, சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்"
@@ -2004,7 +2004,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "మైక్రోఫోన్‌ను యాక్సెస్ చేయలేరు",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "ప్రశ్నను టైప్ చేయండి"
+                self::PLACEHOLDER => "లేదా మీ ప్రశ్నను టైప్ చేయండి"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "వాయిస్ శోధన సేవలో లేదు, దయచేసి కొంత సమయం తర్వాత మళ్లీ ప్రయత్నించండి"
@@ -2020,7 +2020,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "مائکروفون تک رسائی حاصل نہیں کرسکتے ہیں",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "ایک سوال ٹائپ کریں"
+                self::PLACEHOLDER => "یا اپنی استفسار ٹائپ کریں"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "آواز کی تلاش خدمت سے باہر ہے ، براہ کرم کچھ دیر بعد دوبارہ کوشش کریں"
@@ -2036,7 +2036,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "مائکروفون تک رسائی حاصل نہیں کرسکتے ہیں",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "ایک سوال ٹائپ کریں"
+                self::PLACEHOLDER => "یا اپنی استفسار ٹائپ کریں"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "آواز کی تلاش خدمت سے باہر ہے ، براہ کرم کچھ دیر بعد دوبارہ کوشش کریں"
@@ -2052,7 +2052,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "mikrofonga kira olmaydi",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "So‘rovni kiriting"
+                self::PLACEHOLDER => "yoki so'rovingizni kiriting"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Ovozli qidiruv ishlamayapti, birozdan keyin qayta urinib ko'ring"
@@ -2068,7 +2068,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "无法访问麦克风",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "输入查询"
+                self::PLACEHOLDER => "或输入查询"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "语音搜索已停止服务，请稍后再试"
@@ -2084,7 +2084,7 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "无法访问麦克风",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "输入查询"
+                self::PLACEHOLDER => "或输入查询"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "语音搜索已停止服务，请稍后再试"
@@ -2100,12 +2100,12 @@ class UvsLanguage
                 self::CAN_NOT_ACCESS_MIC => "ayikwazi ukufinyelela imakrofoni",
             ),
             self::WIDGET_MESSAGES => array(
-                self::PLACEHOLDER => "Thayipha umbuzo"
+                self::PLACEHOLDER => "noma thayipha umbuzo wakho"
             ),
             self::ERRORS => array(
                 self::OUT_OF_SERVICE => "Ukusesha ngezwi kuphelile, sicela uzame futhi ngemuva kwesikhashana"
             )
-        )
+        ),
     );
 
     /**
