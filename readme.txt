@@ -4,7 +4,7 @@ Tags:              voice search, iOS voice search, Microsoft Edge voice search, 
 Requires at least: 2.6  
 Tested up to:      5.3.2  
 Requires PHP:      5.3
-Stable tag:        2.1.1 
+Stable tag:        2.1.2 
 License:           GPLv2 or later  
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -210,4 +210,7 @@ personally, identifiable data. The transcript remains anonymous in the logs and 
 = 2.1.1 =
 * Removed "Go Pro Banner"
 * Added warning for users on none Chrome browsers 
+
+= 2.1.2 =
+* Fixed formatting issue
 

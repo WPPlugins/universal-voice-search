@@ -52,7 +52,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     /**
      * Plugin version.
      */
-    const VERSION = '2.1.1';
+    const VERSION = '2.1.2';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.

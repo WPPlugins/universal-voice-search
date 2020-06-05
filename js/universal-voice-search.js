@@ -5,7 +5,7 @@
 // *******               Need support? https://speak2web.com/support                         ***********
 // *******               Licensed GPLv2+                                                     ***********
 //******************************************************************************************************
-
+window.onload = (event) => {
 (function () {
     'use strict';
     
@@ -177,7 +177,7 @@
                 && speechInputWrapperStyle !== null && speechInputWrapperStyle.trim() != '') ? true : false;
             speechInputWrapperStyle = (havingInlineStyle) ? speechInputWrapperStyle + ';' : '';
             speechInputWrapper.setAttribute('style', speechInputWrapperStyle + 'display: block !important');
-            speechInputWrapper.classList.add('universal-voice-search-wrapper');
+            //speechInputWrapper.classList.add('universal-voice-search-wrapper');
             speechInputWrapper.classList.add('uvs-sanitize-form-wrapper');
 
             // Add some markup as a button to the search form
@@ -211,7 +211,8 @@
 
             // Create Wrapper to wrap around input search field like a elastic band
             var wrapper = document.createElement('div');
-            let inputCurrentStyle = window.getComputedStyle(inputEl);
+            wrapper.setAttribute('style', speechInputWrapperStyle + 'display: inline-block !important');
+            let inputCurrentStyle = window.getComputedStyle(inputEl); 
             wrapper.setAttribute('class', 'uvs-mic-band');
             wrapper.setAttribute('onclick', 'return false');
             wrapper.style.width = inputCurrentStyle.width;
@@ -234,6 +235,7 @@
 
             // Place mic button/icon exact before search input field element
             inputEl.insertAdjacentElement('beforebegin', micBtn);
+            inputEl.setAttribute('style', speechInputWrapperStyle + 'width: 100% !important;');
             inputEl.classList.add('uvs-mic-band');
 
             // Reset form style again
@@ -1025,3 +1027,4 @@
         }
     }
 })();
+};
