@@ -9,8 +9,6 @@ window.onload = (event) => {
 (function () {
     'use strict';
     
-    let uvsTimerID = 0;
-    
     // Auto timeout duration to stop listening Mic
     var uvsMicListenAutoTimeoutDuration = null;
 
@@ -25,13 +23,16 @@ window.onload = (event) => {
     uvsMicListenAutoTimeoutDuration = (uvsMicListenAutoTimeoutDuration > 20) ? 20 : uvsMicListenAutoTimeoutDuration;
     uvsMicListenAutoTimeoutDuration = uvsMicListenAutoTimeoutDuration * 1000;
 
-    // Local function to clear interval
-    function uvsClearTimer(timerInstance) {
+    // Function to clear mic reset timeout
+    function uvsClearMicResetTimeout() {
         try {
-            if (typeof (timerInstance) != 'undefined' && timerInstance !== null && timerInstance != false) {
-                clearInterval(timerInstance);
-            }
-        } catch (err) {/* do nothing for now*/ }
+            if (window.uvsMicTimeoutIdentifier) {
+                clearTimeout(window.uvsMicTimeoutIdentifier);
+                window.uvsMicTimeoutIdentifier = null;
+            }    
+        } catch(err) {
+            // Do nothing for now
+        }
     }
 
     // sanitize alpha-numeric css values to get numeric value
@@ -68,6 +69,9 @@ window.onload = (event) => {
         return uvsOneOfMicListening;
     }
 
+    // Clear any pre-existing timeouts
+    uvsClearMicResetTimeout();
+
     var inputWrapperSelectorsToSeek = [
         'form[role=search]',
         'form[class=searchform]',
@@ -91,9 +95,7 @@ window.onload = (event) => {
         'input[id=searchField]'
     ];
 
-    // Detect and decide event handler for browsers over iOS
-    var uvsIOS = !!navigator.platform && /iPad|iPhone|iPod/.test(navigator.platform);
-    var uvsMicEventToListen = (uvsIOS === true) ? 'touchend' : 'click';
+    var uvsMicEventToListen = 'click';
 
     // Detect Android OS
     var ua = navigator.userAgent.toLowerCase();
@@ -246,7 +248,7 @@ window.onload = (event) => {
             var final_transcript = "";
             var ignore_onend;
 
-            if ('webkitSpeechRecognition' in window && uvsClientInfo['chrome'] === true && uvsSttLanguageContext['ibm']['stt'] === false) {
+            if ('webkitSpeechRecognition' in window && uvsClientInfo['chrome'] === true) {
                 var recognition = new webkitSpeechRecognition();
                 recognition.continuous = true;
                 recognition.interimResults = true;
@@ -256,7 +258,6 @@ window.onload = (event) => {
                 };
 
                 recognition.onerror = function (event) {
-                    uvsClearTimer(recordTimer);
                     micBtn.classList.remove('listening');
                     recognizing = false;
 
@@ -340,30 +341,10 @@ window.onload = (event) => {
                     // micBtn.onclick = function (event) {
                     if (uvsAnyOtherMicListening(micBtn.getAttribute('id')) === true) return;
 
-                    // Deny recording if microphone is not accessible
-                    var micButtonInteracted = document.getElementById("universal-voice-search-button" + index);
-                    var classNamesInContext = micButtonInteracted.className;
-
-                    // Set interval for 20 seconds when mic is in reset/fresh state ie: when user clicked mic for recording to start
-                    if (!(typeof (classNamesInContext) != 'undefined' && classNamesInContext !== null
-                        && classNamesInContext.indexOf('listening') != -1)) {
-                        recordTimer = setInterval(function () {
-                            // Get updated list of class attached with interacted mic. As interval having its own running context
-                            var updatedClassNames = micButtonInteracted.className;
-
-                            // Trigger a click to reset and end recording. As user did not end manually.
-                            if (typeof (updatedClassNames) != 'undefined' && updatedClassNames !== null
-                                && updatedClassNames.indexOf('listening') != -1) {
-                                micButtonInteracted.click();
-                            }
-
-                            // clear the record timer interval
-                            uvsClearTimer(recordTimer);
-                            recordTimer = false;
-                        }, uvsMicListenAutoTimeoutDuration);
-                    }
-
                     if (recognizing) {
+                        // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                        uvsClearMicResetTimeout();
+                        
                         // Stop ongoing playback if nay
                         if (uvsAudioPlayer.isPlaying()) {
                             uvsAudioPlayer.stop();
@@ -387,12 +368,37 @@ window.onload = (event) => {
                         recognition.lang = !!uvsSttLanguageContext['gcp']['stt'] ? uvsSttLanguageContext['gcp']['langCode'] : 'en-US';;
                         recognition.start();
                         ignore_onend = false;
+
+                        // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                        uvsClearMicResetTimeout();
+
+                        // To set new mic reset timeout. (Based on duration from settings)
+                        window.uvsMicTimeoutIdentifier = setTimeout(function(){
+                            let updatedClassList = micBtn.classList;
+
+                            if (updatedClassList && updatedClassList.contains('listening')) {
+                                micBtn.click();
+                            }
+                        }, uvsMicListenAutoTimeoutDuration);
                     }
                 });
             } else {
                 //CODE FOR BROWSERS THAT DO NOT SUPPORT STT NATIVLY
                 // MUST USE THE BUILT IN MICROPHONE
                 micBtn.addEventListener(uvsMicEventToListen, function (event) {
+                    /**
+                     * Audio element's play method must be invoked in exact influence of user gesture to avoid auto play restriction
+                     * 
+                     */
+                    if (
+                        uvsClientInfo.ios === true
+                        || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox)
+                        || (uvsClientInfo.windows && uvsClientInfo.firefox)
+                    ) {
+                        uvsAudioPlayer.configure(uvsSilenceSoundPath);
+                        uvsAudioPlayer.play();
+                    }
+
                     if (uvsAnyOtherMicListening(micBtn.getAttribute('id')) === true) return;
 
                     // Deny recording if microphone is not accessible
@@ -419,33 +425,10 @@ window.onload = (event) => {
                             return false;
                         }
 
-                        // Get current list of class attached with interacted mic button
-                        var micButtonInteracted = document.getElementById("universal-voice-search-button" + index);
-                        var classNamesInContext = micButtonInteracted.className;
-
-                        // Set interval for 20 seconds when mic is in reset/fresh state ie: when user clicked mic for recording to start
-                        if (!(typeof (classNamesInContext) != 'undefined' && classNamesInContext !== null
-                            && classNamesInContext.indexOf('listening') != -1)) {
-                            recordTimer = setInterval(function () {
-                                // Get updated list of class attached with interacted mic. As interval having its own running context
-                                var updatedClassNames = micButtonInteracted.className;
-
-                                // Trigger a click to reset and end recording. As user did not end manually.
-                                if (typeof (updatedClassNames) != 'undefined' && updatedClassNames !== null
-                                    && updatedClassNames.indexOf('listening') != -1) {
-                                    micButtonInteracted.click();
-                                }
-
-                                // clear the record timer interval
-                                uvsClearTimer(recordTimer);
-                                recordTimer = false;
-                            }, uvsMicListenAutoTimeoutDuration);
-                        }
-
                         // User ending recording by clicking back mic
                         if (recognizing) {
-                            // clear the record timer interval when user ending recording
-                            uvsClearTimer(recordTimer);
+                            // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                            uvsClearMicResetTimeout();
 
                             // Stop recorder
                             uvsAudioRecorder.stop();
@@ -465,30 +448,7 @@ window.onload = (event) => {
                             inputEl.placeholder = uvsMessages['transcribeText'];
 
                             uvsAudioRecorder.getBuffers(function (buffers) {
-                                if (!!uvsSttLanguageContext['ibm']['stt']) {
-                                    uvsAudioRecorder.exportWAV(function (blob) {
-                                        uvsRecIndex++;
-
-                                        stt(blob, false, function (request) {
-                                            if (typeof(request) != 'undefined' && request.length != 0) {
-                                                inputEl.value = request;
-
-                                                // Play 'basic' playback
-                                                uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
-                                                    speechInputWrapper.submit(); 
-                                                });
-                                                
-                                                uvsAudioPlayer.play();
-                                            } else {
-                                                // Play 'unavailable' playback
-                                                uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
-                                                uvsAudioPlayer.play();
-
-                                                inputEl.placeholder = uvsMessages['ask'];
-                                            }
-                                        });
-                                    });
-                                } else if (!!uvsSttLanguageContext['gcp']['stt']) {
+                                if (!!uvsSttLanguageContext['gcp']['stt']) {
                                     uvsAudioRecorder.exportMonoWAV(function(blob){
                                         uvsAudioRecorder.convertBlobToBase64(blob).then(function(resultedBase64){
                                             uvsGcpStt(resultedBase64).then(function(transcriptResult){
@@ -525,6 +485,7 @@ window.onload = (event) => {
                             
                             recognizing = false;
                             return;
+
                         } else {// User started recording by clicking mic
                             micBtn.classList.add('listening');
                             event.preventDefault();
@@ -538,7 +499,19 @@ window.onload = (event) => {
 
                             recognizing = true;
                             uvsAudioRecorder.clear();
-                            uvsAudioRecorder.record(micButtonInteracted);
+                            uvsAudioRecorder.record(micBtn);
+
+                            // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                            uvsClearMicResetTimeout();
+
+                            // To set new mic reset timeout. (Based on duration from settings)
+                            window.uvsMicTimeoutIdentifier = setTimeout(function(){
+                                let updatedClassList = micBtn.classList;
+
+                                if (updatedClassList && updatedClassList.contains('listening')) {
+                                    micBtn.click();
+                                }
+                            }, uvsMicListenAutoTimeoutDuration);
                         }
                     }
                 }, false); 
@@ -679,7 +652,7 @@ window.onload = (event) => {
         let widget_final_transcript = "";
         let widget_ignore_onend;
 
-        if ('webkitSpeechRecognition' in window && uvsClientInfo['chrome'] === true && uvsSttLanguageContext['ibm']['stt'] === false) {
+        if ('webkitSpeechRecognition' in window && uvsClientInfo['chrome'] === true) {
             let widgetRecognition = new webkitSpeechRecognition();
             widgetRecognition.continuous = true;
             widgetRecognition.interimResults = true;
@@ -776,34 +749,10 @@ window.onload = (event) => {
             uvsWidgetMic.addEventListener(uvsMicEventToListen, function (event) {
                 if (uvsAnyOtherMicListening(uvsWidgetMic.getAttribute('id'), uvsWidgetMic) === true) return;
 
-                // Deny recording if microphone is not accessible
-                let classNamesInContext = uvsWidgetMic.className;
-
-                //We need to make sure that we keep track which timer is firing!
-                //To keep do so we start the timer in this function and we keep an ID in local storage to ensure we know if we are still active
-                function uvsSetTimeOut(uvsMyTimerid, uvsMicBtn, uvsTimeOutTime) {
-                    return new Promise(function (resolve) {
-                        setTimeout(function () {
-                            var updatedClassNames = uvsMicBtn.className;
-
-                            // Trigger a click to reset and end recording. As user did not end manually.
-                            if (typeof (updatedClassNames) != 'undefined' && updatedClassNames !== null
-                                && updatedClassNames.indexOf('listening') != -1 && uvsMyTimerid == uvsTimerID) {
-                                uvsMicBtn.click();
-                            }
-                            resolve('resolved');
-                        }, uvsTimeOutTime);
-                    });
-                }
-
-                // Set interval for 20 seconds when mic is in reset/fresh state ie: when user clicked mic for recording to start
-                if (!(typeof (classNamesInContext) != 'undefined' && classNamesInContext !== null
-                    && classNamesInContext.indexOf('listening') != -1)) {
-                    uvsTimerID = uvsTimerID + 1;
-                    uvsSetTimeOut(uvsTimerID, uvsWidgetMic, uvsMicListenAutoTimeoutDuration);
-                }
-
                 if (widgetRecognizing) {
+                    // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                    uvsClearMicResetTimeout();
+
                     // Stop ongoing playback if nay
                     if (uvsAudioPlayer.isPlaying()) {
                         uvsAudioPlayer.stop();
@@ -827,12 +776,37 @@ window.onload = (event) => {
                     widgetRecognition.lang = !!uvsSttLanguageContext['gcp']['stt'] ? uvsSttLanguageContext['gcp']['langCode'] : 'en-US';
                     widgetRecognition.start();
                     widget_ignore_onend = false;
+
+                    // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                    uvsClearMicResetTimeout();
+
+                    // To set new mic reset timeout. (Based on duration from settings)
+                    window.uvsMicTimeoutIdentifier = setTimeout(function(){
+                        let updatedClassList = uvsWidgetMic.classList;
+
+                        if (updatedClassList && updatedClassList.contains('listening')) {
+                            uvsWidgetMic.click();
+                        }
+                    }, uvsMicListenAutoTimeoutDuration);
                 }
             });
         } else {
             //CODE FOR BROWSERS THAT DO NOT SUPPORT STT NATIVLY
             // MUST USE THE BUILT IN MICROPHONE
             uvsWidgetMic.addEventListener(uvsMicEventToListen, function (event) {
+                /**
+                 * Audio element's play method must be invoked in exact influence of user gesture to avoid auto play restriction
+                 * 
+                 */
+                if (
+                    uvsClientInfo.ios === true
+                    || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox)
+                    || (uvsClientInfo.windows && uvsClientInfo.firefox)
+                ) {
+                    uvsAudioPlayer.configure(uvsSilenceSoundPath);
+                    uvsAudioPlayer.play();
+                }
+
                 if (uvsAnyOtherMicListening(uvsWidgetMic.getAttribute('id'), uvsWidgetMic) === true) return;
 
                 // Deny recording if microphone is not accessible
@@ -859,35 +833,11 @@ window.onload = (event) => {
                         return false;
                     }
 
-                    // Get current list of class attached with interacted mic button
-                    let classNamesInContext = uvsWidgetMic.className;
-
-                    //We need to make sure that we keep track which timer is firing!
-                    //To keep do so we start the timer in this function and we keep an ID in local storage to ensure we know if we are still active
-                    function uvsSetTimeOut(uvsMyTimerid, uvsMicBtn, uvsTimeOutTime) {
-                        return new Promise(function (resolve) {
-                            setTimeout(function () {
-                                var updatedClassNames = uvsMicBtn.className;
-
-                                // Trigger a click to reset and end recording. As user did not end manually.
-                                if (typeof (updatedClassNames) != 'undefined' && updatedClassNames !== null
-                                    && updatedClassNames.indexOf('listening') != -1 && uvsMyTimerid == uvsTimerID) {
-                                    uvsWidgetMic.click();
-                                }
-                                resolve('resolved');
-                            }, uvsTimeOutTime);
-                        });
-                    }
-
-                    // Set interval for 20 seconds when mic is in reset/fresh state ie: when user clicked mic for recording to start
-                    if (!(typeof (classNamesInContext) != 'undefined' && classNamesInContext !== null 
-                        && classNamesInContext.indexOf('listening') != -1)) {
-                        uvsTimerID = uvsTimerID + 1;
-                        uvsSetTimeOut(uvsTimerID, uvsWidgetMic, uvsMicListenAutoTimeoutDuration);
-                    }
-
                     // User ending recording by clicking back mic
                     if (widgetRecognizing) {
+                        // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                        uvsClearMicResetTimeout();
+
                         // Stop recorder
                         uvsAudioRecorder.stop();
 
@@ -904,30 +854,8 @@ window.onload = (event) => {
 
                         uvsWidgetSearch.placeholder = uvsMessages['transcribeText'];
                         
-                        uvsAudioRecorder.getBuffers(function (buffers) {
-                            if (!!uvsSttLanguageContext['ibm']['stt']) {
-                                uvsAudioRecorder.exportWAV(function (blob) {
-                                    uvsRecIndex++;
-                                
-                                    stt(blob, false, function (request) {
-                                        if (typeof(request) != 'undefined' && request.length != 0) {
-                                            uvsWidgetSearch.value = request;
-
-                                            // Play 'basic' playback
-                                            uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
-                                                uvsWidgetForm.submit();
-                                            });
-                                            uvsAudioPlayer.play();                                            
-                                        } else {
-                                            // Play 'notAudible' playback
-                                            uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
-                                            uvsAudioPlayer.play();
-
-                                            uvsWidgetSearch.placeholder = uvsMessages['ask'];
-                                        }
-                                    });
-                                });
-                            } else if (!!uvsSttLanguageContext['gcp']['stt']) {
+                        uvsAudioRecorder.getBuffers(function (buffers) {                           
+                            if (!!uvsSttLanguageContext['gcp']['stt']) {
                                 uvsAudioRecorder.exportMonoWAV(function(blob){
                                     uvsAudioRecorder.convertBlobToBase64(blob).then(function(resultedBase64){
                                         uvsGcpStt(resultedBase64).then(function(transcriptResult){
@@ -978,6 +906,18 @@ window.onload = (event) => {
                         widgetRecognizing = true;
                         uvsAudioRecorder.clear();
                         uvsAudioRecorder.record(uvsWidgetMic);
+
+                        // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                        uvsClearMicResetTimeout();
+
+                        // To set new mic reset timeout. (Based on duration from settings)
+                        window.uvsMicTimeoutIdentifier = setTimeout(function(){
+                            let updatedClassList = uvsWidgetMic.classList;
+
+                            if (updatedClassList && updatedClassList.contains('listening')) {
+                                uvsWidgetMic.click();
+                            }
+                        }, uvsMicListenAutoTimeoutDuration);
                     }
                 }
             }, false); 

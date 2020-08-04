@@ -42,7 +42,6 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         'api_url' => "https://yjonpgjqs9.execute-api.us-east-1.amazonaws.com/V2",
         'db_col_name' => 'uvs_navigation_voice_services_access_keys',
         'value' => array(
-            'ibm_stt_token' => null,
             'g_stt_key'     => null,
             'g_tts_key'     => null,
             'synched_at'    => null
@@ -52,7 +51,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     /**
      * Plugin version.
      */
-    const VERSION = '2.1.2';
+    const VERSION = '2.1.3';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
@@ -92,10 +91,6 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         $temp_access_keys_from_db = get_option(self::$uvs_voice_services_access_keys['db_col_name'], null);
 
         if (!!$temp_access_keys_from_db && is_array($temp_access_keys_from_db)) {
-            if (array_key_exists('ibm_stt_token', $temp_access_keys_from_db)) {
-                self::$uvs_voice_services_access_keys['value']['ibm_stt_token'] = $temp_access_keys_from_db['ibm_stt_token'];
-            }
-
             if (array_key_exists('g_stt_key', $temp_access_keys_from_db)) {
                 self::$uvs_voice_services_access_keys['value']['g_stt_key'] = $temp_access_keys_from_db['g_stt_key'];
             }
@@ -308,13 +303,6 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         // Determine STT language context for plugin
         //##################################################################################################################
         $uvs_stt_language_context = array(
-            'ibm' => array(
-                'stt' => 'N',
-                'endPoint' => null,
-                'token' => null,
-                'model' => null,
-                'qs' => array('token' => null, 'model' => null)
-            ),
             'gcp' => array(
                 'stt' => 'N',
                 'langCode' => null,
@@ -325,43 +313,24 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         );
 
         $uvs_gcp_supported = UvsLanguage::gcp_supported(self::$uvs_selected_language);
-        $uvs_ibm_supported = UvsLanguage::ibm_supported(self::$uvs_selected_language);
         $uvs_lang_not_supported_by_vendors = false;
 
         if (UVS_CLIENT['chrome'] === true) {
             if ($uvs_gcp_supported === true) {
                 $uvs_stt_language_context['gcp']['stt'] = 'Y';
-            } else if ($uvs_ibm_supported === true) {
-                $uvs_stt_language_context['ibm']['stt'] = 'Y';
             } else {
                 $uvs_stt_language_context['gcp']['stt'] = 'Y';
                 $uvs_lang_not_supported_by_vendors = true;
             }
         } else {
-            if ($uvs_ibm_supported === true) {
-                $uvs_stt_language_context['ibm']['stt'] = 'Y';
-            } else if ($uvs_gcp_supported === true) {
+            if ($uvs_gcp_supported === true) {
                 $uvs_stt_language_context['gcp']['stt'] = 'Y';
-            } else {
-                $uvs_stt_language_context['ibm']['stt'] = 'Y';
-                $uvs_lang_not_supported_by_vendors = true;
-            }
+            } 
         }
 
         if ($uvs_lang_not_supported_by_vendors === true) {
             self::$uvs_selected_language = 'en-US';
             update_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['selected_language'], self::$uvs_selected_language);
-        }
-
-        if ($uvs_stt_language_context['ibm']['stt'] == 'Y') {
-            $uvs_ibm_model = UvsLanguage::$ibm_language_set[self::$uvs_selected_language][UvsLanguage::LANG_CODE];
-            $uvs_ibm_token = self::$uvs_voice_services_access_keys['value']['ibm_stt_token'];
-
-            $uvs_stt_language_context['ibm']['endPoint'] = 'wss://stream.watsonplatform.net/speech-to-text/api/v1/recognize';
-            $uvs_stt_language_context['ibm']['token'] = $uvs_ibm_token;
-            $uvs_stt_language_context['ibm']['model'] = $uvs_ibm_model;
-            $uvs_stt_language_context['ibm']['qs']['token'] = '?access_token=';
-            $uvs_stt_language_context['ibm']['qs']['model'] = '&model=';
         }
 
         if ($uvs_stt_language_context['gcp']['stt'] == 'Y') {
@@ -376,7 +345,6 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
 
         wp_localize_script( 'uvs.text-library', 'uvsSelectedLanguage', self::$uvs_selected_language);
         wp_localize_script( 'uvs.text-library', '_uvsSttLanguageContext', $uvs_stt_language_context);
-        wp_localize_script( 'uvs.text-library', 'uvsIsttT', self::$uvs_voice_services_access_keys['value']['ibm_stt_token']);
         wp_localize_script( 'uvs.text-library', '_uvsTextPhrases', UvsLanguage::$textual_phrases[self::$uvs_selected_language]);
 
         wp_localize_script( 'uvs.text-library', 'uvsImagesPath', self::$uvs_url . 'images/');
@@ -758,7 +726,6 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         self::uvs_synch_voice_access_keys(true);
 
         $uvs_refreshed_keys = array(
-            'token' => self::$uvs_voice_services_access_keys['value']['ibm_stt_token'],
             'gStt' => self::$uvs_voice_services_access_keys['value']['g_stt_key']
         );
 
@@ -775,14 +742,11 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     {
         try {
             $uvs_do_synch = false;
-
-            $uvs_ibm_stt_token = self::$uvs_voice_services_access_keys['value']['ibm_stt_token'];
             $uvs_g_stt_key     = self::$uvs_voice_services_access_keys['value']['g_stt_key'];
             $uvs_g_tts_key     = self::$uvs_voice_services_access_keys['value']['g_tts_key'];
             $uvs_synched_at    = self::$uvs_voice_services_access_keys['value']['synched_at'];
 
             if (
-                empty($uvs_ibm_stt_token) || 
                 empty($uvs_g_stt_key) || 
                 empty($uvs_g_tts_key) || 
                 empty($uvs_synched_at) ||
@@ -819,7 +783,6 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
                 $response_body = wp_remote_retrieve_body($uvs_response);
                 $uvs_result = @json_decode($response_body, true);
 
-                $uvs_ibm_stt_token = array_key_exists('token',$uvs_result) ? $uvs_result['token'] : null;
                 $uvs_google_stt_key = array_key_exists('gSTT',$uvs_result) ? $uvs_result['gSTT'] : null;
                 $uvs_google_tts_key = array_key_exists('TTS',$uvs_result) ? $uvs_result['TTS'] : null;
 
@@ -829,11 +792,6 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
                  *
                  */
                 $uvs_synchable_local_keys = 0;
-
-                if (!!$uvs_ibm_stt_token) {
-                    self::$uvs_voice_services_access_keys['value']['ibm_stt_token'] = $uvs_ibm_stt_token;
-                    $uvs_synchable_local_keys += 1; 
-                }
 
                 if (!!$uvs_google_stt_key) {
                     self::$uvs_voice_services_access_keys['value']['g_stt_key'] = $uvs_google_stt_key;
@@ -852,7 +810,6 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
             }
         } catch(\Exception $ex) {
             // Nullify keys
-            self::$uvs_voice_services_access_keys['value']['ibm_stt_token'] = null;
             self::$uvs_voice_services_access_keys['value']['g_stt_key'] = null;
             self::$uvs_voice_services_access_keys['value']['g_tts_key'] = null;
             self::$uvs_voice_services_access_keys['value']['synched_at'] = null;

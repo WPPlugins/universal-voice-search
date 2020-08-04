@@ -16,13 +16,6 @@ var uvsSelectedLang = (typeof(uvsSelectedLanguage) != 'undefined' && uvsSelected
 
 var uvsIsSttLangCtx = typeof _uvsSttLanguageContext != 'undefined' && !!_uvsSttLanguageContext && _uvsSttLanguageContext instanceof Object ? true : false;
 var uvsSttLanguageContext = {
-    'ibm': {
-        'stt': null,
-        'endPoint': null,
-        'token': null,
-        'model': null,
-        'qs': {'token': null, 'model': null}
-    },
     'gcp': {
         'stt': null,
         'langCode': null,
@@ -33,22 +26,6 @@ var uvsSttLanguageContext = {
 }
 
 if (uvsIsSttLangCtx === true) {
-    //###############################
-    // IBM
-    //###############################
-    let ibm = 'ibm' in _uvsSttLanguageContext && _uvsSttLanguageContext['ibm'] instanceof Object ? _uvsSttLanguageContext['ibm'] : {};
-    uvsSttLanguageContext['ibm']['stt'] = 'stt' in ibm && ibm['stt'] == 'Y' ? true : false;
-
-    if (!!uvsSttLanguageContext['ibm']['stt']) {
-        uvsSttLanguageContext['ibm']['endPoint'] = 'endPoint' in ibm && typeof ibm['endPoint'] != 'undefined' && !!ibm['endPoint'] ? ibm['endPoint'] : null;
-        uvsSttLanguageContext['ibm']['token'] = 'token' in ibm && typeof ibm['token'] != 'undefined' && !!ibm['token'] ? ibm['token'] : null;
-        uvsSttLanguageContext['ibm']['model'] = 'model' in ibm && typeof ibm['model'] != 'undefined' && !!ibm['model'] ? ibm['model'] : null;
-
-        let qs = 'qs' in ibm && ibm['qs'] instanceof Object ? ibm['qs'] : {};
-        uvsSttLanguageContext['ibm']['qs']['token'] = 'token' in qs && typeof qs['token'] != 'undefined' && !!qs['token'] ? qs['token'] : null;
-        uvsSttLanguageContext['ibm']['qs']['model'] = 'model' in qs && typeof qs['model'] != 'undefined' && !!qs['model'] ? qs['model'] : null;
-    }
-
     //###############################
     // GCP
     //###############################

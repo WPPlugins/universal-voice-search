@@ -120,12 +120,7 @@ var uvsAudioPlayer = {
     }
 };
 
-function stt(blob, errorRecovery, cb) {
-    if (!(!!uvsSttLanguageContext['ibm']['endPoint'] && !!uvsSttLanguageContext['ibm']['token'] && !!uvsSttLanguageContext['ibm']['model'])) {
-        if (typeof cb  == 'function') cb(null);
-        return;
-    }
-    
+function stt(blob, errorRecovery, cb) {    
     if (errorRecovery == false) {
         let i = Math.floor(Math.random() * 10); 
         let resp = uvsAlternativeResponse['randomLib'];
@@ -142,78 +137,7 @@ function stt(blob, errorRecovery, cb) {
             }, 6000);
         }
     }
-    let url = uvsSttLanguageContext['ibm']['endPoint'];
-    let qs = uvsSttLanguageContext['ibm']['qs']['token'] + uvsSttLanguageContext['ibm']['token'] + uvsSttLanguageContext['ibm']['qs']['model'] + uvsSttLanguageContext['ibm']['model'];
-
-    var wsURI           = url + qs;
-    var websocket       = new WebSocket(wsURI);
-    websocket.onopen    = function (evt) { onOpen(evt) };
-    websocket.onclose   = function (evt) { onClose(evt) };
-    websocket.onmessage = function (evt) { onMessage(evt) };
-    websocket.onerror   = function (evt) { onError(evt) };
-
-    function onOpen(evt) {
-        // Log service call count
-        uvsLogServiceCall();
-
-        let message = {
-            'action': 'start',
-            'content-type': 'audio/wav',
-            'interim_results': false,
-            'max_alternatives': 3,
-            'smart_formatting': true,            
-        };
-
-        websocket.send(JSON.stringify(message));
-        websocket.send(blob);
-        websocket.send(JSON.stringify({ 'action': 'stop' }));
-    }
-
-    function onMessage(evt) {
-        let res = JSON.parse(evt.data);
-
-        if (res.results != undefined) {
-            let msg = "";
-
-            // we have a message coming back :-)
-            var foundFinal = false;
-
-            for (var k in res.results) {
-                if (res.results[k].final == true) {
-                    msg = msg + res.results[k].alternatives[0].transcript;
-                    foundFinal = true;
-                }
-            }
-
-            errcnt = 0;
-
-            if (foundFinal == true || res.results.length == 0) {
-                if (typeof(cb) === 'function') { cb(msg) };
-                websocket.close();
-            }
-        }
-    }
-
-    function onError(evt) {
-        errcnt++;
-        websocket.close();
-
-        if (!(typeof(uvsXApiKey) != 'undefined' && uvsXApiKey !== null)) return;
-
-        if (errcnt < 2) {
-            //$$$$$$$$$$$$$$$ FETCH NEW TOKEN MIGHT HAVE EXPIRED $$$$$$$$$$$$$$$$$$
-            uvsRefreshVoiceServicesKeys().then(function(result) {
-                uvsSttLanguageContext['ibm']['token'] = result;
-                stt(blob,true,cb);
-            }).catch(function(error) {
-                alert(error);
-            });
-        } else {
-            if (typeof cb  == 'function') cb(null);
-        }
-    }
-
-    function onClose(evt) { /* do nothing for now*/ }
+   
 }
 
 /**
@@ -401,11 +325,6 @@ function uvsRefreshVoiceServicesKeys() {
                     let res = JSON.parse(this.response);
 
                     if (typeof res == 'undefined') reject(uvsErrorLibrary['outOfService']);
-
-                    if (!!uvsSttLanguageContext['ibm']['stt'] && 'token' in res && !!res['token']) {
-                        resolve(res['token']);
-                        return;
-                    }
 
                     if (!!uvsSttLanguageContext['gcp']['stt'] && 'gStt' in res && !!res['gStt']) {
                         resolve(res['gStt']);

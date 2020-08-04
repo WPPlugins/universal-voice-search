@@ -2258,48 +2258,6 @@ class UvsLanguage
     );
 
     /**
-     * Static member as set of supported languages for Speech to Text (STT) service by IBM Cloud Watson Platform
-     * 
-     * Dated: 31/03/2020
-     * Reference: https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-models
-     */
-    public static $ibm_language_set = array(
-        'ar-AR' => array(self::NAME => 'Arabic (Modern Standard)', self::SHORT_PHRASE_LANG => 'ar-XA', self::LANG_CODE => 'ar-AR_BroadbandModel'),
-        'pt-BR' => array(self::NAME => 'Brazilian Portuguese', self::SHORT_PHRASE_LANG => 'pt-BR', self::LANG_CODE => 'pt-BR_BroadbandModel'),
-        'zh-CN' => array(self::NAME => 'Chinese (Mandarin)', self::SHORT_PHRASE_LANG => 'cmn-CN', self::LANG_CODE => 'zh-CN_BroadbandModel'),
-
-        'nl-NL' => array(self::NAME => 'Dutch (Beta)', self::SHORT_PHRASE_LANG => 'nl-NL', self::LANG_CODE => 'nl-NL_BroadbandModel'),
-        'en-GB' => array(self::NAME => 'English (United Kingdon)', self::SHORT_PHRASE_LANG => 'en-GB', self::LANG_CODE => 'en-GB_BroadbandModel'),
-        'en-US' => array(self::NAME => 'English (United States)', self::SHORT_PHRASE_LANG => 'en-US', self::LANG_CODE => 'en-US_BroadbandModel'),
-
-        'fr-FR' => array(self::NAME => 'French', self::SHORT_PHRASE_LANG => 'fr-FR', self::LANG_CODE => 'fr-FR_BroadbandModel'),
-        'de-DE' => array(self::NAME => 'German', self::SHORT_PHRASE_LANG => 'de-DE', self::LANG_CODE => 'de-DE_BroadbandModel'),
-        'it-IT' => array(self::NAME => 'Italian (Beta)', self::SHORT_PHRASE_LANG => 'it-IT', self::LANG_CODE => 'it-IT_BroadbandModel'),
-
-        'ja-JP' => array(self::NAME => 'Japanese', self::SHORT_PHRASE_LANG => 'ja-JP', self::LANG_CODE => 'ja-JP_BroadbandModel'),
-        'ko-KR' => array(self::NAME => 'Korean', self::SHORT_PHRASE_LANG => 'ko-KR', self::LANG_CODE => 'ko-KR_BroadbandModel'),
-        'es-AR' => array(self::NAME => 'Spanish (Argentinian, Beta)', self::SHORT_PHRASE_LANG => 'es-ES', self::LANG_CODE => 'es-AR_BroadbandModel'),
-
-        'es-ES' => array(self::NAME => 'Spanish (Castilian)', self::SHORT_PHRASE_LANG => 'es-ES', self::LANG_CODE => 'es-ES_BroadbandModel'),
-        'es-CL' => array(self::NAME => 'Spanish (Chilean, Beta)', self::SHORT_PHRASE_LANG => 'es-ES', self::LANG_CODE => 'es-CL_BroadbandModel'),
-        'es-CO' => array(self::NAME => 'Spanish (Colombian, Beta)', self::SHORT_PHRASE_LANG => 'es-ES', self::LANG_CODE => 'es-CO_BroadbandModel'),
-
-        'es-MX' => array(self::NAME => 'Spanish (Mexican, Beta)', self::SHORT_PHRASE_LANG => 'es-ES', self::LANG_CODE => 'es-MX_BroadbandModel'),
-        'es-PE' => array(self::NAME => 'Spanish (Peruvian, Beta)', self::SHORT_PHRASE_LANG => 'es-ES', self::LANG_CODE => 'es-PE_BroadbandModel'),
-    );
-
-    /**
-     * Static member method to check given lang code is exist in IBM STT language set
-     * 
-     * @param String $lang_code  Language code (eg: en-US)
-     * 
-     * @return Boolean  True if lang code exist otherwise false
-     */
-    public static function ibm_supported($lang_code) {
-        return array_key_exists($lang_code, (array) self::$ibm_language_set);
-    }
-
-    /**
      * Static member method to check given lang code is exist in Google Cloud STT language set
      * 
      * @param String $lang_code  Language code (eg: en-US)
@@ -2318,11 +2276,9 @@ class UvsLanguage
     public static function get_all_languages() {
         $uvs_all_lang_set = array();
         
-        try {
-            $uvs_diff_arr = array_diff_key(self::$ibm_language_set, self::$gcp_language_set);
-    
-            if (!empty($uvs_diff_arr)) {
-                $uvs_all_lang_set = array_merge($uvs_diff_arr, self::$gcp_language_set);
+        try {    
+            if (!empty(self::$gcp_language_set)) {
+                $uvs_all_lang_set = self::$gcp_language_set;
             } else {
                 $uvs_all_lang_set = array('en-US' => array(self::NAME => 'English (United States)', self::SHORT_PHRASE_LANG => 'en-US', self::LANG_CODE => 'en-US'));
             }
@@ -2358,11 +2314,6 @@ class UvsLanguage
 
         if (self::gcp_supported($lang_code)) {
             $uvs_lang = self::$gcp_language_set[$lang_code];
-            $uvs_valid_lang_code = true;
-        }
-
-        if ($uvs_valid_lang_code === false && self::ibm_supported($lang_code)) {
-            $uvs_lang = self::$ibm_language_set[$lang_code];
             $uvs_valid_lang_code = true;
         }
 
