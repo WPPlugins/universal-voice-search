@@ -1,3 +1,0 @@
-en-US : Beep - Beep - Beep, just kidding, One moment please
-en-US : Beep - Beep - Beep, just kidding, One moment please
-Language Code used for TTS: en-US

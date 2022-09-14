@@ -47,9 +47,9 @@ class Universal_Voice_Search_Requirements_Check {
     }
 
     public function chrome_only_plugin_inline_notice() {
-        echo '<tr class="active"><td>&nbsp;</td><td colspan="2">
+        echo esc_html('<tr class="active"><td>&nbsp;</td><td colspan="2">
         Tareq
-        </td></tr>';
+        </td></tr>');
     }
 
     /**

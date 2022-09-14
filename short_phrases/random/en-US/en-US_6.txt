@@ -1,3 +1,0 @@
-en-US : I will do my best
-en-US : I will do my best
-Language Code used for TTS: en-US

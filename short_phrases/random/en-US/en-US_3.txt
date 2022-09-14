@@ -1,3 +1,0 @@
-en-US : Just a moment, I need a brief rest
-en-US : Just a moment, I need a brief rest
-Language Code used for TTS: en-US

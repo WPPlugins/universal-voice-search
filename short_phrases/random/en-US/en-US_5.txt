@@ -1,3 +1,0 @@
-en-US : Coming right up
-en-US : Coming right up
-Language Code used for TTS: en-US

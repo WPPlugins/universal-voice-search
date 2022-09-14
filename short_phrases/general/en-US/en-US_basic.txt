@@ -1,3 +1,0 @@
-en-US : Let me search it
-en-US : Let me search it
-Language Code used for TTS: en-US

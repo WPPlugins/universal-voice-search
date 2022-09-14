@@ -101,7 +101,6 @@ class Universal_Voice_Search_Settings_Page
      */
     public static function uvs_inject_short_audio_phrases($uvs_lang_code)
     {
-        if (trim($uvs_lang_code) == 'en-US') return;
 
         $uvs_lang_file_path = $uvs_lang_code.'/'.$uvs_lang_code;
         $uvs_general = UVS_PLUGIN['ABS_PATH'].UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['general'];
@@ -134,8 +133,12 @@ class Universal_Voice_Search_Settings_Page
             for ($i = 0; $i < count($uvs_general_file_names); $i++) {
                 $uvs_file_name = $uvs_general_file_names[$i];
                 $uvs_file_exist = file_exists($uvs_general.$uvs_lang_file_path.$uvs_file_name.'.mp3');
-                $uvs_file_data = $uvs_general_lang_mismatch === true || !$uvs_file_exist ? file_get_contents('https://speak2web.com/'.UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['general'].$uvs_lang_file_path.$uvs_file_name.'.mp3') : false;
-
+                $request = $uvs_general_lang_mismatch === true || !$uvs_file_exist ? wp_remote_get('https://speak2web.com/'.UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['general'].$uvs_lang_file_path.$uvs_file_name.'.mp3') : false;
+                
+                if( is_wp_error( $request ) ) {
+                    return false;
+                }
+                $uvs_file_data = wp_remote_retrieve_body( $request );
                 if ($uvs_file_data !== false) {
                     if ($uvs_file_exist) {
                         unlink($uvs_general.$uvs_lang_file_path.$uvs_file_name.'.mp3');
@@ -198,8 +201,14 @@ class Universal_Voice_Search_Settings_Page
             for ($j = 0; $j < 10; $j++) {
                 $uvs_file_name = '_'.$j;
                 $uvs_file_exist = file_exists($uvs_random.$uvs_lang_file_path.$uvs_file_name.'.mp3');
-                $uvs_file_data = $uvs_random_lang_mismatch === true || !$uvs_file_exist  ? file_get_contents('https://speak2web.com/'.UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['random'].$uvs_lang_file_path.$uvs_file_name.'.mp3') : false;
-
+                // $uvs_file_data = $uvs_random_lang_mismatch === true || !$uvs_file_exist  ? file_get_contents('https://speak2web.com/'.UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['random'].$uvs_lang_file_path.$uvs_file_name.'.mp3') : false;
+                $request = $uvs_general_lang_mismatch === true || !$uvs_file_exist ? wp_remote_get('https://speak2web.com/'.UVS_PLUGIN['SHORT_PHRASES']['root'].UVS_PLUGIN['SHORT_PHRASES']['general'].$uvs_lang_file_path.$uvs_file_name.'.mp3') : false;
+                
+                if( is_wp_error( $request ) ) {
+                    return false;
+                }
+                $uvs_file_data = wp_remote_retrieve_body( $request );
+                
                 if ($uvs_file_data !== false) {
                     if ($uvs_file_exist) {
                         unlink($uvs_random.$uvs_lang_file_path.$uvs_file_name.'.mp3');
@@ -348,7 +357,7 @@ class Universal_Voice_Search_Settings_Page
                     <div class="uvs-setting-header-column-2">
                         <a title="Wordpress Plugin - speak2web" target="blank" href="https://speak2web.com/plugin/">
                             <img id="uvsavigationSettingsPageHeaderLogo" 
-                            src="<?php echo dirname(plugin_dir_url(__FILE__)).'/images/speak2web_logo.png'?>">
+                            src="<?php echo esc_url(dirname(plugin_dir_url(__FILE__)).'/images/speak2web_logo.png')?>">
                         </a>
                     </div>
                 </div>
@@ -366,20 +375,20 @@ class Universal_Voice_Search_Settings_Page
                         <div id="uvsBasicConfHeaderSection" class="uvs-setting-basic-config-column-1 uvs-basic-config-section-title">
                             <table id="uvsavigationBasicConfHeaderTable">
                                 <tr>
-                                    <th><h4><u><?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['basicConfiguration']; ?></u></h4></th>
+                                    <th><h4><u><?php echo esc_html(UVS_LANGUAGE_LIBRARY['basicConfig']['basicConfiguration']); ?></u></h4></th>
                                 </tr>
                             </table>
                         </div>
                         <div class="uvs-setting-basic-config-column-2">
                             <div class="uvs-basic-config-sub-row">
-                                <div><?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['selectLanguage']; ?>
-                                    <select  id="uvsLanguage" class="uvs-language" name="<?php echo self:: BASIC_CONFIG_OPTION_NAMES['selected_language']; ?>">
+                                <div><?php echo esc_html(UVS_LANGUAGE_LIBRARY['basicConfig']['selectLanguage']); ?>
+                                    <select  id="uvsLanguage" class="uvs-language" name="<?php echo esc_attr(self:: BASIC_CONFIG_OPTION_NAMES['selected_language']); ?>">
                                         <?php
                                             foreach($this->uvs_all_languages as $langCode => $lang) {
                                         ?>
                                             <option
                                                 <?php selected($langCode, $this->uvs_selected_language);?>
-                                                value=<?php echo $langCode;?>><?php echo $lang[UvsLanguage::NAME];?>
+                                                value=<?php echo esc_attr($langCode);?>><?php echo esc_attr($lang[UvsLanguage::NAME]);?>
                                             </option>
                                         <?php
                                             }
@@ -389,32 +398,39 @@ class Universal_Voice_Search_Settings_Page
                             </div>
 
                             <div class="uvs-basic-config-sub-row">
-                                <div id='uvsSubscribe'><?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['subscribe']; ?><a href="https://speak2web.com/voice-search-for-wordpress-plugin" target="_blank">https://speak2web.com/voice-search-for-wordpress-plugin</a></div>
+                                <div id='uvsSubscribe'><?php echo esc_html(UVS_LANGUAGE_LIBRARY['basicConfig']['subscribe']); ?><a href="https://speak2web.com/voice-search-for-wordpress-plugin" target="_blank">https://speak2web.com/voice-search-for-wordpress-plugin</a></div>
                                 <div class="uvs-basic-config-attached-label-column">License Key</div>
                                 <div class="uvs-basic-config-attached-input-column">
                                     <input 
                                     type="text" 
-                                    name="<?php echo self::BASIC_CONFIG_OPTION_NAMES['license_key']; ?>" 
+                                    name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['license_key']); ?>" 
                                     id="uvsavigationLicenseKey" 
-                                    placeholder="<?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['copyYourLicenseKey']; ?>" 
-                                    value="<?php echo $this->uvs_license_key; ?>"/>
+                                    placeholder="<?php echo esc_attr(UVS_LANGUAGE_LIBRARY['basicConfig']['copyYourLicenseKey']); ?>" 
+                                    value="<?php echo esc_attr($this->uvs_license_key); ?>"/>
                                 </div>
+                                <?php if (strlen($this->uvs_license_key) == 32)
+                                echo "<script type=\"text/javascript\">
+                                    var subscribe_bar = document.getElementById('uvsSubscribe'); 
+                                    subscribe_bar.style.display = 'none';
+                                    </script>
+                                ";
+                                ?>
                             </div>
                             <!-- Floating Mic Position -->
                             <div class="uvs-basic-config-sub-row">
                                 <div class="uvs-dotted-border">
-                                    <label for="<?php echo self::BASIC_CONFIG_OPTION_NAMES['floating_mic_position']; ?>">
-                                        <b><?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMicOptions']; ?></b>
+                                    <label for="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['floating_mic_position']); ?>">
+                                        <b><?php echo esc_html(UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMicOptions']); ?></b>
                                     </label><br><br>
                                     <label for="uvsFloatingMic">
                                         <input 
                                         id="uvsFloatingMic"
                                         type='checkbox' 
-                                        name="<?php echo self::BASIC_CONFIG_OPTION_NAMES['floating_mic']; ?>" 
+                                        name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['floating_mic']); ?>" 
                                         value="yes" <?php checked('yes', $this->uvs_floating_mic);?> 
-                                        > <?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMic']; ?> 
+                                        > <?php echo esc_attr(UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMic']); ?> 
                                     </label><br>
-                                    <div><?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['selectFloatingMicPosition']; ?> <select id="uvsFloatingMicPosition" name="<?php echo self:: BASIC_CONFIG_OPTION_NAMES['floating_mic_position']; ?>">
+                                    <div><?php echo esc_html(UVS_LANGUAGE_LIBRARY['basicConfig']['selectFloatingMicPosition']); ?> <select id="uvsFloatingMicPosition" name="<?php echo self:: BASIC_CONFIG_OPTION_NAMES['floating_mic_position']; ?>">
                                             <option value="Middle Right" <?php selected('Middle Right', $this->uvs_floating_mic_position);?>>Middle Right</option>
                                             <option value="Middle Left" <?php selected('Middle Left', $this->uvs_floating_mic_position);?>>Middle Left</option>
                                             <option value="Top Right" <?php selected('Top Right', $this->uvs_floating_mic_position);?>>Top Right</option>
@@ -431,23 +447,23 @@ class Universal_Voice_Search_Settings_Page
                                     <input 
                                         class="uvs-autotimeout-mic"
                                         type='number' 
-                                        name="<?php echo self::BASIC_CONFIG_OPTION_NAMES['mic_listening_timeout']; ?>" 
+                                        name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['mic_listening_timeout']); ?>" 
                                         min="8"
                                         max="20"
                                         step="1"
                                         onKeyup="uvsResetTimeoutDefaultValue(this, event)"
                                         onKeydown="uvsValidateTimeoutValue(this, event)"
-                                        value="<?php echo $this->uvs_mic_listening_timeout; ?>"
-                                    /> <?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['autoTimeoutDuration']; ?></span>
+                                        value="<?php echo esc_attr($this->uvs_mic_listening_timeout); ?>"
+                                    /> <?php echo esc_attr(UVS_LANGUAGE_LIBRARY['basicConfig']['autoTimeoutDuration']); ?></span>
                             </div>
                             <div class="uvs-basic-config-sub-row">
                                 <label for="uvsMuteAudioPhrases">
                                     <input 
                                     id="uvsMuteAudioPhrases"
                                     type='checkbox' 
-                                    name="<?php echo self::BASIC_CONFIG_OPTION_NAMES['mute_audio_phrases']; ?>" 
+                                    name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['mute_audio_phrases']); ?>" 
                                     value="yes" <?php checked('yes', $this->uvs_mute_audio_phrases);?> 
-                                    > <?php echo UVS_LANGUAGE_LIBRARY['basicConfig']['muteAudioPhrases']; ?> 
+                                    > <?php echo esc_attr(UVS_LANGUAGE_LIBRARY['basicConfig']['muteAudioPhrases']); ?> 
                                 </label>
                             </div>
                         </div>

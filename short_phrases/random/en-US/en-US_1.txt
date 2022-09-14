@@ -1,3 +1,0 @@
-en-US : I am on it
-en-US : I am on it
-Language Code used for TTS: en-US

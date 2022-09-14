@@ -1,3 +1,0 @@
-en-US : I am unable to hear you
-en-US : I am unable to hear you
-Language Code used for TTS: en-US

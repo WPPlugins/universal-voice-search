@@ -1,3 +1,0 @@
-en-US : No problem
-en-US : No problem
-Language Code used for TTS: en-US

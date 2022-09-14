@@ -51,7 +51,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     /**
      * Plugin version.
      */
-    const VERSION = '2.1.4';
+    const VERSION = '2.1.5';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
@@ -70,10 +70,10 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         self::$uvs_selected_language = self::uvs_sanitize_variable_for_local_script(self::$uvs_selected_language);
 
         // Detect OS by user agent
-        $iPod   = stripos($_SERVER['HTTP_USER_AGENT'],"iPod");
-        $iPhone = stripos($_SERVER['HTTP_USER_AGENT'],"iPhone");
-        $iPad   = stripos($_SERVER['HTTP_USER_AGENT'],"iPad");
-        $chrome_browser = stripos($_SERVER['HTTP_USER_AGENT'],"Chrome");
+        $iPod   = sanitize_text_field(stripos($_SERVER['HTTP_USER_AGENT'],"iPod"));
+        $iPhone = sanitize_text_field(stripos($_SERVER['HTTP_USER_AGENT'],"iPhone"));
+        $iPad   = sanitize_text_field(stripos($_SERVER['HTTP_USER_AGENT'],"iPad"));
+        $chrome_browser = sanitize_text_field(stripos($_SERVER['HTTP_USER_AGENT'],"Chrome"));
 
         if (!($iPod == false && $iPhone == false && $iPad == false)) { /*self::$uvs_ios = true;*/ }
 
@@ -127,8 +127,8 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         if (is_ssl() == false) {
             add_action( 'admin_notices', function(){
     ?>          <div class="notice notice-error is-dismissible">
-                    <p> <?php echo self::$uvs_admin_notice_logo; ?>
-                        <br/> <?php echo UVS_LANGUAGE_LIBRARY['other']['nonHttpsNotice']; ?>
+                    <p> <?php echo esc_html(self::$uvs_admin_notice_logo); ?>
+                        <br/> <?php echo esc_html(UVS_LANGUAGE_LIBRARY['other']['nonHttpsNotice']); ?>
                     </p>        
                 </div>
     <?php
@@ -155,10 +155,10 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     public function notice_non_chrome() {
     ?>
         <div class="notice notice-warning is-dismissible">
-            <p> <?php echo self::$uvs_admin_notice_logo; ?>
+            <p> <?php echo esc_html(self::$uvs_admin_notice_logo); ?>
                 <br/>
-                <?php echo "<b>".UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['warning']."</b>".UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['thisPlugin']; ?>
-                <a target="blank" href="https://speak2web.com/plugin/#plan"><?php echo UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['goPro']; ?></a><?php echo UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['supportMoreBrowsers']; ?>
+                <?php echo esc_html("<b>".UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['warning']."</b>".UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['thisPlugin']); ?>
+                <a target="blank" href="https://speak2web.com/plugin/#plan"><?php echo esc_html(UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['goPro']); ?></a><?php echo esc_html(UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['supportMoreBrowsers']); ?>
             </p>
         </div>
     <?php
@@ -661,7 +661,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
             // Get plugin first activation status and license key from DB 
             $uvs_license_key      = get_option('uvs_license_key', null);
             $uvs_first_activation = get_option('uvs_first_activation', null);   
-            $uvs_site_name        = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : $_SERVER['SERVER_NAME'];
+            $uvs_site_name        = sanitize_text_field(isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : $_SERVER['SERVER_NAME']);
             
             if (empty($uvs_first_activation) && empty(trim($uvs_license_key))) {
                 // Mark first activation activity flag in local DB 

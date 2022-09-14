@@ -1,3 +1,0 @@
-en-US : Just a second please
-en-US : Just a second please
-Language Code used for TTS: en-US
