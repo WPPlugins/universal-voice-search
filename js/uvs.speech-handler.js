@@ -161,15 +161,6 @@ function uvsGcpStt(base64AudioStr) {
             return;
         }
 
-        if (errcnt == 0) {
-            let i = Math.floor(Math.random() * 10); 
-            let resp = uvsAlternativeResponse['randomLib'];
-
-            // Play 'random' playback
-            uvsAudioPlayer.configure(resp[i]);
-            uvsAudioPlayer.play();
-        }
-
         let uvsXhr = new XMLHttpRequest();
 
         uvsXhr.onreadystatechange = function () {
@@ -221,6 +212,14 @@ function uvsGcpStt(base64AudioStr) {
                             });
                         } else {
                             errcnt = 0;
+                    
+                            let i = Math.floor(Math.random() * 10); 
+                            let resp = uvsAlternativeResponse['randomLib'];
+                
+                            // Play 'random' playback
+                            uvsAudioPlayer.configure(resp[i]);
+                            uvsAudioPlayer.play();
+                        
                             reject(null);
                         }
                     }

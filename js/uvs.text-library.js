@@ -157,3 +157,4 @@ var uvsErrorLibrary = _uvsTextPhrases['uvsErrorLibrary'];
 var uvsWidgetMessages = _uvsTextPhrases['uvsWidgetMessages'];
 
 var uvsIsMuteSimon = typeof _uvsMuteAudioPhrases != 'undefined' && !!_uvsMuteAudioPhrases && _uvsMuteAudioPhrases == 'yes' ? true : false;
+var uvsIsSingleClick = typeof _uvsSingleClick != 'undefined' && !!_uvsSingleClick && _uvsSingleClick == 'yes' ? true : false;

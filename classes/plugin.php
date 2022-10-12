@@ -51,7 +51,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     /**
      * Plugin version.
      */
-    const VERSION = '2.1.5';
+    const VERSION = '2.2.0';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
@@ -402,6 +402,11 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         $uvs_mute_audio_phrases = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['mute_audio_phrases'], null);
         $uvs_mute_audio_phrases = self::uvs_sanitize_variable_for_local_script($uvs_mute_audio_phrases);
         wp_localize_script( 'uvs.text-library', '_uvsMuteAudioPhrases', $uvs_mute_audio_phrases);
+
+        $uvs_single_click = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['single_click'], null);
+        $uvs_single_click = self::uvs_sanitize_variable_for_local_script($uvs_single_click);
+        wp_localize_script( 'uvs.text-library', '_uvsSingleClick', $uvs_single_click);
+
 
         //################################################################################
         //

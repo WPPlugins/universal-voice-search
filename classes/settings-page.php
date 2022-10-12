@@ -10,7 +10,8 @@ class Universal_Voice_Search_Settings_Page
         'selected_language'     => 'uvs_selected_language',
         'floating_mic'          => 'uvs_floating_mic',
         'floating_mic_position' => 'uvs_floating_mic_position',
-        'mute_audio_phrases'    => 'uvs_mute_audio_phrases'
+        'mute_audio_phrases'    => 'uvs_mute_audio_phrases',
+        'single_click'    => 'uvs_single_click'
     );
 
     private $uvs_license_key           = '';
@@ -20,6 +21,7 @@ class Universal_Voice_Search_Settings_Page
     private $uvs_floating_mic_position = 'Middle Right';
     private $uvs_all_languages         = array();
     private $uvs_mute_audio_phrases    = null;
+    private $uvs_single_click    = null;
 
     /**
      * Start up
@@ -347,7 +349,8 @@ class Universal_Voice_Search_Settings_Page
 
         // For mute audio phrases
         $this->uvs_mute_audio_phrases = strip_tags(stripslashes(get_option(self::BASIC_CONFIG_OPTION_NAMES['mute_audio_phrases'], null)));
-?>
+        $this->uvs_single_click = strip_tags(stripslashes(get_option(self::BASIC_CONFIG_OPTION_NAMES['single_click'], null)));
+?>  
         <div class="wrap">
             <div id="uvsavigationSettingsWrapper">
                 <div id="uvsavigationSettingsHeader" class="uvs-row">
@@ -466,6 +469,16 @@ class Universal_Voice_Search_Settings_Page
                                     > <?php echo esc_attr(UVS_LANGUAGE_LIBRARY['basicConfig']['muteAudioPhrases']); ?> 
                                 </label>
                             </div>
+                            <div class="uvs-basic-config-sub-row">
+                                <label for="uvsSingleClick">
+                                    <input 
+                                    id="uvsSingleClick"
+                                    type='checkbox' 
+                                    name="<?php echo esc_html(self::BASIC_CONFIG_OPTION_NAMES['single_click']); ?>" 
+                                    value="yes" <?php checked('yes', $this->uvs_single_click);?> 
+                                    > Enable single click transcription.
+                                </label>
+                            </div>
                         </div>
 
                         <div class="uvs-setting-basic-config-column-3 uvs-basic-config-sub-row">
@@ -499,6 +512,7 @@ class Universal_Voice_Search_Settings_Page
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['floating_mic']);
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['floating_mic_position']);
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['mute_audio_phrases']);
+        register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['single_click']);
     }
 }
 

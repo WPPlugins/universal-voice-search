@@ -236,3 +236,9 @@ The transcript of the spoken request is being kept in logs for a period of time 
 * Security Enhancement
 * Tested to version 6.0.1 of WP
 * Updated Description
+
+=2.2.0=
+* Added option for single click mic
+* Single Click mic starts voice input when user clicks the floating mic, no second click needed
+* Enable the feature in the settings page if desired
+
