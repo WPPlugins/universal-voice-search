@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Universal Voice Search
  * Description: Allows any serach box on the page to be searchable via voice.
- * Version:     2.2.0
+ * Version:     3.0.0
  * Author:      speak2web
  * Author URI:  https://speak2web.com/
  * Text Domain: universal-voice-search
@@ -10,7 +10,7 @@
  */
 
 /**
- * Copyright (c) 2019 speak2web
+ * Copyright (c) 2023 speak2web
  *
  * Universal Voice Search is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License, version 2 or, at
@@ -37,6 +37,50 @@ $universal_voice_search_requirements_check = new Universal_Voice_Search_Requirem
     'wp'    => '2.6',
     'file'  => __FILE__,
 ));
+class Uvs_Elementor_widget {
+
+	private static $instance = null;
+
+
+	public static function instance() {
+		if ( is_null( self::$instance ) ) {
+			self::$instance = new self();
+		}
+
+		return self::$instance;
+	}
+
+
+	private function include_widgets_files() {
+		require_once( __DIR__ . '/widgets/oembed-widget.php' );
+	}
+
+	public function register_widgets() {
+		// It's now safe to include Widgets files.
+		$this->include_widgets_files();
+
+		// Register the plugin widget classes.
+		\Elementor\Plugin::instance()->widgets_manager->register( new \Uvs_Elementor_Floating_Mic_Widget() );
+	}
+
+	public function register_categories($elements_manager){
+		$elements_manager->add_category(
+			'speak2web',
+			[
+				'title' => __('Speak2web', 'myWidget'),
+				'icon'  => 'fa fa-plug'
+			]
+		);
+	}
+
+	public function __construct() {
+		// Register the widgets.
+		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
+		add_action( 'elementor/elements/categories_registered', array( $this, 'register_categories' ) );
+
+	}
+}
+Uvs_Elementor_widget::instance();
 
 if ( $universal_voice_search_requirements_check->passes() ) {
     $uvs_client_info = array(

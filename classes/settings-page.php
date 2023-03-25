@@ -11,7 +11,8 @@ class Universal_Voice_Search_Settings_Page
         'floating_mic'          => 'uvs_floating_mic',
         'floating_mic_position' => 'uvs_floating_mic_position',
         'mute_audio_phrases'    => 'uvs_mute_audio_phrases',
-        'single_click'    => 'uvs_single_click'
+        'single_click'    => 'uvs_single_click',
+        'elementor_mic' => 'uvs_elementor'
     );
 
     private $uvs_license_key           = '';
@@ -22,6 +23,7 @@ class Universal_Voice_Search_Settings_Page
     private $uvs_all_languages         = array();
     private $uvs_mute_audio_phrases    = null;
     private $uvs_single_click    = null;
+    private $uvs_elementor = null;
 
     /**
      * Start up
@@ -349,7 +351,10 @@ class Universal_Voice_Search_Settings_Page
 
         // For mute audio phrases
         $this->uvs_mute_audio_phrases = strip_tags(stripslashes(get_option(self::BASIC_CONFIG_OPTION_NAMES['mute_audio_phrases'], null)));
+        // For single click
         $this->uvs_single_click = strip_tags(stripslashes(get_option(self::BASIC_CONFIG_OPTION_NAMES['single_click'], null)));
+        // For Elementor
+        $this->uvs_elementor = strip_tags(stripslashes(get_option(self::BASIC_CONFIG_OPTION_NAMES['elementor_mic'], null)));
 ?>  
         <div class="wrap">
             <div id="uvsavigationSettingsWrapper">
@@ -378,13 +383,13 @@ class Universal_Voice_Search_Settings_Page
                         <div id="uvsBasicConfHeaderSection" class="uvs-setting-basic-config-column-1 uvs-basic-config-section-title">
                             <table id="uvsavigationBasicConfHeaderTable">
                                 <tr>
-                                    <th><h4><u><?php echo esc_html(UVS_LANGUAGE_LIBRARY['basicConfig']['basicConfiguration']); ?></u></h4></th>
+                                    <th><h4><u><?php echo wp_kses_post(UVS_LANGUAGE_LIBRARY['basicConfig']['basicConfiguration']); ?></u></h4></th>
                                 </tr>
                             </table>
                         </div>
                         <div class="uvs-setting-basic-config-column-2">
                             <div class="uvs-basic-config-sub-row">
-                                <div><?php echo esc_html(UVS_LANGUAGE_LIBRARY['basicConfig']['selectLanguage']); ?>
+                                <div><?php echo wp_kses_post(UVS_LANGUAGE_LIBRARY['basicConfig']['selectLanguage']); ?>
                                     <select  id="uvsLanguage" class="uvs-language" name="<?php echo esc_attr(self:: BASIC_CONFIG_OPTION_NAMES['selected_language']); ?>">
                                         <?php
                                             foreach($this->uvs_all_languages as $langCode => $lang) {
@@ -401,7 +406,7 @@ class Universal_Voice_Search_Settings_Page
                             </div>
 
                             <div class="uvs-basic-config-sub-row">
-                                <div id='uvsSubscribe'><?php echo esc_html(UVS_LANGUAGE_LIBRARY['basicConfig']['subscribe']); ?><a href="https://speak2web.com/voice-search-for-wordpress-plugin" target="_blank">https://speak2web.com/voice-search-for-wordpress-plugin</a></div>
+                                <div id='uvsSubscribe'><?php echo wp_kses_post(UVS_LANGUAGE_LIBRARY['basicConfig']['subscribe']); ?><a href="https://speak2web.com/voice-search-for-wordpress-plugin" target="_blank">https://speak2web.com/voice-search-for-wordpress-plugin</a></div>
                                 <div class="uvs-basic-config-attached-label-column">License Key</div>
                                 <div class="uvs-basic-config-attached-input-column">
                                     <input 
@@ -423,7 +428,7 @@ class Universal_Voice_Search_Settings_Page
                             <div class="uvs-basic-config-sub-row">
                                 <div class="uvs-dotted-border">
                                     <label for="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['floating_mic_position']); ?>">
-                                        <b><?php echo esc_html(UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMicOptions']); ?></b>
+                                        <b><?php echo wp_kses_post(UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMicOptions']); ?></b>
                                     </label><br><br>
                                     <label for="uvsFloatingMic">
                                         <input 
@@ -433,7 +438,7 @@ class Universal_Voice_Search_Settings_Page
                                         value="yes" <?php checked('yes', $this->uvs_floating_mic);?> 
                                         > <?php echo esc_attr(UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMic']); ?> 
                                     </label><br>
-                                    <div><?php echo esc_html(UVS_LANGUAGE_LIBRARY['basicConfig']['selectFloatingMicPosition']); ?> <select id="uvsFloatingMicPosition" name="<?php echo self:: BASIC_CONFIG_OPTION_NAMES['floating_mic_position']; ?>">
+                                    <div><?php echo wp_kses_post(UVS_LANGUAGE_LIBRARY['basicConfig']['selectFloatingMicPosition']); ?> <select id="uvsFloatingMicPosition" name="<?php echo self:: BASIC_CONFIG_OPTION_NAMES['floating_mic_position']; ?>">
                                             <option value="Middle Right" <?php selected('Middle Right', $this->uvs_floating_mic_position);?>>Middle Right</option>
                                             <option value="Middle Left" <?php selected('Middle Left', $this->uvs_floating_mic_position);?>>Middle Left</option>
                                             <option value="Top Right" <?php selected('Top Right', $this->uvs_floating_mic_position);?>>Top Right</option>
@@ -474,9 +479,19 @@ class Universal_Voice_Search_Settings_Page
                                     <input 
                                     id="uvsSingleClick"
                                     type='checkbox' 
-                                    name="<?php echo esc_html(self::BASIC_CONFIG_OPTION_NAMES['single_click']); ?>" 
+                                    name="<?php echo wp_kses_post(self::BASIC_CONFIG_OPTION_NAMES['single_click']); ?>"
                                     value="yes" <?php checked('yes', $this->uvs_single_click);?> 
                                     > Enable single click transcription.
+                                </label>
+                            </div>
+                            <div class="uvs-basic-config-sub-row">
+                                <label for="uvsElementorSettings">
+                                    <input
+                                    id="uvsElementorSettings"
+                                    type='checkbox'
+                                    name="<?php echo wp_kses_post(self::BASIC_CONFIG_OPTION_NAMES['elementor_mic']); ?>"
+                                    value="yes" <?php checked('yes', $this->uvs_elementor);?>
+                                    > Enable Elementor.
                                 </label>
                             </div>
                         </div>
@@ -513,6 +528,7 @@ class Universal_Voice_Search_Settings_Page
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['floating_mic_position']);
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['mute_audio_phrases']);
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['single_click']);
+        register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['elementor_mic']);
     }
 }
 

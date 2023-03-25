@@ -11,8 +11,8 @@
 //####################################
 // PLUGIN LANGUAGE
 //####################################
-var uvsTypeOfSelectedLanguage = (typeof(uvsSelectedLanguage) != 'undefined' && uvsSelectedLanguage !== null) ? uvsSelectedLanguage.trim() : 'English';
-var uvsSelectedLang = (typeof(uvsSelectedLanguage) != 'undefined' && uvsSelectedLanguage !== null) ? uvsSelectedLanguage.trim() : 'en-US';
+var uvsTypeOfSelectedLanguage = (typeof(vs.uvsSelectedLanguage) != 'undefined' && vs.uvsSelectedLanguage !== null) ? vs.uvsSelectedLanguage.trim() : 'English';
+var uvsSelectedLang = (typeof(vs.uvsSelectedLanguage) != 'undefined' && vs.uvsSelectedLanguage !== null) ? vs.uvsSelectedLanguage.trim() : 'en-US';
 
 var uvsIsSttLangCtx = typeof _uvsSttLanguageContext != 'undefined' && !!_uvsSttLanguageContext && _uvsSttLanguageContext instanceof Object ? true : false;
 var uvsSttLanguageContext = {
@@ -156,5 +156,6 @@ var uvsMessages = _uvsTextPhrases['uvsMessages'];
 var uvsErrorLibrary = _uvsTextPhrases['uvsErrorLibrary'];
 var uvsWidgetMessages = _uvsTextPhrases['uvsWidgetMessages'];
 
-var uvsIsMuteSimon = typeof _uvsMuteAudioPhrases != 'undefined' && !!_uvsMuteAudioPhrases && _uvsMuteAudioPhrases == 'yes' ? true : false;
-var uvsIsSingleClick = typeof _uvsSingleClick != 'undefined' && !!_uvsSingleClick && _uvsSingleClick == 'yes' ? true : false;
+var uvsIsMuteSimon = typeof vs._uvsMuteAudioPhrases != 'undefined' && !!vs._uvsMuteAudioPhrases && vs._uvsMuteAudioPhrases == 'yes' ? true : false;
+var uvsIsSingleClick = typeof vs._uvsSingleClick != 'undefined' && !!vs._uvsSingleClick && vs._uvsSingleClick == 'yes' ? true : false;
+var uvsIsElementor = typeof vs._uvsElementor != 'undefined' && !!vs._uvsElementor && vs._uvsElementor == 'yes' ? true : false;

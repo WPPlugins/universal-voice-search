@@ -51,7 +51,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     /**
      * Plugin version.
      */
-    const VERSION = '2.2.0';
+    const VERSION = '3.0.0';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
@@ -127,8 +127,8 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         if (is_ssl() == false) {
             add_action( 'admin_notices', function(){
     ?>          <div class="notice notice-error is-dismissible">
-                    <p> <?php echo esc_html(self::$uvs_admin_notice_logo); ?>
-                        <br/> <?php echo esc_html(UVS_LANGUAGE_LIBRARY['other']['nonHttpsNotice']); ?>
+                    <p> <?php echo wp_kses_post(self::$uvs_admin_notice_logo); ?>
+                        <br/> <?php echo wp_kses_post(UVS_LANGUAGE_LIBRARY['other']['nonHttpsNotice']); ?>
                     </p>        
                 </div>
     <?php
@@ -155,10 +155,10 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     public function notice_non_chrome() {
     ?>
         <div class="notice notice-warning is-dismissible">
-            <p> <?php echo esc_html(self::$uvs_admin_notice_logo); ?>
+            <p> <?php echo wp_kses_post(self::$uvs_admin_notice_logo); ?>
                 <br/>
-                <?php echo esc_html("<b>".UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['warning']."</b>".UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['thisPlugin']); ?>
-                <a target="blank" href="https://speak2web.com/plugin/#plan"><?php echo esc_html(UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['goPro']); ?></a><?php echo esc_html(UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['supportMoreBrowsers']); ?>
+                <?php echo wp_kses_post("<b>".UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['warning']."</b>".UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['thisPlugin']); ?>
+                <a target="blank" href="https://speak2web.com/plugin/#plan"><?php echo wp_kses_post(UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['goPro']); ?></a><?php echo wp_kses_post(UVS_LANGUAGE_LIBRARY['other']['nonChromeNotice']['supportMoreBrowsers']); ?>
             </p>
         </div>
     <?php
@@ -343,12 +343,10 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
             $uvs_stt_language_context['gcp']['qs']['key'] = '?key=';
         }
 
-        wp_localize_script( 'uvs.text-library', 'uvsSelectedLanguage', self::$uvs_selected_language);
         wp_localize_script( 'uvs.text-library', '_uvsSttLanguageContext', $uvs_stt_language_context);
         wp_localize_script( 'uvs.text-library', '_uvsTextPhrases', UvsLanguage::$textual_phrases[self::$uvs_selected_language]);
 
-        wp_localize_script( 'uvs.text-library', 'uvsImagesPath', self::$uvs_url . 'images/');
-        wp_localize_script( 'uvs.text-library', '_uvsPath', UVS_PLUGIN['ABS_URL']);
+        wp_add_inline_script( 'uvs.text-library', 'uvsWorkerPath ='.json_encode($this->get_url(). 'js/recorderjs/uvs.audio-recorder-worker'.self::$uvs_file_type.'.js'));
 
         $count_nonce = wp_create_nonce( 'service_call_count' );
         $uvs_keys_refresh_nonce = wp_create_nonce( 'keys_refresh' );
@@ -361,14 +359,9 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
 
         $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
         $domainName = $_SERVER['SERVER_NAME'];
-        wp_localize_script( 'uvs.text-library', 'uvsCurrentHostName', $protocol.$domainName);
-
-        wp_localize_script( 'uvs.text-library', 'uvsWorkerPath', $this->get_url(). 'js/recorderjs/uvs.audio-recorder-worker'.self::$uvs_file_type.'.js');
 
         $uvs_floating_mic = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['floating_mic'], null);
         $uvs_floating_mic = self::uvs_sanitize_variable_for_local_script($uvs_floating_mic);
-        wp_localize_script( 'uvs.text-library', 'uvsFloatingMic', $uvs_floating_mic);
-        wp_localize_script( 'uvs.text-library', 'uvsSelectedMicPosition', self::$uvs_floating_mic_position);
 
         wp_localize_script( 'uvs.text-library', 'universal_voice_search', array(
             'button_message' => __( 'Speech Input', 'universal-voice-search' ),
@@ -382,9 +375,6 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
             update_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['mic_listening_timeout'], '8');
             $uvs_mic_listening_timeout = '8';
         }
-
-        wp_localize_script( 'uvs.text-library', 'uvsMicListenTimeoutDuration', $uvs_mic_listening_timeout);
-        wp_localize_script( 'uvs.text-library', 'uvsXApiKey', self::$uvs_api_access_key);
 
         $uvs_current_value = get_option('uvs_current_value', "0");
         $uvs_last_value = get_option('uvs_last_value', "0");
@@ -401,12 +391,29 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
 
         $uvs_mute_audio_phrases = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['mute_audio_phrases'], null);
         $uvs_mute_audio_phrases = self::uvs_sanitize_variable_for_local_script($uvs_mute_audio_phrases);
-        wp_localize_script( 'uvs.text-library', '_uvsMuteAudioPhrases', $uvs_mute_audio_phrases);
 
         $uvs_single_click = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['single_click'], null);
         $uvs_single_click = self::uvs_sanitize_variable_for_local_script($uvs_single_click);
-        wp_localize_script( 'uvs.text-library', '_uvsSingleClick', $uvs_single_click);
 
+        $uvs_elementor = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['elementor_mic'], null);
+        $uvs_elementor = self::uvs_sanitize_variable_for_local_script($uvs_elementor);
+
+
+        $uvs_localizer = array(
+            '_uvsSingleClick' => $uvs_single_click,
+            '_uvsElementor' => $uvs_elementor,
+            '_uvsMuteAudioPhrases' => $uvs_mute_audio_phrases,
+            'uvsMicListenTimeoutDuration' => $uvs_mic_listening_timeout,
+            'uvsXApiKey' => self::$uvs_api_access_key,
+            'uvsFloatingMic' => $uvs_floating_mic,
+            'uvsSelectedMicPosition' => self::$uvs_floating_mic_position,
+            'uvsCurrentHostName' => $protocol.$domainName,
+            'uvsSelectedLanguage' => self::$uvs_selected_language,
+            'uvsImagesPath' => self::$uvs_url . 'images/',
+            '_uvsPath' => UVS_PLUGIN['ABS_URL']
+        );
+
+        wp_localize_script( 'uvs.text-library', 'vs', $uvs_localizer);
 
         //################################################################################
         //

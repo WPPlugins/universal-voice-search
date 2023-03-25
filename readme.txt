@@ -1,10 +1,10 @@
 ﻿=== Universal Voice Search ===
 Contributors:      mspanwa2   
-Tags:              voice search, iOS voice search, Microsoft Edge voice search, multi platform voice search, voice, AI, speech, FireFox voice search, api,  
+Tags:              voice search, iOS voice search, Microsoft Edge voice search, multi platform voice search, voice, AI, speech, FireFox voice search, api, elementor, page builder
 Requires at least: 2.6  
-Tested up to:      6.0.1 
+Tested up to:      6.1.1 
 Requires PHP:      5.3
-Stable tag:        2.1.5 
+Stable tag:        3.0.0 
 License:           GPLv2 or later  
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -15,9 +15,13 @@ The plugin will automatically detect end of speech and submit your search to the
 
 https://www.youtube.com/watch?v=ru1PLUsisl4
 
+= ELEMENTOR PAGE BUILDER SUPPORT NOW INCLUDED =
+
+Place a microphone anywhere on your site. Control the icon, color, and other advanced design features when deploying this exciting new feature. 
+
 = ETHICAL PRIVACY FOCUSED VOICE ASSISTANCE & SEARCH FOR YOUR WEBSITE =
 
-This plugin adds voice search features to your website that optimize user experience. Upon installation you'll be able to choose from 130+ languages we support and instantly add a microphone to every search bar as well as a floating icon to every page. 
+This plugin adds voice search features to your website that optimize user experience. Upon installation you'll be able to choose from 130+ languages we support and instantly add a microphone to every search bar as well as a floating icon to every page or take advantage of the Elementor Microphone widget to enable voice search. 
 
 Our service helps you to stay compliant with privacy regulations because we do not store or retain any user generated content or personally identifying information. As one of the earliest members and contributors to The Open Voice Network, a Community of The Linux Foundation, we have made it our goal to deliver services in voice tech that meet even the most demanding standards and guidelines. 
 
@@ -242,3 +246,7 @@ The transcript of the spoken request is being kept in logs for a period of time 
 * Single Click mic starts voice input when user clicks the floating mic, no second click needed
 * Enable the feature in the settings page if desired
 
+=3.0.0=
+* Added Elementor support
+* Upgraded to Wordpress 6.1.1
+* Upgraded to PHP 8.0

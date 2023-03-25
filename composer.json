@@ -1,7 +1,7 @@
 {
   "name": "speak2web/universal-voice-search",
   "description": "Allows user to fill up text fields via voice.",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "type": "wordpress-plugin",
   "license": "GPL-2.0+",
   "authors": [

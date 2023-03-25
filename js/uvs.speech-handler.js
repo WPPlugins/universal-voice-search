@@ -11,7 +11,7 @@ if (typeof String.prototype.trim !== 'function') { String.prototype.trim = funct
 
 var respTimeOut = false;
 var errcnt = 0;
-let uvsHostName = typeof(uvsCurrentHostName) != 'undefined' ? uvsCurrentHostName : null;
+let uvsHostName = typeof(vs.uvsCurrentHostName) != 'undefined' ? vs.uvsCurrentHostName : null;
 
 /**
  * An audio player handler Object
@@ -28,7 +28,7 @@ var uvsAudioPlayer = {
 
             if (pathOfFile) {
                 let partialFilePath = !!uvsIsMuteSimon ? uvsSilenceSoundPath : pathOfFile;
-                this.htmlAudioElement.src = _uvsPath + partialFilePath;
+                this.htmlAudioElement.src = vs._uvsPath + partialFilePath;
                 this.htmlAudioElement.preload = 'auto';
                 this.lastFilePath = pathOfFile;
 

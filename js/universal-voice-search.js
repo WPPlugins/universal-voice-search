@@ -12,8 +12,8 @@ window.onload = (event) => {
     // Auto timeout duration to stop listening Mic
     var uvsMicListenAutoTimeoutDuration = null;
 
-    if (typeof(uvsMicListenTimeoutDuration) != 'undefined' && uvsMicListenTimeoutDuration !== null) {
-        uvsMicListenAutoTimeoutDuration = parseInt(uvsMicListenTimeoutDuration);
+    if (typeof(vs.uvsMicListenTimeoutDuration) != 'undefined' && vs.uvsMicListenTimeoutDuration !== null) {
+        uvsMicListenAutoTimeoutDuration = parseInt(vs.uvsMicListenTimeoutDuration);
         uvsMicListenAutoTimeoutDuration = isNaN(uvsMicListenAutoTimeoutDuration) ? 8 : uvsMicListenAutoTimeoutDuration;
     } else {
         uvsMicListenAutoTimeoutDuration = 8;
@@ -191,7 +191,7 @@ window.onload = (event) => {
 
              // Add mic image icon
             var uvsMicIcon = document.createElement('img');
-            uvsMicIcon.setAttribute('src', uvsImagesPath + 'uvs_mic.svg');
+            uvsMicIcon.setAttribute('src', vs.uvsImagesPath + 'uvs_mic.svg');
             uvsMicIcon.setAttribute('class', 'uvs-mic-image');
 
             micBtn.appendChild(uvsMicIcon);
@@ -417,7 +417,7 @@ window.onload = (event) => {
 
                     function listenEvent() {
                         // If API system key is unavailable then acknowledge service unavailability and stop voice navigation.
-                        if (!(typeof (uvsXApiKey) != 'undefined' && uvsXApiKey !== null)) {
+                        if (!(typeof (vs.uvsXApiKey) != 'undefined' && vs.uvsXApiKey !== null)) {
                             // Play 'unavailable' playback
                             uvsAudioPlayer.configure(uvsAlternativeResponse['unavailable']);
                             uvsAudioPlayer.play();
@@ -519,8 +519,7 @@ window.onload = (event) => {
         } catch (err) {  /* do nothing */ }
     });
 
-    // Load dloating mic with search bar
-    if (uvsFloatingMic && uvsFloatingMic === 'yes') {
+    // Load floating mic with search bar
         //############################# Floating mic - Widget ###################################
         let uvsDocFragment = document.createDocumentFragment();
         // Create root/widget wrapper
@@ -528,7 +527,7 @@ window.onload = (event) => {
 
         let uvsWrapperMicPositionClass = 'uvs-widget-wrapper-middle-right';
         let uvsChatWrapperMicPositionClass = 'uvs-widget-chat-wrapper-middle-right';
-        let uvsMicPosition =  uvsSelectedMicPosition ? uvsSelectedMicPosition.toLowerCase() : 'middle right';
+        let uvsMicPosition =  vs.uvsSelectedMicPosition ? vs.uvsSelectedMicPosition.toLowerCase() : 'middle right';
     
         switch (uvsMicPosition) {
             case 'middle left':
@@ -574,7 +573,7 @@ window.onload = (event) => {
 
         // Create and append mic icon/image to mic wrapper
         let uvsWidgetMicImg = document.createElement('img');
-        uvsWidgetMicImg.setAttribute('src', uvsImagesPath + 'uvs-widget-mic-black.svg');
+        uvsWidgetMicImg.setAttribute('src', vs.uvsImagesPath + 'uvs-widget-mic-black.svg');
         uvsWidgetMic.appendChild(uvsWidgetMicImg);
 
         // Create button wrapper next to input text field
@@ -622,15 +621,17 @@ window.onload = (event) => {
         // ################################ Widget Toggle button #########################
         // Create a widget toggle button wrapper
         let uvsWidgetToggleButton = document.createElement('a');
-        uvsWidgetToggleButton.setAttribute('id', 'uvsWidgetToggleButton');
-        uvsWidgetToggleButton.setAttribute('class', 'uvs-widget-button');
 
         // Create toggle button icon element
         let uvsWidgetIcon = document.createElement('div');
-        uvsWidgetIcon.setAttribute('class', 'uvs-widget-icon uvs-widget-toggle-button uvs-toggle-btn-mic');
 
-        // Append toggle button icon to toggle button wrapper
-        uvsWidgetToggleButton.appendChild(uvsWidgetIcon);
+        if(vs.uvsFloatingMic && vs.uvsFloatingMic === 'yes'){
+            uvsWidgetToggleButton.setAttribute('id', 'uvsWidgetToggleButton');
+            uvsWidgetToggleButton.setAttribute('class', 'uvs-widget-button');
+            uvsWidgetIcon.setAttribute('class', 'uvs-widget-icon uvs-widget-toggle-button uvs-toggle-btn-mic');
+            // Append toggle button icon to toggle button wrapper
+            uvsWidgetToggleButton.appendChild(uvsWidgetIcon);
+        }
 
         // Append chat wrapper and toggle button to widget wrapper
         uvsWidgetWrapper.appendChild(uvsWidgetChatWrapper);
@@ -652,9 +653,341 @@ window.onload = (event) => {
         let widget_final_transcript = "";
         let widget_ignore_onend;
 
+        /**
+         * Function for add pulse animation in elementor mic
+         *
+         */
+        function uvsElementorMicPulseAnimation(uvsElementorMicElement) {
+            let size = 0, left = 0;
+            if (uvsElementorMicElement.clientHeight >= 80) {
+                size = uvsElementorMicElement.clientHeight + 15;
+                left = -(size / 6);
+            } if (uvsElementorMicElement.clientHeight >= 60) {
+                size = uvsElementorMicElement.clientHeight + 12;
+                left = -(size / 5);
+            } else if (uvsElementorMicElement.clientHeight >= 30) {
+                size = uvsElementorMicElement.clientHeight + 10;
+                left = -(size / 4);
+            } else {
+                size = uvsElementorMicElement.clientHeight + 8;
+                left = -(size / 3.5);
+            }
 
-        if (uvsIsSingleClick == true){
-            uvsWidgetWrapper.classList.remove('vswcWidgetChatWrapper');
+
+            const uvsPulse = document.createElement('div');
+            uvsPulse.setAttribute('id', 'pulse');
+            uvsPulse.setAttribute('class', 'pulse-color');
+            uvsPulse.style.width = size + 'px';
+            uvsPulse.style.height = size + 'px';
+            uvsPulse.style.left = left + 'px';
+
+            const uvsPulseRate = document.createElement('div');
+            uvsPulseRate.setAttribute('id', 'pulse-rate');
+            uvsPulseRate.setAttribute('class', 'pulse-color');
+            uvsPulseRate.style.width = size + 'px';
+            uvsPulseRate.style.height = size + 'px';
+            uvsPulseRate.style.left = left + 'px';
+
+            return { uvsPulse, uvsPulseRate };
+        }
+        
+        function enableElementor(){
+            const uvsFloatingMic = document.getElementById('flt-mic')
+          if( uvsFloatingMic != null){
+            const uvsElementorMicColor = uvsFloatingMic.getElementsByClassName('my-icon-wrapper')[0].getElementsByTagName('i')[0];
+            const uvsPulseItem = uvsElementorMicPulseAnimation(uvsElementorMicColor);
+            if ('webkitSpeechRecognition' in window && uvsClientInfo['chrome'] === true) {
+                let widgetRecognition = new webkitSpeechRecognition();
+                widgetRecognition.continuous = true;
+                widgetRecognition.interimResults = true;
+    
+                widgetRecognition.onstart = function () { 
+                    widgetRecognizing = true; 
+                };
+    
+                widgetRecognition.onerror = function (event) {
+                    uvsFloatingMic.classList.remove('listening');
+                    widgetRecognizing = false;
+                    uvsElementorMicColor.classList.remove('my-icon-animation-wrapper');
+                    uvsElementorMicColor.removeChild(uvsPulseItem['uvsPulse']);
+                    uvsElementorMicColor.removeChild(uvsPulseItem['uvsPulseRate']);
+    
+                    if (event.error == 'no-speech') {
+                        // Play feature unavailable playback
+                        uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                        uvsAudioPlayer.play();
+    
+                        widget_ignore_onend = true;
+                        uvsWidgetSearch.placeholder = uvsMessages['unableToHear'];
+                    }
+    
+                    if (event.error == 'audio-capture') {
+                        widget_ignore_onend = true;
+                        uvsWidgetSearch.placeholder = uvsMessages['micNotAccessible'];
+                    }
+    
+                    if (event.error == 'not-allowed') {
+                        widget_ignore_onend = true;
+                        uvsWidgetSearch.placeholder = uvsMessages['browserDenyMicAccess'];
+                    }
+                };
+    
+                function widgetProcessEnd() {
+                    widgetRecognizing = false;
+    
+                    if (widget_ignore_onend) { return; }
+    
+                    widgetFinalTranscript = widget_final_transcript;
+                    uvsFloatingMic.classList.remove('listening');
+                    uvsElementorMicColor.classList.remove('my-icon-animation-wrapper');
+                    uvsElementorMicColor.removeChild(uvsPulseItem['uvsPulse']);
+                    uvsElementorMicColor.removeChild(uvsPulseItem['uvsPulseRate']);
+                    
+                    if (typeof(widgetFinalTranscript) != 'undefined' && widgetFinalTranscript.length != 0) {
+                        uvsWidgetSearch.value = widgetFinalTranscript;
+    
+                        // Play 'basic' playback
+                        uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
+                            uvsWidgetForm.submit();
+                        });
+                        uvsAudioPlayer.play();
+                    } else {
+                        // Play 'notAudible' playback
+                        uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                        uvsAudioPlayer.play();
+    
+                        uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                    }
+    
+                }
+    
+                widgetRecognition.onend = function () { 
+                    if (isAndroid) { widgetProcessEnd(); }
+                };
+    
+                widgetRecognition.onresult = function (event) {
+                    let interim_transcript = '';
+    
+                    if (typeof (event.results) == 'undefined') {
+                        widgetRecognition.onend = null;
+                        widgetRecognition.stop();
+                        uvsWidgetSearch.placeholder = uvsMessages['unableToHear'];
+    
+                        // Play 'micConnect' playback
+                        uvsAudioPlayer.configure(uvsAlternativeResponse['micConnect']);
+                        uvsAudioPlayer.play();
+    
+                        return;
+                    }
+    
+                    let eventResultsLength = event.results.length;
+    
+                    for (let i = event.resultIndex; i < eventResultsLength; ++i) {
+                        if (event.results[i].isFinal) {
+                            widget_final_transcript = event.results[i][0].transcript;
+    
+                            if (isAndroid == false) {
+                                widgetProcessEnd();
+                                widgetRecognition.stop();
+                            }                        
+                        } else {
+                            interim_transcript += event.results[i][0].transcript;
+                        }
+                    }
+                };
+    
+                uvsFloatingMic.addEventListener(uvsMicEventToListen, function (event) {
+                    if (uvsAnyOtherMicListening(uvsFloatingMic.getAttribute('id'), uvsFloatingMic) === true) return;
+    
+                    if (widgetRecognizing) {
+                        // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                        uvsClearMicResetTimeout();
+    
+                        // Stop ongoing playback if nay
+                        if (uvsAudioPlayer.isPlaying()) {
+                            uvsAudioPlayer.stop();
+                        }
+    
+                        if (isAndroid == false) {
+                            widgetProcessEnd();
+                            widgetRecognition.stop();
+                        }
+                    } else {
+                        uvsFloatingMic.classList.add('listening');
+                        uvsElementorMicColor.classList.add('my-icon-animation-wrapper');
+                        uvsElementorMicColor.appendChild(uvsPulseItem['uvsPulse']);
+                        uvsElementorMicColor.appendChild(uvsPulseItem['uvsPulseRate']);
+    
+                        event.preventDefault();
+    
+                        // Stop ongoing playback if nay
+                        if (uvsAudioPlayer.isPlaying()) {
+                            uvsAudioPlayer.stop();
+                        }
+    
+                        widgetFinalTranscript = '';
+                        widgetRecognizing = true;
+                        widgetRecognition.lang = !!uvsSttLanguageContext['gcp']['stt'] ? uvsSttLanguageContext['gcp']['langCode'] : 'en-US';
+                        widgetRecognition.start();
+                        widget_ignore_onend = false;
+    
+                        // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                        uvsClearMicResetTimeout();
+    
+                        // To set new mic reset timeout. (Based on duration from settings)
+                        window.uvsMicTimeoutIdentifier = setTimeout(function(){
+                            let updatedClassList = uvsFloatingMic.classList;
+    
+                            if (updatedClassList && updatedClassList.contains('listening')) {
+                                uvsFloatingMic.click();
+                            }
+                        }, uvsMicListenAutoTimeoutDuration);
+                    }
+                });
+            } else {
+                //CODE FOR BROWSERS THAT DO NOT SUPPORT STT NATIVLY
+                // MUST USE THE BUILT IN MICROPHONE
+                uvsFloatingMic.addEventListener(uvsMicEventToListen, function (event) {
+
+                    /**
+                     * Audio element's play method must be invoked in exact influence of user gesture to avoid auto play restriction
+                     * 
+                     */
+                    if (
+                        uvsClientInfo.ios === true
+                        || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox)
+                        || (uvsClientInfo.windows && uvsClientInfo.firefox)
+                    ) {
+                        uvsAudioPlayer.configure(uvsSilenceSoundPath);
+                        uvsAudioPlayer.play();
+                    }
+    
+                    if (uvsAnyOtherMicListening(uvsFloatingMic.getAttribute('id'), uvsFloatingMic) === true) return;
+    
+                    // Deny recording if microphone is not accessible
+                    if (!uvsAudioRecorder || !uvsAudioContext) {
+                        uvsInitAudio(function (a) {
+                            if (!uvsAudioRecorder || !uvsAudioContext) {                        
+                                uvsWidgetSearch.placeholder = uvsMessages['micNotAccessible'];
+                                return false;
+                            } else {
+                                widgetListenEvent();
+                            }
+                        });
+                    } else {
+                        widgetListenEvent();
+                    }
+    
+                    function widgetListenEvent() {
+                        // If API system key is unavailable then acknowledge service unavailability and stop voice navigation.
+                        if (!(typeof (vs.uvsXApiKey) != 'undefined' && vs.uvsXApiKey !== null)) {
+                            // Play 'unavailable' playback
+                            uvsAudioPlayer.configure(uvsAlternativeResponse['unavailable']);
+                            uvsAudioPlayer.play();
+    
+                            return false;
+                        }
+    
+                        // User ending recording by clicking back mic
+                        if (widgetRecognizing) {
+                            // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                            uvsClearMicResetTimeout();
+    
+                            // Stop recorder
+                            uvsAudioRecorder.stop();
+    
+                            // Stop access to audio resource
+                            uvsStopAudio();
+    
+                            // Stop ongoing playback if nay
+                            if (uvsAudioPlayer.isPlaying()) {
+                                uvsAudioPlayer.stop();
+                            }
+    
+                            //replace recording with mic icon
+                            uvsFloatingMic.classList.remove('listening');
+                            uvsElementorMicColor.classList.remove('my-icon-animation-wrapper');
+                            uvsElementorMicColor.removeChild(uvsPulseItem['uvsPulse']);
+                            uvsElementorMicColor.removeChild(uvsPulseItem['uvsPulseRate']);
+    
+                            uvsWidgetSearch.placeholder = uvsMessages['transcribeText'];
+                            
+                            uvsAudioRecorder.getBuffers(function (buffers) {                           
+                                if (!!uvsSttLanguageContext['gcp']['stt']) {
+                                    uvsAudioRecorder.exportMonoWAV(function(blob){
+                                        uvsAudioRecorder.convertBlobToBase64(blob).then(function(resultedBase64){
+                                            uvsGcpStt(resultedBase64).then(function(transcriptResult){
+                                                uvsWidgetSearch.value = transcriptResult;
+    
+                                                // Play 'basic' playback
+                                                uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
+                                                    uvsWidgetForm.submit();
+                                                });
+                                                uvsAudioPlayer.play();
+                                            }).catch(function(error) {
+                                                // Play 'notAudible' playback
+                                                uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                                uvsAudioPlayer.play();
+    
+                                                uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                                            })
+                                        }).catch(function(error){
+                                            // Play 'notAudible' playback
+                                            uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                            uvsAudioPlayer.play();
+    
+                                            uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                                        });
+                                    });
+                                } else {
+                                    // Play 'notAudible' playback
+                                    uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                    uvsAudioPlayer.play();
+    
+                                    uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                                }
+                            });
+    
+                            widgetRecognizing = false;
+                            return;
+                        } else {// User started recording by clicking mic
+                            uvsFloatingMic.classList.add('listening');
+                            uvsElementorMicColor.classList.add('my-icon-animation-wrapper');
+                            uvsElementorMicColor.appendChild(uvsPulseItem['uvsPulse']);
+                            uvsElementorMicColor.appendChild(uvsPulseItem['uvsPulseRate']);
+        
+                            event.preventDefault();
+    
+                            // Stop ongoing playback if nay
+                            if (uvsAudioPlayer.isPlaying()) {
+                                uvsAudioPlayer.stop();
+                            }
+    
+                            widgetFinalTranscript = '';
+    
+                            widgetRecognizing = true;
+                            uvsAudioRecorder.clear();
+                            uvsAudioRecorder.record(uvsFloatingMic);
+    
+                            // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                            uvsClearMicResetTimeout();
+    
+                            // To set new mic reset timeout. (Based on duration from settings)
+                            window.uvsMicTimeoutIdentifier = setTimeout(function(){
+                                let updatedClassList = uvsFloatingMic.classList;
+    
+                                if (updatedClassList && updatedClassList.contains('listening')) {
+                                    uvsFloatingMic.click();
+                                }
+                            }, uvsMicListenAutoTimeoutDuration);
+                        }
+                    }
+                }, false); 
+            }
+        }}
+
+        function enableSingleClick(){
+            uvsWidgetWrapper.classList.remove('uvsWidgetChatWrapper');
             if ('webkitSpeechRecognition' in window && uvsClientInfo['chrome'] === true) {
             let widgetRecognition = new webkitSpeechRecognition();
             widgetRecognition.continuous = true;
@@ -828,7 +1161,7 @@ window.onload = (event) => {
 
                 function widgetListenEvent() {
                     // If API system key is unavailable then acknowledge service unavailability and stop voice navigation.
-                    if (!(typeof (uvsXApiKey) != 'undefined' && uvsXApiKey !== null)) {
+                    if (!(typeof (vs.uvsXApiKey) != 'undefined' && vs.uvsXApiKey !== null)) {
                         // Play 'unavailable' playback
                         uvsAudioPlayer.configure(uvsAlternativeResponse['unavailable']);
                         uvsAudioPlayer.play();
@@ -925,276 +1258,292 @@ window.onload = (event) => {
                 }
             }, false); 
         }}
-        else {if ('webkitSpeechRecognition' in window && uvsClientInfo['chrome'] === true) {
-            let widgetRecognition = new webkitSpeechRecognition();
-            widgetRecognition.continuous = true;
-            widgetRecognition.interimResults = true;
 
-            widgetRecognition.onstart = function () { 
-                widgetRecognizing = true; 
-            };
-
-            widgetRecognition.onerror = function (event) {
-                uvsWidgetMic.classList.remove('listening');
-                widgetRecognizing = false;
-
-                if (event.error == 'no-speech') {
-                    // Play feature unavailable playback
-                    uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
-                    uvsAudioPlayer.play();
-
-                    widget_ignore_onend = true;
-                    uvsWidgetSearch.placeholder = uvsMessages['unableToHear'];
-                }
-
-                if (event.error == 'audio-capture') {
-                    widget_ignore_onend = true;
-                    uvsWidgetSearch.placeholder = uvsMessages['micNotAccessible'];
-                }
-
-                if (event.error == 'not-allowed') {
-                    widget_ignore_onend = true;
-                    uvsWidgetSearch.placeholder = uvsMessages['browserDenyMicAccess'];
-                }
-            };
-
-            function widgetProcessEnd() {
-                widgetRecognizing = false;
-
-                if (widget_ignore_onend) { return; }
-
-                widgetFinalTranscript = widget_final_transcript;   
-                uvsWidgetMic.classList.remove('listening');
-                
-                if (typeof(widgetFinalTranscript) != 'undefined' && widgetFinalTranscript.length != 0) {
-                    uvsWidgetSearch.value = widgetFinalTranscript;
-
-                    // Play 'basic' playback
-                    uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
-                        uvsWidgetForm.submit();
-                    });
-                    uvsAudioPlayer.play();
-                } else {
-                    // Play 'notAudible' playback
-                    uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
-                    uvsAudioPlayer.play();
-
-                    uvsWidgetSearch.placeholder = uvsMessages['ask'];
-                }
-
-            }
-
-            widgetRecognition.onend = function () { 
-                if (isAndroid) { widgetProcessEnd(); }
-            };
-
-            widgetRecognition.onresult = function (event) {
-                let interim_transcript = '';
-
-                if (typeof (event.results) == 'undefined') {
-                    widgetRecognition.onend = null;
-                    widgetRecognition.stop();
-                    uvsWidgetSearch.placeholder = uvsMessages['unableToHear'];
-
-                    // Play 'micConnect' playback
-                    uvsAudioPlayer.configure(uvsAlternativeResponse['micConnect']);
-                    uvsAudioPlayer.play();
-
-                    return;
-                }
-
-                let eventResultsLength = event.results.length;
-
-                for (let i = event.resultIndex; i < eventResultsLength; ++i) {
-                    if (event.results[i].isFinal) {
-                        widget_final_transcript = event.results[i][0].transcript;
-
-                        if (isAndroid == false) {
-                            widgetProcessEnd();
-                            widgetRecognition.stop();
-                        }                        
-                    } else {
-                        interim_transcript += event.results[i][0].transcript;
-                    }
-                }
-            };
-
-            uvsWidgetMic.addEventListener(uvsMicEventToListen, function (event) {
-                if (uvsAnyOtherMicListening(uvsWidgetMic.getAttribute('id'), uvsWidgetMic) === true) return;
-
-                if (widgetRecognizing) {
-                    // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
-                    uvsClearMicResetTimeout();
-
-                    // Stop ongoing playback if nay
-                    if (uvsAudioPlayer.isPlaying()) {
-                        uvsAudioPlayer.stop();
-                    }
-
-                    if (isAndroid == false) {
-                        widgetProcessEnd();
-                        widgetRecognition.stop();
-                    }
-                } else {
-                    uvsWidgetMic.classList.add('listening');
-                    event.preventDefault();
-
-                    // Stop ongoing playback if nay
-                    if (uvsAudioPlayer.isPlaying()) {
-                        uvsAudioPlayer.stop();
-                    }
-
-                    widgetFinalTranscript = '';
-                    widgetRecognizing = true;
-                    widgetRecognition.lang = !!uvsSttLanguageContext['gcp']['stt'] ? uvsSttLanguageContext['gcp']['langCode'] : 'en-US';
-                    widgetRecognition.start();
-                    widget_ignore_onend = false;
-
-                    // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
-                    uvsClearMicResetTimeout();
-
-                    // To set new mic reset timeout. (Based on duration from settings)
-                    window.uvsMicTimeoutIdentifier = setTimeout(function(){
-                        let updatedClassList = uvsWidgetMic.classList;
-
-                        if (updatedClassList && updatedClassList.contains('listening')) {
-                            uvsWidgetMic.click();
-                        }
-                    }, uvsMicListenAutoTimeoutDuration);
-                }
-            });
-        } else {
-            //CODE FOR BROWSERS THAT DO NOT SUPPORT STT NATIVLY
-            // MUST USE THE BUILT IN MICROPHONE
-            uvsWidgetMic.addEventListener(uvsMicEventToListen, function (event) {
-                /**
-                 * Audio element's play method must be invoked in exact influence of user gesture to avoid auto play restriction
-                 * 
-                 */
-                if (
-                    uvsClientInfo.ios === true
-                    || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox)
-                    || (uvsClientInfo.windows && uvsClientInfo.firefox)
-                ) {
-                    uvsAudioPlayer.configure(uvsSilenceSoundPath);
-                    uvsAudioPlayer.play();
-                }
-
-                if (uvsAnyOtherMicListening(uvsWidgetMic.getAttribute('id'), uvsWidgetMic) === true) return;
-
-                // Deny recording if microphone is not accessible
-                if (!uvsAudioRecorder || !uvsAudioContext) {
-                    uvsInitAudio(function (a) {
-                        if (!uvsAudioRecorder || !uvsAudioContext) {                        
-                            uvsWidgetSearch.placeholder = uvsMessages['micNotAccessible'];
-                            return false;
-                        } else {
-                            widgetListenEvent();
-                        }
-                    });
-                } else {
-                    widgetListenEvent();
-                }
-
-                function widgetListenEvent() {
-                    // If API system key is unavailable then acknowledge service unavailability and stop voice navigation.
-                    if (!(typeof (uvsXApiKey) != 'undefined' && uvsXApiKey !== null)) {
-                        // Play 'unavailable' playback
-                        uvsAudioPlayer.configure(uvsAlternativeResponse['unavailable']);
+        function disableSingleClick(){
+            if ('webkitSpeechRecognition' in window && uvsClientInfo['chrome'] === true) {
+                let widgetRecognition = new webkitSpeechRecognition();
+                widgetRecognition.continuous = true;
+                widgetRecognition.interimResults = true;
+    
+                widgetRecognition.onstart = function () { 
+                    widgetRecognizing = true; 
+                };
+    
+                widgetRecognition.onerror = function (event) {
+                    uvsWidgetMic.classList.remove('listening');
+                    widgetRecognizing = false;
+    
+                    if (event.error == 'no-speech') {
+                        // Play feature unavailable playback
+                        uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
                         uvsAudioPlayer.play();
-
-                        return false;
+    
+                        widget_ignore_onend = true;
+                        uvsWidgetSearch.placeholder = uvsMessages['unableToHear'];
                     }
-
-                    // User ending recording by clicking back mic
+    
+                    if (event.error == 'audio-capture') {
+                        widget_ignore_onend = true;
+                        uvsWidgetSearch.placeholder = uvsMessages['micNotAccessible'];
+                    }
+    
+                    if (event.error == 'not-allowed') {
+                        widget_ignore_onend = true;
+                        uvsWidgetSearch.placeholder = uvsMessages['browserDenyMicAccess'];
+                    }
+                };
+    
+                function widgetProcessEnd() {
+                    widgetRecognizing = false;
+    
+                    if (widget_ignore_onend) { return; }
+    
+                    widgetFinalTranscript = widget_final_transcript;   
+                    uvsWidgetMic.classList.remove('listening');
+                    
+                    if (typeof(widgetFinalTranscript) != 'undefined' && widgetFinalTranscript.length != 0) {
+                        uvsWidgetSearch.value = widgetFinalTranscript;
+    
+                        // Play 'basic' playback
+                        uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
+                            uvsWidgetForm.submit();
+                        });
+                        uvsAudioPlayer.play();
+                    } else {
+                        // Play 'notAudible' playback
+                        uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                        uvsAudioPlayer.play();
+    
+                        uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                    }
+    
+                }
+    
+                widgetRecognition.onend = function () { 
+                    if (isAndroid) { widgetProcessEnd(); }
+                };
+    
+                widgetRecognition.onresult = function (event) {
+                    let interim_transcript = '';
+    
+                    if (typeof (event.results) == 'undefined') {
+                        widgetRecognition.onend = null;
+                        widgetRecognition.stop();
+                        uvsWidgetSearch.placeholder = uvsMessages['unableToHear'];
+    
+                        // Play 'micConnect' playback
+                        uvsAudioPlayer.configure(uvsAlternativeResponse['micConnect']);
+                        uvsAudioPlayer.play();
+    
+                        return;
+                    }
+    
+                    let eventResultsLength = event.results.length;
+    
+                    for (let i = event.resultIndex; i < eventResultsLength; ++i) {
+                        if (event.results[i].isFinal) {
+                            widget_final_transcript = event.results[i][0].transcript;
+    
+                            if (isAndroid == false) {
+                                widgetProcessEnd();
+                                widgetRecognition.stop();
+                            }                        
+                        } else {
+                            interim_transcript += event.results[i][0].transcript;
+                        }
+                    }
+                };
+    
+                uvsWidgetMic.addEventListener(uvsMicEventToListen, function (event) {
+                    if (uvsAnyOtherMicListening(uvsWidgetMic.getAttribute('id'), uvsWidgetMic) === true) return;
+    
                     if (widgetRecognizing) {
                         // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
                         uvsClearMicResetTimeout();
-
-                        // Stop recorder
-                        uvsAudioRecorder.stop();
-
-                        // Stop access to audio resource
-                        uvsStopAudio();
-
+    
                         // Stop ongoing playback if nay
                         if (uvsAudioPlayer.isPlaying()) {
                             uvsAudioPlayer.stop();
                         }
-
-                        //replace recording with mic icon
-                        uvsWidgetMic.classList.remove('listening');
-
-                        uvsWidgetSearch.placeholder = uvsMessages['transcribeText'];
-                        
-                        uvsAudioRecorder.getBuffers(function (buffers) {                           
-                            if (!!uvsSttLanguageContext['gcp']['stt']) {
-                                uvsAudioRecorder.exportMonoWAV(function(blob){
-                                    uvsAudioRecorder.convertBlobToBase64(blob).then(function(resultedBase64){
-                                        uvsGcpStt(resultedBase64).then(function(transcriptResult){
-                                            uvsWidgetSearch.value = transcriptResult;
-
-                                            // Play 'basic' playback
-                                            uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
-                                                uvsWidgetForm.submit();
-                                            });
-                                            uvsAudioPlayer.play();
-                                        }).catch(function(error) {
-                                            // Play 'notAudible' playback
-                                            uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
-                                            uvsAudioPlayer.play();
-
-                                            uvsWidgetSearch.placeholder = uvsMessages['ask'];
-                                        })
-                                    }).catch(function(error){
-                                        // Play 'notAudible' playback
-                                        uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
-                                        uvsAudioPlayer.play();
-
-                                        uvsWidgetSearch.placeholder = uvsMessages['ask'];
-                                    });
-                                });
-                            } else {
-                                // Play 'notAudible' playback
-                                uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
-                                uvsAudioPlayer.play();
-
-                                uvsWidgetSearch.placeholder = uvsMessages['ask'];
-                            }
-                        });
-
-                        widgetRecognizing = false;
-                        return;
-                    } else {// User started recording by clicking mic
+    
+                        if (isAndroid == false) {
+                            widgetProcessEnd();
+                            widgetRecognition.stop();
+                        }
+                    } else {
                         uvsWidgetMic.classList.add('listening');
                         event.preventDefault();
-
+    
                         // Stop ongoing playback if nay
                         if (uvsAudioPlayer.isPlaying()) {
                             uvsAudioPlayer.stop();
                         }
-
+    
                         widgetFinalTranscript = '';
-
                         widgetRecognizing = true;
-                        uvsAudioRecorder.clear();
-                        uvsAudioRecorder.record(uvsWidgetMic);
-
+                        widgetRecognition.lang = !!uvsSttLanguageContext['gcp']['stt'] ? uvsSttLanguageContext['gcp']['langCode'] : 'en-US';
+                        widgetRecognition.start();
+                        widget_ignore_onend = false;
+    
                         // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
                         uvsClearMicResetTimeout();
-
+    
                         // To set new mic reset timeout. (Based on duration from settings)
                         window.uvsMicTimeoutIdentifier = setTimeout(function(){
                             let updatedClassList = uvsWidgetMic.classList;
-
+    
                             if (updatedClassList && updatedClassList.contains('listening')) {
                                 uvsWidgetMic.click();
                             }
                         }, uvsMicListenAutoTimeoutDuration);
                     }
-                }
-            }, false); 
-        }}
+                });
+            } else {
+                //CODE FOR BROWSERS THAT DO NOT SUPPORT STT NATIVLY
+                // MUST USE THE BUILT IN MICROPHONE
+                uvsWidgetMic.addEventListener(uvsMicEventToListen, function (event) {
+                    /**
+                     * Audio element's play method must be invoked in exact influence of user gesture to avoid auto play restriction
+                     * 
+                     */
+                    if (
+                        uvsClientInfo.ios === true
+                        || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox)
+                        || (uvsClientInfo.windows && uvsClientInfo.firefox)
+                    ) {
+                        uvsAudioPlayer.configure(uvsSilenceSoundPath);
+                        uvsAudioPlayer.play();
+                    }
+    
+                    if (uvsAnyOtherMicListening(uvsWidgetMic.getAttribute('id'), uvsWidgetMic) === true) return;
+    
+                    // Deny recording if microphone is not accessible
+                    if (!uvsAudioRecorder || !uvsAudioContext) {
+                        uvsInitAudio(function (a) {
+                            if (!uvsAudioRecorder || !uvsAudioContext) {                        
+                                uvsWidgetSearch.placeholder = uvsMessages['micNotAccessible'];
+                                return false;
+                            } else {
+                                widgetListenEvent();
+                            }
+                        });
+                    } else {
+                        widgetListenEvent();
+                    }
+    
+                    function widgetListenEvent() {
+                        // If API system key is unavailable then acknowledge service unavailability and stop voice navigation.
+                        if (!(typeof (vs.uvsXApiKey) != 'undefined' && vs.uvsXApiKey !== null)) {
+                            // Play 'unavailable' playback
+                            uvsAudioPlayer.configure(uvsAlternativeResponse['unavailable']);
+                            uvsAudioPlayer.play();
+    
+                            return false;
+                        }
+    
+                        // User ending recording by clicking back mic
+                        if (widgetRecognizing) {
+                            // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                            uvsClearMicResetTimeout();
+    
+                            // Stop recorder
+                            uvsAudioRecorder.stop();
+    
+                            // Stop access to audio resource
+                            uvsStopAudio();
+    
+                            // Stop ongoing playback if nay
+                            if (uvsAudioPlayer.isPlaying()) {
+                                uvsAudioPlayer.stop();
+                            }
+    
+                            //replace recording with mic icon
+                            uvsWidgetMic.classList.remove('listening');
+    
+                            uvsWidgetSearch.placeholder = uvsMessages['transcribeText'];
+                            
+                            uvsAudioRecorder.getBuffers(function (buffers) {                           
+                                if (!!uvsSttLanguageContext['gcp']['stt']) {
+                                    uvsAudioRecorder.exportMonoWAV(function(blob){
+                                        uvsAudioRecorder.convertBlobToBase64(blob).then(function(resultedBase64){
+                                            uvsGcpStt(resultedBase64).then(function(transcriptResult){
+                                                uvsWidgetSearch.value = transcriptResult;
+    
+                                                // Play 'basic' playback
+                                                uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
+                                                    uvsWidgetForm.submit();
+                                                });
+                                                uvsAudioPlayer.play();
+                                            }).catch(function(error) {
+                                                // Play 'notAudible' playback
+                                                uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                                uvsAudioPlayer.play();
+    
+                                                uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                                            })
+                                        }).catch(function(error){
+                                            // Play 'notAudible' playback
+                                            uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                            uvsAudioPlayer.play();
+    
+                                            uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                                        });
+                                    });
+                                } else {
+                                    // Play 'notAudible' playback
+                                    uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
+                                    uvsAudioPlayer.play();
+    
+                                    uvsWidgetSearch.placeholder = uvsMessages['ask'];
+                                }
+                            });
+    
+                            widgetRecognizing = false;
+                            return;
+                        } else {// User started recording by clicking mic
+                            uvsWidgetMic.classList.add('listening');
+                            event.preventDefault();
+    
+                            // Stop ongoing playback if nay
+                            if (uvsAudioPlayer.isPlaying()) {
+                                uvsAudioPlayer.stop();
+                            }
+    
+                            widgetFinalTranscript = '';
+    
+                            widgetRecognizing = true;
+                            uvsAudioRecorder.clear();
+                            uvsAudioRecorder.record(uvsWidgetMic);
+    
+                            // To clear pre-existing mic reset timeout if any. (Based on duration from settings)
+                            uvsClearMicResetTimeout();
+    
+                            // To set new mic reset timeout. (Based on duration from settings)
+                            window.uvsMicTimeoutIdentifier = setTimeout(function(){
+                                let updatedClassList = uvsWidgetMic.classList;
+    
+                                if (updatedClassList && updatedClassList.contains('listening')) {
+                                    uvsWidgetMic.click();
+                                }
+                            }, uvsMicListenAutoTimeoutDuration);
+                        }
+                    }
+                }, false); 
+            }
+        }
+
+        // Elementor
+        if (uvsIsElementor == true){
+            enableElementor()
+        }
+        // Singleclick
+        if (uvsIsSingleClick == true){
+            enableSingleClick()
+        }
+        // disable single click
+        else{
+            disableSingleClick()
+        }
         
 
         /*###############################################################################*/
@@ -1250,6 +1599,6 @@ window.onload = (event) => {
             }
 
         }
-    }
+
 })();
 };

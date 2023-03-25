@@ -3,15 +3,59 @@
  *
  * Copyright (c) 2019 speak2web
  */
+
+ .my-icon-wrapper i {
+    position: relative;
+    z-index: 10;
+}
+
+#pulse, #pulse-rate {
+    position: absolute;
+    top: -4px;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+#pulse-rate {
+    opacity: .5;
+    animation-name: listen;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    -webkit-animation-name: listen;
+    -webkit-animation-duration: 2s;
+    -webkit-animation-iteration-count: infinite;
+}
+
+@keyframes listen {
+    0% {transform: scale(1.0);}
+    20% {transform: scale(1.2);}
+    40% {transform: scale(1.4);}
+    50% {transform: scale(1.6);}
+    60% {transform: scale(1.4);}
+    80% {transform: scale(1.2);}
+    100% {transform: scale(1.0);}
+}
+
+@-webkit-keyframes listen {
+    0% {-webkit-transform: scale(1.0);}
+    20% {-webkit-transform: scale(1.2);}
+    40% {-webkit-transform: scale(1.4);}
+    50% {-webkit-transform: scale(1.6);}
+    60% {-webkit-transform: scale(1.4);}
+    80% {-webkit-transform: scale(1.2);}
+    100% {-webkit-transform: scale(1.0);}
+}
+
 .universal-voice-search-wrapper {
     display: inline-block;
     position: relative; 
 }
 .universal-voice-search-wrapper input { margin: 0; }
 .universal-voice-search-button {
-    position: absolute;
+    position: absolute !important;
     margin-left: 5px;
     top: 0;
+    right: 0;
     float: right;
     height: 30px !important;
     width: 30px !important;
@@ -62,9 +106,9 @@
     90%{ -webkit-box-shadow: 0px 0px 5px 13px rgba(173,0,0,0); box-shadow: 0px 0px 5px 13px rgba(173,0,0,0); }
 }
 .uvs-mic-band {
-    -webkit-transform: scaleX(-1);
-    -ms-transform: scaleX(-1);
-    transform: scaleX(-1);
+    -webkit-transform: matrix(1, 0, 0, 1, 0, 0);
+    -ms-transform: matrix(1, 0, 0, 1, 0, 0);
+    transform: matrix(1, 0, 0, 1, 0, 0);
 }
 .uvs-hide-element{ display: none !important; }
 .uvs-response-controller{
