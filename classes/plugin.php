@@ -51,7 +51,7 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
     /**
      * Plugin version.
      */
-    const VERSION = '3.0.0';
+    const VERSION = '3.1.0';
     
     /**
      * Constructs the object, hooks in to `plugins_loaded`.
@@ -398,6 +398,13 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
         $uvs_elementor = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['elementor_mic'], null);
         $uvs_elementor = self::uvs_sanitize_variable_for_local_script($uvs_elementor);
 
+        // Localizes a registered script with JS variable for Keyboard Mic Switch
+        $uvs_keyboard_mic_switch = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['keyboard_mic_switch'], '');
+        $uvs_keyboard_mic_switch = self::uvs_sanitize_variable_for_local_script($uvs_keyboard_mic_switch);
+        
+        // Localizes a registered script with JS variable for Special keys Keyboard Mic Switch
+        $uvs_keyboard_special_key = get_option(Universal_Voice_Search_Settings_Page::BASIC_CONFIG_OPTION_NAMES['keyboard_special_key'], 'OtherKey');
+        $uvs_keyboard_special_key = self::uvs_sanitize_variable_for_local_script($uvs_keyboard_special_key);
 
         $uvs_localizer = array(
             '_uvsSingleClick' => $uvs_single_click,
@@ -410,7 +417,9 @@ class Universal_Voice_Search_Plugin extends WP_Stack_Plugin2 {
             'uvsCurrentHostName' => $protocol.$domainName,
             'uvsSelectedLanguage' => self::$uvs_selected_language,
             'uvsImagesPath' => self::$uvs_url . 'images/',
-            '_uvsPath' => UVS_PLUGIN['ABS_URL']
+            '_uvsPath' => UVS_PLUGIN['ABS_URL'],
+            'uvsKeyboardMicSwitch' => $uvs_keyboard_mic_switch,
+            'uvsKeyboardSpecialKey' => $uvs_keyboard_special_key
         );
 
         wp_localize_script( 'uvs.text-library', 'vs', $uvs_localizer);

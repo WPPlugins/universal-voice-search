@@ -11,8 +11,10 @@ class Universal_Voice_Search_Settings_Page
         'floating_mic'          => 'uvs_floating_mic',
         'floating_mic_position' => 'uvs_floating_mic_position',
         'mute_audio_phrases'    => 'uvs_mute_audio_phrases',
-        'single_click'    => 'uvs_single_click',
-        'elementor_mic' => 'uvs_elementor'
+        'single_click'          => 'uvs_single_click',
+        'elementor_mic'         => 'uvs_elementor',
+        'keyboard_mic_switch'   => 'uvs_keyboard_mic_switch',
+        'keyboard_special_key'  => 'uvs_keyboard_special_key'
     );
 
     private $uvs_license_key           = '';
@@ -22,8 +24,10 @@ class Universal_Voice_Search_Settings_Page
     private $uvs_floating_mic_position = 'Middle Right';
     private $uvs_all_languages         = array();
     private $uvs_mute_audio_phrases    = null;
-    private $uvs_single_click    = null;
-    private $uvs_elementor = null;
+    private $uvs_single_click          = null;
+    private $uvs_elementor             = null;
+    private $uvs_keyboard_mic_switch   = '';
+    private $uvs_keyboard_special_key  = 'OtherKey';
 
     /**
      * Start up
@@ -342,6 +346,18 @@ class Universal_Voice_Search_Settings_Page
         // For floating mic
         $this->uvs_floating_mic = strip_tags(stripslashes(get_option(self::BASIC_CONFIG_OPTION_NAMES['floating_mic'], null)));
 
+        // For Keyboard Mic Switch
+        $this->uvs_keyboard_mic_switch = strip_tags(stripslashes(get_option(
+            self::BASIC_CONFIG_OPTION_NAMES['keyboard_mic_switch'],
+            ''
+        )));
+
+        // For Special keys Keyboard Mic Switch
+        $this->uvs_keyboard_special_key = strip_tags(stripslashes(get_option(
+            self::BASIC_CONFIG_OPTION_NAMES['keyboard_special_key'],
+            'OtherKey'
+        )));
+
         // For Mic Position
         $this->uvs_floating_mic_position = strip_tags(stripslashes(get_option( 
             self::BASIC_CONFIG_OPTION_NAMES['floating_mic_position'], 'Middle Right')));
@@ -424,45 +440,23 @@ class Universal_Voice_Search_Settings_Page
                                 ";
                                 ?>
                             </div>
-                            <!-- Floating Mic Position -->
-                            <div class="uvs-basic-config-sub-row">
-                                <div class="uvs-dotted-border">
-                                    <label for="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['floating_mic_position']); ?>">
-                                        <b><?php echo wp_kses_post(UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMicOptions']); ?></b>
-                                    </label><br><br>
-                                    <label for="uvsFloatingMic">
-                                        <input 
-                                        id="uvsFloatingMic"
-                                        type='checkbox' 
-                                        name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['floating_mic']); ?>" 
-                                        value="yes" <?php checked('yes', $this->uvs_floating_mic);?> 
-                                        > <?php echo esc_attr(UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMic']); ?> 
-                                    </label><br>
-                                    <div><?php echo wp_kses_post(UVS_LANGUAGE_LIBRARY['basicConfig']['selectFloatingMicPosition']); ?> <select id="uvsFloatingMicPosition" name="<?php echo self:: BASIC_CONFIG_OPTION_NAMES['floating_mic_position']; ?>">
-                                            <option value="Middle Right" <?php selected('Middle Right', $this->uvs_floating_mic_position);?>>Middle Right</option>
-                                            <option value="Middle Left" <?php selected('Middle Left', $this->uvs_floating_mic_position);?>>Middle Left</option>
-                                            <option value="Top Right" <?php selected('Top Right', $this->uvs_floating_mic_position);?>>Top Right</option>
-                                            <option value="Top Left" <?php selected('Top Left', $this->uvs_floating_mic_position);?>>Top Left</option>
-                                            <option value="Bottom Right" <?php selected('Bottom Right', $this->uvs_floating_mic_position);?>>Bottom Right</option>
-                                            <option value="Bottom Left" <?php selected('Bottom Left', $this->uvs_floating_mic_position);?>>Bottom Left</option>                                                                                 
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- END Floating Mic Position -->
                             <div class="uvs-basic-config-sub-row">
                                 <span class="uvs-autotimeout-label">
-                                    <input 
-                                        class="uvs-autotimeout-mic"
-                                        type='number' 
-                                        name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['mic_listening_timeout']); ?>" 
-                                        min="8"
-                                        max="20"
-                                        step="1"
-                                        onKeyup="uvsResetTimeoutDefaultValue(this, event)"
-                                        onKeydown="uvsValidateTimeoutValue(this, event)"
-                                        value="<?php echo esc_attr($this->uvs_mic_listening_timeout); ?>"
-                                    /> <?php echo esc_attr(UVS_LANGUAGE_LIBRARY['basicConfig']['autoTimeoutDuration']); ?></span>
+                                    <label for="uvsAutotimeoutMic">
+                                        <?php echo esc_attr(UVS_LANGUAGE_LIBRARY['basicConfig']['autoTimeoutDuration']); ?></span>
+                                        <input 
+                                            id="uvsAutotimeoutMic"
+                                            class="uvs-autotimeout-mic"
+                                            type='number' 
+                                            name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['mic_listening_timeout']); ?>" 
+                                            min="8"
+                                            max="20"
+                                            step="1"
+                                            onKeyup="uvsResetTimeoutDefaultValue(this, event)"
+                                            onKeydown="uvsValidateTimeoutValue(this, event)"
+                                            value="<?php echo esc_attr($this->uvs_mic_listening_timeout); ?>"
+                                        /> 
+                                    </label>
                             </div>
                             <div class="uvs-basic-config-sub-row">
                                 <label for="uvsMuteAudioPhrases">
@@ -474,25 +468,135 @@ class Universal_Voice_Search_Settings_Page
                                     > <?php echo esc_attr(UVS_LANGUAGE_LIBRARY['basicConfig']['muteAudioPhrases']); ?> 
                                 </label>
                             </div>
+                            <!-- Floating Mic Position -->
                             <div class="uvs-basic-config-sub-row">
-                                <label for="uvsSingleClick">
-                                    <input 
-                                    id="uvsSingleClick"
-                                    type='checkbox' 
-                                    name="<?php echo wp_kses_post(self::BASIC_CONFIG_OPTION_NAMES['single_click']); ?>"
-                                    value="yes" <?php checked('yes', $this->uvs_single_click);?> 
-                                    > Enable single click transcription.
-                                </label>
+                                <div class="uvs-dotted-border">
+                                    <b><?php echo wp_kses_post(UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMicOptions']); ?></b><hr>
+                                    <div class="uvs-basic-config-sub-row">
+                                        <label for="uvsFloatingMicPosition">
+                                            <?php echo wp_kses_post(UVS_LANGUAGE_LIBRARY['basicConfig']['selectFloatingMicPosition']); ?> 
+                                            <select id="uvsFloatingMicPosition" name="<?php echo self:: BASIC_CONFIG_OPTION_NAMES['floating_mic_position']; ?>">
+                                                <option value="Middle Right" <?php selected('Middle Right', $this->uvs_floating_mic_position);?>>Middle Right</option>
+                                                <option value="Middle Left" <?php selected('Middle Left', $this->uvs_floating_mic_position);?>>Middle Left</option>
+                                                <option value="Top Right" <?php selected('Top Right', $this->uvs_floating_mic_position);?>>Top Right</option>
+                                                <option value="Top Left" <?php selected('Top Left', $this->uvs_floating_mic_position);?>>Top Left</option>
+                                                <option value="Bottom Right" <?php selected('Bottom Right', $this->uvs_floating_mic_position);?>>Bottom Right</option>
+                                                <option value="Bottom Left" <?php selected('Bottom Left', $this->uvs_floating_mic_position);?>>Bottom Left</option>                                                                                 
+                                            </select>
+                                        </label>
+                                    </div>
+                                    <div class="uvs-basic-config-sub-row">
+                                        <label for="uvsFloatingMic">
+                                            <input 
+                                            id="uvsFloatingMic"
+                                            type='checkbox' 
+                                            name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['floating_mic']); ?>" 
+                                            value="yes" <?php checked('yes', $this->uvs_floating_mic);?> 
+                                            > <?php echo esc_attr(UVS_LANGUAGE_LIBRARY['basicConfig']['floatingMic']); ?> 
+                                        </label>
+                                    </div>
+                                    <div class="uvs-basic-config-sub-row">
+                                        <label for="uvsSingleClick">
+                                            <input 
+                                            id="uvsSingleClick"
+                                            type='checkbox' 
+                                            name="<?php echo wp_kses_post(self::BASIC_CONFIG_OPTION_NAMES['single_click']); ?>"
+                                            value="yes" <?php checked('yes', $this->uvs_single_click);?> 
+                                            > Enable single click transcription.
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
+                            <!-- END Floating Mic Position -->
                             <div class="uvs-basic-config-sub-row">
-                                <label for="uvsElementorSettings">
-                                    <input
-                                    id="uvsElementorSettings"
-                                    type='checkbox'
-                                    name="<?php echo wp_kses_post(self::BASIC_CONFIG_OPTION_NAMES['elementor_mic']); ?>"
-                                    value="yes" <?php checked('yes', $this->uvs_elementor);?>
-                                    > Enable Elementor.
-                                </label>
+                                <div class="uvs-dotted-border">
+                                    <strong>Trigger STT Mic Using Key</strong><br><hr>
+                                    <p style="color: gray;"><b style="color: blue;">&#x2139; </b>To trigger STT mic, press selected key two times.</p>
+                                    <label for="uvsSpecialKeyAlt" style="margin-right: 8px; margin-top: 5px;">
+                                        <input
+                                        type="radio"
+                                        id="uvsSpecialKeyAlt"
+                                        name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['keyboard_special_key']); ?>"
+                                        value="Alt"
+                                        onclick="uvstoggleInputFieldOtherKey('Alt')"
+                                        <?php checked('Alt', $this->uvs_keyboard_special_key);?>
+                                        >
+                                        Alt
+                                    </label>
+                                    <label for="uvsSpecialKeyCtrl" style="margin-right: 8px;">
+                                        <input
+                                        type="radio"
+                                        id="uvsSpecialKeyCtrl"
+                                        name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['keyboard_special_key']); ?>"
+                                        value="Control"
+                                        onclick="uvstoggleInputFieldOtherKey('Control')"
+                                        <?php checked('Control', $this->uvs_keyboard_special_key);?>
+                                        >
+                                        Ctrl
+                                    </label>
+                                    <label for="uvsSpecialKeyShift" style="margin-right: 8px;">
+                                        <input
+                                        type="radio"
+                                        id="uvsSpecialKeyShift"
+                                        name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['keyboard_special_key']); ?>"
+                                        value="Shift"
+                                        onclick="uvstoggleInputFieldOtherKey('Shift')"
+                                        <?php checked('Shift', $this->uvs_keyboard_special_key);?>
+                                        >
+                                        Shift
+                                    </label>
+                                    <label for="uvsSpecialKeySpace" style="margin-right: 8px;">
+                                        <input
+                                        type="radio"
+                                        id="uvsSpecialKeySpace"
+                                        name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['keyboard_special_key']); ?>"
+                                        value="Space"
+                                        onclick="uvstoggleInputFieldOtherKey('Space')"
+                                        <?php checked('Space', $this->uvs_keyboard_special_key);?>
+                                        >
+                                        Space
+                                    </label>
+                                    <label for="uvsSpecialKeyOtherKey">
+                                        <input
+                                        type="radio"
+                                        id="uvsSpecialKeyOtherKey"
+                                        name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['keyboard_special_key']); ?>"
+                                        value="OtherKey"
+                                        onclick="uvstoggleInputFieldOtherKey('OtherKey')"
+                                        <?php checked('OtherKey', $this->uvs_keyboard_special_key);?>
+                                        >
+                                        OtherKey
+                                    </label>
+                                    <label for="uvsKeyBoardSwitch" class="uvsShowOtherInput uvs-hide"><br><br>
+                                        <b>Key<span class="uvs-important">*</span> :</b>
+                                        <input
+                                            style="width: 6.2%;"
+                                            type="text"
+                                            maxlength="1"
+                                            placeholder="a - z"
+                                            oninput="uvsValidateValueForOtherKey(this, event)"
+                                            name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['keyboard_mic_switch']); ?>"
+                                            id="uvsKeyBoardSwitch"
+                                            value="<?php echo esc_attr($this->uvs_keyboard_mic_switch); ?>">
+                                    </label>
+                                    <div class="uvsWarningInputKey"></div>
+                                </div>
+                            </div>
+                            <div class ="uvs-basic-config-sub-row">
+                                <div class = "uvs-dotted-border">
+                                    <strong>Elementor Settings</strong>
+                                    <hr>
+                                    <div>
+                                        <label for="uvsElementorSettings">
+                                            <input
+                                            id = "uvsElementorSettings"
+                                            type="checkbox" 
+                                            name="<?php echo esc_attr(self::BASIC_CONFIG_OPTION_NAMES['elementor_mic']); ?>" 
+                                            value="yes" <?php checked('yes', $this->uvs_elementor);?>
+                                            > Enable Elementor
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -529,6 +633,8 @@ class Universal_Voice_Search_Settings_Page
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['mute_audio_phrases']);
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['single_click']);
         register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['elementor_mic']);
+        register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['keyboard_special_key']);
+        register_setting('uvs-basic-config-settings-group', self::BASIC_CONFIG_OPTION_NAMES['keyboard_mic_switch']);
     }
 }
 

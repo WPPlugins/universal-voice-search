@@ -144,6 +144,45 @@
     border: 4px solid rgba(0,0,0,.21) !important;
     margin-top: 0 !important;
 }
+a#uvsWidgetToggleButton.singleClick{
+    background: #bd0404 !important;
+}
+
+span#uvsWidgetPulseEffect.singleClick{
+    background: #2e040a !important;
+    margin-top: 0 !important;
+    width: 56px;
+    height: 56px;
+    position: absolute;
+    opacity: .7;
+    transform: scale(1);
+    border-radius: 50%;
+    animation-name: listening;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    -webkit-animation-name: listening;
+    -webkit-animation-duration: 2s;
+    -webkit-animation-iteration-count: infinite;
+}
+@keyframes listening {
+    0% {transform: scale(.8);}
+    20% {transform: scale(1);}
+    40% {transform: scale(1.2);}
+    50% {transform: scale(1.4);}
+    60% {transform: scale(1.2);}
+    80% {transform: scale(1);}
+    100% {transform: scale(.8);}
+}
+
+@-webkit-keyframes listening {
+    0% {-webkit-transform: scale(.8);}
+    20% {-webkit-transform: scale(1);}
+    40% {-webkit-transform: scale(1.2);}
+    50% {-webkit-transform: scale(1.4);}
+    60% {-webkit-transform: scale(1.2);}
+    80% {-webkit-transform: scale(1);}
+    100% {-webkit-transform: scale(.8);}
+}
 .uvs-widget-button {
     display: block !important;    
     border-radius: 50% !important;
@@ -201,9 +240,9 @@
     -webkit-transition-delay: 80ms !important;
     transition-delay: 80ms !important;
 }
-.uvs-widget-button(:last-child):active,
-.uvs-widget-button(:last-child):focus,
-.uvs-widget-button(:last-child):hover {
+.uvs-widget-button:last-child:active,
+.uvs-widget-button:last-child:focus,
+.uvs-widget-button:last-child:hover {
     box-shadow: 0 0 6px rgba(0, 0, 0, .16), 0 6px 12px rgba(0, 0, 0, .32) !important;
 }
 /*Chatbox*/
@@ -289,8 +328,8 @@
 }
 /*Element state*/
 .uvs-widget-active {
-    -webkit-transform: rotate(180deg) !important;
-    transform: rotate(180deg) !important;
+    -webkit-transform: rotate(360deg) !important;
+    transform: rotate(360deg) !important;
     -webkit-transition: all 1s ease-in-out !important;
     transition: all 1s ease-in-out !important;
 }

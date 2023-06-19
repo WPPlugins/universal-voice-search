@@ -67,6 +67,10 @@
     display: -ms-flexbox;
     display: flex;
 }
+.uvs-hide { display: none !important; }
+.uvs-important {
+    color: #FF0000 !important;
+}
 .uvs-basic-config-sub-row { padding: 5px; }
 .uvs-basic-config-attached-label-column {
     margin-top: 1px;

@@ -625,6 +625,10 @@ window.onload = (event) => {
         // Create toggle button icon element
         let uvsWidgetIcon = document.createElement('div');
 
+        // Create a pulse effect it's show when user trigger stt
+        let uvsWidgetPulseEffect = document.createElement('span');
+        uvsWidgetPulseEffect.setAttribute('id', 'uvsWidgetPulseEffect');
+
         if(vs.uvsFloatingMic && vs.uvsFloatingMic === 'yes'){
             uvsWidgetToggleButton.setAttribute('id', 'uvsWidgetToggleButton');
             uvsWidgetToggleButton.setAttribute('class', 'uvs-widget-button');
@@ -635,6 +639,7 @@ window.onload = (event) => {
 
         // Append chat wrapper and toggle button to widget wrapper
         uvsWidgetWrapper.appendChild(uvsWidgetChatWrapper);
+        uvsWidgetWrapper.appendChild(uvsWidgetPulseEffect);
         uvsWidgetWrapper.appendChild(uvsWidgetToggleButton);
 
         // Append widget to body
@@ -986,6 +991,62 @@ window.onload = (event) => {
             }
         }}
 
+        /**
+         * Function for provide simplicity to interct with floating mic using keyboard key between a-z
+         * 
+         * @param clickType: single or double
+         */
+        function uvsFloatingMicKeyBoardAccess(clickType) {
+            if(vs.uvsFloatingMic && vs.uvsFloatingMic === 'yes') {
+                var keyFormSetting = vs.uvsKeyboardSpecialKey == 'OtherKey' ? vs.uvsKeyboardMicSwitch : vs.uvsKeyboardSpecialKey == 'Space' ? ' ' : vs.uvsKeyboardSpecialKey;
+                var spaceCount = 0;
+                window.addEventListener('keydown', (event) => {
+                    let target = event.target;
+                    
+                    // Check if the event originated from an input field
+                    if (target.tagName === 'INPUT') {
+                        // Ignore keyboard events on input fields
+                        return;
+                    }
+    
+                    if (event.key == keyFormSetting) {
+                        spaceCount++;
+                        event.preventDefault();
+                        if (spaceCount == 2) {
+                            if (clickType == 'single') {
+                                uvsWidgetToggleButton.click();
+                            } else if (clickType == 'double') {
+                                if (uvsWidgetChatWrapper.classList.contains('uvs-widget-visible')) {
+                                    uvsWidgetMic.click();
+                                } else {
+                                    uvsWidgetToggleButton.click();
+                                    uvsWidgetMic.click();
+                                }
+                            }
+                            spaceCount = 0;
+                        }
+                    }
+                });
+            }
+        }
+
+        /**
+         * Function for made a indication on single click
+         * 
+         * @param action: add for add indication or remove for remove indication
+         */
+        function uvsSingleClickMicEffect( action ) {
+            if (action == 'add') {
+                uvsWidgetToggleButton.classList.add('listening');
+                uvsWidgetToggleButton.classList.add('singleClick');
+                uvsWidgetPulseEffect.classList.add('singleClick');
+            } else if (action == 'remove') {
+                uvsWidgetToggleButton.classList.remove('listening');
+                uvsWidgetToggleButton.classList.remove('singleClick');
+                uvsWidgetPulseEffect.classList.remove('singleClick');
+            }
+        }
+
         function enableSingleClick(){
             uvsWidgetWrapper.classList.remove('uvsWidgetChatWrapper');
             if ('webkitSpeechRecognition' in window && uvsClientInfo['chrome'] === true) {
@@ -998,7 +1059,7 @@ window.onload = (event) => {
             };
 
             widgetRecognition.onerror = function (event) {
-                uvsWidgetToggleButton.classList.remove('listening');
+                uvsSingleClickMicEffect('remove');
                 widgetRecognizing = false;
 
                 if (event.error == 'no-speech') {
@@ -1027,7 +1088,7 @@ window.onload = (event) => {
                 if (widget_ignore_onend) { return; }
 
                 widgetFinalTranscript = widget_final_transcript;   
-                uvsWidgetToggleButton.classList.remove('listening');
+                uvsSingleClickMicEffect('remove');
                 
                 if (typeof(widgetFinalTranscript) != 'undefined' && widgetFinalTranscript.length != 0) {
                     uvsWidgetSearch.value = widgetFinalTranscript;
@@ -1099,7 +1160,7 @@ window.onload = (event) => {
                         widgetRecognition.stop();
                     }
                 } else {
-                    uvsWidgetToggleButton.classList.add('listening');
+                    uvsSingleClickMicEffect('add');
                     event.preventDefault();
 
                     // Stop ongoing playback if nay
@@ -1186,7 +1247,7 @@ window.onload = (event) => {
                         }
 
                         //replace recording with mic icon
-                        uvsWidgetToggleButton.classList.remove('listening');
+                        uvsSingleClickMicEffect('remove');
 
                         uvsWidgetSearch.placeholder = uvsMessages['transcribeText'];
                         
@@ -1229,7 +1290,7 @@ window.onload = (event) => {
                         widgetRecognizing = false;
                         return;
                     } else {// User started recording by clicking mic
-                        uvsWidgetToggleButton.classList.add('listening');
+                        uvsSingleClickMicEffect('add');
                         event.preventDefault();
 
                         // Stop ongoing playback if nay
@@ -1534,15 +1595,17 @@ window.onload = (event) => {
 
         // Elementor
         if (uvsIsElementor == true){
-            enableElementor()
+            enableElementor();
         }
         // Singleclick
         if (uvsIsSingleClick == true){
-            enableSingleClick()
+            enableSingleClick();
+            uvsFloatingMicKeyBoardAccess('single');
         }
         // disable single click
         else{
-            disableSingleClick()
+            disableSingleClick();
+            uvsFloatingMicKeyBoardAccess('double');
         }
         
 
@@ -1582,7 +1645,7 @@ window.onload = (event) => {
         function uvsToggleWidgetElements() {
             if (uvsIsSingleClick == true){
                 uvsToggleClass('.uvs-widget-toggle-button', 'uvs-toggle-btn-mic');
-            uvsToggleClass('.uvs-widget-toggle-button', 'uvs-toggle-btn-close');
+            uvsToggleClass('.uvs-widget-toggle-button', 'uvs-toggle-btn-mic');
             uvsToggleClass('.uvs-widget-toggle-button', 'uvs-widget-active');
             uvsToggleClass('.uvs-widget-toggle-button', 'uvs-widget-visible');
             uvsToggleClass('#uvsWidgetToggleButton', 'uvs-widget-float');

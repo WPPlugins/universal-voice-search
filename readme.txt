@@ -4,7 +4,7 @@ Tags:              voice search, iOS voice search, Microsoft Edge voice search, 
 Requires at least: 2.6  
 Tested up to:      6.1.1 
 Requires PHP:      5.3
-Stable tag:        3.0.0 
+Stable tag:        3.1.0 
 License:           GPLv2 or later  
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -250,3 +250,7 @@ The transcript of the spoken request is being kept in logs for a period of time 
 * Added Elementor support
 * Upgraded to Wordpress 6.1.1
 * Upgraded to PHP 8.0
+
+=3.1.0=
+* Improved Mic Icon
+* Added keyboard activation for mousless operation

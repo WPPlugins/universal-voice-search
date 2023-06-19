@@ -30,3 +30,58 @@ function uvsValidateTimeoutValue(el, evt) {
         evt.preventDefault();
     }
 }
+
+/**
+ * Function to handel keyboard special key or normal key
+ * 
+ * @param Key - string : Selected key type
+ */
+function uvstoggleInputFieldOtherKey(Key = 'OtherKey') {
+    try {
+        let uvsaOtherKey = document.querySelector('input#uvsKeyBoardSwitch');
+        let uvsaOtherInput = document.getElementsByClassName('uvsShowOtherInput')[0];
+        if (Key === 'OtherKey'){
+            uvsaOtherKey.removeAttribute('disabled');
+            uvsaOtherInput.classList.remove('uvs-hide');
+            uvsaOtherKey.setAttribute('required','required');
+        } else {
+            uvsaOtherKey.setAttribute('disabled', 'disabled');
+            uvsaOtherInput.classList.add('uvs-hide');
+            uvsaOtherKey.removeAttribute('required');
+        }
+    } catch (error) {
+        
+    }
+}
+
+/**
+ * Function for validate input keyboard key that can store only single char from a-z
+ * 
+ * @param {el: HTMLDomObject} 
+ * @param {evt} event  
+ */
+function uvsValidateValueForOtherKey(el, evt) {
+    let warningField = document.getElementsByClassName('uvsWarningInputKey')[0];
+    if (evt.data == null){
+        warningField.innerHTML = "";
+    } else if (evt.data.charCodeAt(0) >= 97 && evt.data.charCodeAt(0) <= 122 ){
+        el.value = evt.data;
+        warningField.innerHTML = "";
+    } else {
+        warningField.innerHTML = `<span style="color: red;"><b>&#9888;</b> Please enter lowercase letters only (a-z) </span>`;
+        el.value = '';
+    }
+}
+
+// ########################################################################
+//
+// For Window and Document load and Unload Events
+//
+// ########################################################################
+window.addEventListener('load', function() {
+
+    if (this.document.getElementById('uvsSpecialKeyOtherKey').checked) {
+        this.document.getElementsByClassName('uvsShowOtherInput')[0].classList.remove('uvs-hide');
+        this.document.getElementById('uvsKeyBoardSwitch').setAttribute('required', 'required');
+    }
+});

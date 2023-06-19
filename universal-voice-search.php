@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Universal Voice Search
  * Description: Allows any serach box on the page to be searchable via voice.
- * Version:     3.0.0
+ * Version:     3.1.0
  * Author:      speak2web
  * Author URI:  https://speak2web.com/
  * Text Domain: universal-voice-search
@@ -183,15 +183,21 @@ if ( $universal_voice_search_requirements_check->passes() ) {
         $uvs_all_active_plugins = get_option('active_plugins');
         
         // Get higher version active plugins path
+        $wcva_path = uvs_get_active_plugin_path('voice-shopping-for-woocommerce', $uvs_all_active_plugins);
         $vdn_path = uvs_get_active_plugin_path('voice-dialog-navigation', $uvs_all_active_plugins);
+        $dvc_path = uvs_get_active_plugin_path('dynamic-voice-command', $uvs_all_active_plugins);
         $vf_path = uvs_get_active_plugin_path('voice-forms', $uvs_all_active_plugins);
+        $vswc_path = uvs_get_active_plugin_path('voice-search-for-woocommerce', $uvs_all_active_plugins);
         
         $uvs_plugin_url = plugin_dir_url(__FILE__ );
 
         // Display activation denied notice and stop activating this plugin
         if (
-            (!empty($vf_path) && is_plugin_active($vf_path)) 
+            (!empty($wcva_path) && is_plugin_active($wcva_path)) 
             || (!empty($vdn_path) && is_plugin_active($vdn_path))
+            || (!empty($dvc_path) && is_plugin_active($dvc_path))
+            || (!empty($vf_path) && is_plugin_active($vf_path))
+            || (!empty($vswc_path) && is_plugin_active($vswc_path))
         ) {
             wp_die(Uvs_Admin_Notices::uvs_denied_activation_notice($uvs_plugin_url));
         }

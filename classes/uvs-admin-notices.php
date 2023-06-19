@@ -7,19 +7,22 @@ class Uvs_Admin_Notices {
      * @param { $plugin_url - String  } Plugin directory URL
      *
      * @returns HTML as string
-     */ 
+     */
     public static function uvs_denied_activation_notice($plugin_url){
         $uvs_check_img = '<img src="'.$plugin_url.'/images/uvs_check.svg" alt="" style="vertical-align:middle;width:55px; height: 18px;"/>';
         $uvs_uncheck_img = '<img src="'.$plugin_url.'/images/uvs_uncheck.svg" alt="" style="vertical-align:middle;width:40px; height: 15px;"/>';
 
         return '
         <style>
-            #uvsDeniedActivationNoticeContainer{              
+            body{
+                max-width: 65%;
+            }
+            #uvsDeniedActivationNoticeContainer{
                 border: 1px dotted black !important;
                 padding-left: 20px !important;
                 padding-right: 20px !important;
                 padding-bottom: 20px !important;
-            }       
+            }
             #uvsDeniedActivationNoticeWrapper table {
                 font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
                 border-collapse: collapse !important;
@@ -40,7 +43,7 @@ class Uvs_Admin_Notices {
                 font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
                 color: #444 !important;
                 margin-top: -30px !important;
-                font-size: 12px !important;       
+                font-size: 12px !important;
             }
             #uvsErrorNotice ul li {
                 margin-bottom: 6px !important;
@@ -53,7 +56,7 @@ class Uvs_Admin_Notices {
                 color: white !important;
             }
             .uvs-denied-activation-notice-wrapper {
-                overflow-x: auto !important; 
+                overflow-x: auto !important;
                 margin-top: -10px !important;
             }
             .uvs-notice_plugins {
@@ -100,41 +103,65 @@ class Uvs_Admin_Notices {
                 </div>
                 <br/>
                 <div id="uvsErrorNotice">
+                    <h4><span class="uvs-notice_plugins uvs-notice-rich-plugin">Rich </span>Voice Shopping For WooCommerce</h4>
+                    <ul>
+                        <li>Adds Voice Shopping to WooCommerce. Allows visitors to engage into an intelligent voice shopping assistant. Visitors can shop using the voice interface on the web page, both on desktop and mobile.</li>
+                        <li>Posses all the features of <span class="uvs-notice-plugin-name-underline">Voice Forms</span> Plugin.</li>
+                        <li>Posses all the features of <span class="uvs-notice-plugin-name-underline">Voice Search For WooCommerce</span> Plugin.</li>
+                        <li>Posses all the featurs of  <span class="uvs-notice-plugin-name-underline">Universal Voice Search </span>Plugin.</li>
+                    </ul>
                     <h4><span class="uvs-notice_plugins uvs-notice-rich-plugin">Rich </span>Voice Dialog Navigation</h4>
                     <ul>
-                        <li>Advanced features like AI search, Multi language support and many more. Check the comparison table below for all the features.</li>
+                        <li>Allows visitors to engage into an intelligent dialog with the web page. Visitor can ask questions, get answers and use voice to navigate the web page, both on desktop and mobile.</li>
                         <li>Posses all the features of <span class="uvs-notice-plugin-name-underline">Voice Forms</span> Plugin.</li>
                         <li>Posses all the featurs of  <span class="uvs-notice-plugin-name-underline">Universal Voice Search </span>Plugin.</li>
+                    </ul>
+                    <h4><span class="uvs-notice_plugins uvs-notice-average-plugin">Average </span>Dynamic Voice Command</h4>
+                    <ul>
+                        <li>Allows visitore to engage into a dynamic configured dialog with the webpage. Visitor can ask question, if the dialog was configured, users get answers and use voice to navigate the web page, both on desktop and mobile. </li>
+                        <li>Posses all the features of <span class="uvs-notice-plugin-name-underline">Voice Forms </span>Plugin.</li>
+                        <li>Posses all the features of <span class="uvs-notice-plugin-name-underline">Universal Voice Search </span>Plugin.</li>
                     </ul>
                     <h4><span class="uvs-notice_plugins uvs-notice-average-plugin">Average </span>Voice Forms</h4>
                     <ul>
                         <li>A middle level plugin with ability to add voice to forms and surveys.</li>
                         <li>Posses all the features of <span class="uvs-notice-plugin-name-underline">Universal Voice Search </span>Plugin.</li>
                     </ul>
+                    <h4><span class="uvs-notice_plugins uvs-notice-basic-plugin">Basic </span>Voice Search For WooCommerce</h4>
+                    <ul>
+                        <li>Ability to perform Voice to Text Transcription and Search WooCommerce Product using Voice.</li>
+                        <li>Posses all the features of <span class="uvs-notice-plugin-name-underline">Universal Voice Search </span>Plugin.</li>
+                    </ul>
                     <h4><span class="uvs-notice_plugins uvs-notice-basic-plugin">Basic </span>Universal Voice Search </h4>
                     <ul>
                         <li>Ability to perform Voice to Text Transcription.</li>
-                    </ul>                   
+                    </ul>
                 </div>
             </div>
 
             <br/>
-            
+
             <div class="uvs-denied-activation-notice-wrapper" id="uvsDeniedActivationNoticeWrapper" >
                 <table id="uvsNoticeFeaturesTable">
                     <tr class="uvs-notice-table-header">
                         <th rowspan="2" class="uvs-notice-align-weight">Features</th>
-                        <th colspan="3" >Plugins</th>
+                        <th colspan="6" >Plugins</th>
                     </tr>
 
                     <tr class="uvs-notice-table-header">
+                        <th class="uvs-notice-rich-plugin">Voice Shopping For WooCommerce</th>
                         <th class="uvs-notice-rich-plugin">Voice Dialog Navigation</th>
+                        <th class="uvs-notice-average-plugin">Dynamic Voice Command</th>
                         <th class="uvs-notice-average-plugin">Voice Forms</th>
+                        <th class="uvs-notice-basic-plugin">Voice Search For WooCommerce</th>
                         <th class="uvs-notice-basic-plugin">Uninversal Voice Search</th>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Voice to Text</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
                         <td>'.$uvs_check_img.'</td>
                         <td>'.$uvs_check_img.'</td>
                         <td>'.$uvs_check_img.'</td>
@@ -145,31 +172,56 @@ class Uvs_Admin_Notices {
                         <td>'.$uvs_check_img.'</td>
                         <td>'.$uvs_check_img.'</td>
                         <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                    </tr>
+
+                    <tr>
+                        <td class="uvs-notice-feature">Multi Lanugauge Support </td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Voice Forms</td>
                         <td>'.$uvs_check_img.'</td>
                         <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                    </tr>
+
+                    <tr>
+                        <td class="uvs-notice-feature">Chat Bot</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">AI Search</td>
                         <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                    </tr>                   
-
-                    <tr>
-                        <td class="uvs-notice-feature">Search Widget </td>
                         <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                     </tr>
 
                     <tr>
-                        <td class="uvs-notice-feature">Multi Lanugauge Support </td>
+                        <td class="uvs-notice-feature">Search Widget </td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
                         <td>'.$uvs_check_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
@@ -178,6 +230,9 @@ class Uvs_Admin_Notices {
                     <tr>
                         <td class="uvs-notice-feature">Crafting Your Dialog</td>
                         <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                     </tr>
@@ -185,6 +240,9 @@ class Uvs_Admin_Notices {
                     <tr>
                         <td class="uvs-notice-feature">Voice Selection</td>
                         <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                     </tr>
@@ -192,6 +250,9 @@ class Uvs_Admin_Notices {
                     <tr>
                         <td class="uvs-notice-feature">Navigation Control</td>
                         <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                     </tr>
@@ -199,6 +260,9 @@ class Uvs_Admin_Notices {
                     <tr>
                         <td class="uvs-notice-feature">Google Analytics Log</td>
                         <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                     </tr>
@@ -206,6 +270,39 @@ class Uvs_Admin_Notices {
                     <tr>
                         <td class="uvs-notice-feature">Search Hints Configuration</td>
                         <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="uvs-notice-feature">ChatBot Customization</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                    </tr>
+
+                    <tr>
+                        <td class="uvs-notice-feature">Search WooCommerce Product</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                    </tr>
+
+                    <tr>
+                        <td class="uvs-notice-feature">Add to cart via Voice</td>
+                        <td>'.$uvs_check_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                         <td>'.$uvs_uncheck_img.'</td>
                     </tr>
