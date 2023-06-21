@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Universal Voice Search
  * Description: Allows any serach box on the page to be searchable via voice.
- * Version:     3.1.0
+ * Version:     3.1.1
  * Author:      speak2web
  * Author URI:  https://speak2web.com/
  * Text Domain: universal-voice-search

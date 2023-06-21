@@ -2,9 +2,9 @@
 Contributors:      mspanwa2   
 Tags:              voice search, iOS voice search, Microsoft Edge voice search, multi platform voice search, voice, AI, speech, FireFox voice search, api, elementor, page builder
 Requires at least: 2.6  
-Tested up to:      6.1.1 
+Tested up to:      6.2.2 
 Requires PHP:      5.3
-Stable tag:        3.1.0 
+Stable tag:        3.1.1 
 License:           GPLv2 or later  
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -253,4 +253,8 @@ The transcript of the spoken request is being kept in logs for a period of time 
 
 =3.1.0=
 * Improved Mic Icon
-* Added keyboard activation for mousless operation
+* Added keyboard activation for mouseless operation
+
+=3.1.1=
+* Fix Upgrade Issue where plugin can't play audio response and fails
+

@@ -76,6 +76,7 @@ class Universal_Voice_Search_Settings_Page
         return $uvs_modified_timestamp;
     }
 
+
     /**
      * Method as callback to handle basic config options data before storing to DB
      *
@@ -92,10 +93,9 @@ class Universal_Voice_Search_Settings_Page
         if ($old_value != $new_value) {
             $uvs_setting_update_ts = self::uvs_settings_modified_timestamp('set');
             unset($uvs_setting_update_ts);
-
-            if ($option_name == self::BASIC_CONFIG_OPTION_NAMES['selected_language']) {
-                self::uvs_inject_short_audio_phrases(trim($new_value));
-            }
+        }
+        if ($option_name == self::BASIC_CONFIG_OPTION_NAMES['selected_language']) {
+            self::uvs_inject_short_audio_phrases(trim($new_value));
         }
 
         return $new_value;

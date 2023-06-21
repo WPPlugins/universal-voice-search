@@ -392,7 +392,7 @@ window.onload = (event) => {
                      */
                     if (
                         uvsClientInfo.ios === true
-                        || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox)
+                        || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox && !uvsClientInfo.edge)
                         || (uvsClientInfo.windows && uvsClientInfo.firefox)
                     ) {
                         uvsAudioPlayer.configure(uvsSilenceSoundPath);
@@ -753,9 +753,9 @@ window.onload = (event) => {
     
                         // Play 'basic' playback
                         uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
-                            uvsWidgetForm.submit();
                         });
                         uvsAudioPlayer.play();
+                        uvsWidgetForm.submit();
                     } else {
                         // Play 'notAudible' playback
                         uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
@@ -860,7 +860,7 @@ window.onload = (event) => {
                      */
                     if (
                         uvsClientInfo.ios === true
-                        || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox)
+                        || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox && !uvsClientInfo.edge)
                         || (uvsClientInfo.windows && uvsClientInfo.firefox)
                     ) {
                         uvsAudioPlayer.configure(uvsSilenceSoundPath);
@@ -926,9 +926,9 @@ window.onload = (event) => {
     
                                                 // Play 'basic' playback
                                                 uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
-                                                    uvsWidgetForm.submit();
                                                 });
                                                 uvsAudioPlayer.play();
+                                                uvsWidgetForm.submit();
                                             }).catch(function(error) {
                                                 // Play 'notAudible' playback
                                                 uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
@@ -1095,9 +1095,9 @@ window.onload = (event) => {
 
                     // Play 'basic' playback
                     uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
-                        uvsWidgetForm.submit();
                     });
                     uvsAudioPlayer.play();
+                    uvsWidgetForm.submit();
                 } else {
                     // Play 'notAudible' playback
                     uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
@@ -1197,7 +1197,7 @@ window.onload = (event) => {
                  */
                 if (
                     uvsClientInfo.ios === true
-                    || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox)
+                    || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox && !uvsClientInfo.edge)
                     || (uvsClientInfo.windows && uvsClientInfo.firefox)
                 ) {
                     uvsAudioPlayer.configure(uvsSilenceSoundPath);
@@ -1260,9 +1260,9 @@ window.onload = (event) => {
 
                                             // Play 'basic' playback
                                             uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
-                                                uvsWidgetForm.submit();
                                             });
                                             uvsAudioPlayer.play();
+                                            uvsWidgetForm.submit();
                                         }).catch(function(error) {
                                             // Play 'notAudible' playback
                                             uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
@@ -1367,9 +1367,9 @@ window.onload = (event) => {
     
                         // Play 'basic' playback
                         uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
-                            uvsWidgetForm.submit();
                         });
                         uvsAudioPlayer.play();
+                        uvsWidgetForm.submit();
                     } else {
                         // Play 'notAudible' playback
                         uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
@@ -1469,7 +1469,7 @@ window.onload = (event) => {
                      */
                     if (
                         uvsClientInfo.ios === true
-                        || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox)
+                        || (uvsClientInfo.iosSafari && !uvsClientInfo.chrome && !uvsClientInfo.firefox && !uvsClientInfo.edge)
                         || (uvsClientInfo.windows && uvsClientInfo.firefox)
                     ) {
                         uvsAudioPlayer.configure(uvsSilenceSoundPath);
@@ -1532,9 +1532,9 @@ window.onload = (event) => {
     
                                                 // Play 'basic' playback
                                                 uvsAudioPlayer.configure(uvsAlternativeResponse['basic'], function(){
-                                                    uvsWidgetForm.submit();
                                                 });
                                                 uvsAudioPlayer.play();
+                                                uvsWidgetForm.submit();
                                             }).catch(function(error) {
                                                 // Play 'notAudible' playback
                                                 uvsAudioPlayer.configure(uvsAlternativeResponse['notAudible']);
