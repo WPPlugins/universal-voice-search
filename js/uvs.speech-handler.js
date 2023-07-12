@@ -7,11 +7,11 @@
 //******************************************************************************************************
 
 // Cross browser 'trim()' funtion support
-if (typeof String.prototype.trim !== 'function') { String.prototype.trim = function() { return this.replace(/^\s+|\s+$/g, ''); } }
+if (typeof String.prototype.trim !== 'function') { String.prototype.trim = function () { return this.replace(/^\s+|\s+$/g, ''); } }
 
 var respTimeOut = false;
 var errcnt = 0;
-let uvsHostName = typeof(vs.uvsCurrentHostName) != 'undefined' ? vs.uvsCurrentHostName : null;
+let uvsHostName = typeof (vs.uvsCurrentHostName) != 'undefined' ? vs.uvsCurrentHostName : null;
 
 /**
  * An audio player handler Object
@@ -22,7 +22,7 @@ var uvsAudioPlayer = {
     'lastFilePath': null,
     'antiMuteButtonPlaybacks': [uvsSilenceSoundPath],
     'isAntiMutePlayback': false,
-    'configure': function(filePath = null, playbackEndedCallback = null) {
+    'configure': function (filePath = null, playbackEndedCallback = null) {
         try {
             let pathOfFile = typeof filePath != 'undefined' && filePath ? filePath : null;
 
@@ -45,14 +45,14 @@ var uvsAudioPlayer = {
             /**
              * The play event occurs when the audio has been started or is no longer paused.
              */
-            this.htmlAudioElement.onplay = function() {
+            this.htmlAudioElement.onplay = function () {
                 // Do nothing for now
             }.bind(this);
 
             /**
              * The ended event occurs when the audio has reached the end.
              */
-            this.htmlAudioElement.onended = function() {
+            this.htmlAudioElement.onended = function () {
                 this.htmlAudioElement.src = ''
                 this.isAntiMutePlayback = false;
 
@@ -66,14 +66,14 @@ var uvsAudioPlayer = {
             /**
              * The error event occurs when an error occurred during the loading of an audio
              */
-            this.htmlAudioElement.onerror = function() {
+            this.htmlAudioElement.onerror = function () {
                 this.isAntiMutePlayback = false;
             }.bind(this);
 
             /**
              * The playing event occurs when the audio is playing after having been paused or stopped for buffering.
              */
-            this.htmlAudioElement.onplaying = function() {
+            this.htmlAudioElement.onplaying = function () {
                 // Do nothing for now
             }.bind(this);
         } catch (err) {
@@ -81,10 +81,10 @@ var uvsAudioPlayer = {
             this.isAntiMutePlayback = false;
         }
     },
-    'play': function() {
+    'play': function () {
         try {
             if (this.htmlAudioElement && !!this.htmlAudioElement.src) {
-                this.htmlAudioElement.play().catch(function(error){
+                this.htmlAudioElement.play().catch(function (error) {
                     console.log('VDN Exception: Failed to play audio.');
                 });
             }
@@ -92,14 +92,14 @@ var uvsAudioPlayer = {
             this.clear();
         }
     },
-    'stop': function() {
+    'stop': function () {
         try {
             this.clear();
         } catch (err) {
             this.clear();
         }
     },
-    'clear': function() {
+    'clear': function () {
         try {
             if (this.htmlAudioElement) {
                 let duration = isNaN(this.htmlAudioElement.duration) ? 0 : this.htmlAudioElement.duration;
@@ -112,7 +112,7 @@ var uvsAudioPlayer = {
             this.isAntiMutePlayback = false;
         }
     },
-    'isPlaying': function() {
+    'isPlaying': function () {
         let currentTime = isNaN(this.htmlAudioElement.currentTime) ? 0 : this.htmlAudioElement.currentTime;
         let duration = isNaN(this.htmlAudioElement.duration) ? 0 : this.htmlAudioElement.duration;
 
@@ -120,24 +120,24 @@ var uvsAudioPlayer = {
     }
 };
 
-function stt(blob, errorRecovery, cb) {    
+function stt(blob, errorRecovery, cb) {
     if (errorRecovery == false) {
-        let i = Math.floor(Math.random() * 10); 
+        let i = Math.floor(Math.random() * 10);
         let resp = uvsAlternativeResponse['randomLib'];
-        
+
         if (respTimeOut == false) {
             // Play 'random' playback
             uvsAudioPlayer.configure(resp[i]);
             uvsAudioPlayer.play();
 
             respTimeOut = true;
-            
+
             setTimeout(function () {
                 respTimeOut = false;
             }, 6000);
         }
     }
-   
+
 }
 
 /**
@@ -148,15 +148,14 @@ function stt(blob, errorRecovery, cb) {
  *
  */
 function uvsGcpStt(base64AudioStr) {
-    return new Promise(function(resolve, reject){
+    return new Promise(function (resolve, reject) {
         if (!(
             !!uvsSttLanguageContext['gcp']['endPoint'] &&
             !!uvsSttLanguageContext['gcp']['key'] &&
             !!uvsSttLanguageContext['gcp']['langCode'] &&
             typeof base64AudioStr != 'undefined' &&
             !!base64AudioStr
-            ))
-        {
+        )) {
             reject(null);
             return;
         }
@@ -164,10 +163,10 @@ function uvsGcpStt(base64AudioStr) {
         let uvsXhr = new XMLHttpRequest();
 
         uvsXhr.onreadystatechange = function () {
-            if (this.readyState == 4) { 
+            if (this.readyState == 4) {
                 try {
                     let res = JSON.parse(this.response);
-                    
+
                     if (this.status === 200) {
                         errcnt = 0;
                         let results = typeof res != 'undefined' && res instanceof Object && 'results' in res ? res['results'] : [];
@@ -190,52 +189,52 @@ function uvsGcpStt(base64AudioStr) {
                             errcnt++;
 
                             //$$$$$$$$$$$$$$$ FETCH NEW TOKEN MIGHT HAVE EXPIRED $$$$$$$$$$$$$$$$$$
-                            uvsRefreshVoiceServicesKeys().then(function(result) {
+                            uvsRefreshVoiceServicesKeys().then(function (result) {
                                 uvsSttLanguageContext['gcp']['key'] = result;
 
                                 // Try to transcript again with updated key
-                                uvsGcpStt().then(function(res){
+                                uvsGcpStt().then(function (res) {
                                     if (!!res) {
                                         resolve(res);
                                     } else {
                                         errcnt = 0;
                                         reject(null);
                                     }
-                                }).catch(function(err){
+                                }).catch(function (err) {
                                     errcnt = 0;
                                     reject(null);
                                 })
-                            }).catch(function(error) {
+                            }).catch(function (error) {
                                 alert(error);
                                 errcnt = 0;
                                 reject(null);
                             });
                         } else {
                             errcnt = 0;
-                    
-                            let i = Math.floor(Math.random() * 10); 
+
+                            let i = Math.floor(Math.random() * 10);
                             let resp = uvsAlternativeResponse['randomLib'];
-                
+
                             // Play 'random' playback
                             uvsAudioPlayer.configure(resp[i]);
                             uvsAudioPlayer.play();
-                        
+
                             reject(null);
                         }
                     }
-                } catch(err) {
+                } catch (err) {
                     reject(null);
                 }
             }
         }
 
         // Handle parsing or transmission errors
-        uvsXhr.onerror = function(error) { reject(null); }
-        
-        uvsXhr.open("POST", uvsSttLanguageContext['gcp']['endPoint'] + uvsSttLanguageContext['gcp']['qs']['key'] + uvsSttLanguageContext['gcp']['key'], true); 
+        uvsXhr.onerror = function (error) { reject(null); }
+
+        uvsXhr.open("POST", uvsSttLanguageContext['gcp']['endPoint'] + uvsSttLanguageContext['gcp']['qs']['key'] + uvsSttLanguageContext['gcp']['key'], true);
         uvsXhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
 
-        let recognitionConfig = { 
+        let recognitionConfig = {
             'config': {
                 'encoding': 'ENCODING_UNSPECIFIED',
                 'languageCode': uvsSttLanguageContext['gcp']['langCode'],
@@ -264,13 +263,13 @@ function uvsLogServiceCall(uvsUpdateLastValue = 0) {
                 let res = JSON.parse(this.responseText);
 
                 // Update localized variables of service log 
-                uvsServiceLogs.updatedAt    = res.updatedAt || uvsServiceLogs.updatedAt;
+                uvsServiceLogs.updatedAt = res.updatedAt || uvsServiceLogs.updatedAt;
                 uvsServiceLogs.currentValue = res.currentValue || uvsServiceLogs.currentValue;
-                uvsServiceLogs.lastValue    = res.lastValue || uvsServiceLogs.lastValue;
+                uvsServiceLogs.lastValue = res.lastValue || uvsServiceLogs.lastValue;
             }
         };
 
-        uvsXhr.open("POST", uvsAjaxObj.ajax_url , true); 
+        uvsXhr.open("POST", uvsAjaxObj.ajax_url, true);
         uvsXhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
         uvsXhr.send("action=uvs_log_service_call&_ajax_nonce=" + uvsAjaxObj.nonce + "&updateLastValue=" + uvsUpdateLastValue);
     } catch (err) {
@@ -285,9 +284,9 @@ function uvsLogServiceCall(uvsUpdateLastValue = 0) {
 function uvsGetCurrentHostURL() {
     var currentHostUrl = null;
     try {
-        if (!(typeof(window.location) != 'undefined' 
-            && typeof(window.location.hostname) != 'undefined' 
-            && typeof(window.location.protocol) != 'undefined')) {
+        if (!(typeof (window.location) != 'undefined'
+            && typeof (window.location.hostname) != 'undefined'
+            && typeof (window.location.protocol) != 'undefined')) {
             return uvsGetHostName();
         }
 
@@ -314,12 +313,12 @@ function uvsGetHostName() {
  * Function to obtain voice services token and keys
  *
  */
-function uvsRefreshVoiceServicesKeys() {   
-    return new Promise(function(resolve, reject){
+function uvsRefreshVoiceServicesKeys() {
+    return new Promise(function (resolve, reject) {
         let uvsXhr = new XMLHttpRequest();
 
         uvsXhr.onreadystatechange = function () {
-            if (this.readyState == 4) { 
+            if (this.readyState == 4) {
                 if (this.status === 200) {
                     let res = JSON.parse(this.response);
 
@@ -339,11 +338,11 @@ function uvsRefreshVoiceServicesKeys() {
         };
 
         let queryString = "?action=uvs_refresh_access_keys&_ajax_nonce=" + uvsAjaxObj.keys_nonce;
-        uvsXhr.open("GET", uvsAjaxObj.ajax_url + queryString , true); 
+        uvsXhr.open("GET", uvsAjaxObj.ajax_url + queryString, true);
 
         // Handle parsing or transmission errors
-        uvsXhr.onerror = function(error) { reject(uvsErrorLibrary['outOfService']); }
-        
+        uvsXhr.onerror = function (error) { reject(uvsErrorLibrary['outOfService']); }
+
         uvsXhr.send(null);
     });
 }

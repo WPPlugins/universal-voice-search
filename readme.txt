@@ -4,7 +4,7 @@ Tags:              voice search, iOS voice search, Microsoft Edge voice search, 
 Requires at least: 2.6  
 Tested up to:      6.2.2 
 Requires PHP:      5.3
-Stable tag:        3.1.1 
+Stable tag:        3.1.2 
 License:           GPLv2 or later  
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -258,3 +258,5 @@ The transcript of the spoken request is being kept in logs for a period of time 
 =3.1.1=
 * Fix Upgrade Issue where plugin can't play audio response and fails
 
+=3.1.2=
+* Improve handling of audio response file generation

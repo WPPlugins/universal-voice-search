@@ -11,8 +11,8 @@
 //####################################
 // PLUGIN LANGUAGE
 //####################################
-var uvsTypeOfSelectedLanguage = (typeof(vs.uvsSelectedLanguage) != 'undefined' && vs.uvsSelectedLanguage !== null) ? vs.uvsSelectedLanguage.trim() : 'English';
-var uvsSelectedLang = (typeof(vs.uvsSelectedLanguage) != 'undefined' && vs.uvsSelectedLanguage !== null) ? vs.uvsSelectedLanguage.trim() : 'en-US';
+var uvsTypeOfSelectedLanguage = (typeof (vs.uvsSelectedLanguage) != 'undefined' && vs.uvsSelectedLanguage !== null) ? vs.uvsSelectedLanguage.trim() : 'English';
+var uvsSelectedLang = (typeof (vs.uvsSelectedLanguage) != 'undefined' && vs.uvsSelectedLanguage !== null) ? vs.uvsSelectedLanguage.trim() : 'en-US';
 
 var uvsIsSttLangCtx = typeof _uvsSttLanguageContext != 'undefined' && !!_uvsSttLanguageContext && _uvsSttLanguageContext instanceof Object ? true : false;
 var uvsSttLanguageContext = {
@@ -21,7 +21,7 @@ var uvsSttLanguageContext = {
         'langCode': null,
         'endPoint': null,
         'key': null,
-        'qs': {'key': null}
+        'qs': { 'key': null }
     }
 }
 
@@ -57,7 +57,7 @@ var uvsClientInfo = {
     'android': uvsNavigator.navigatorUserAgent.indexOf("android") > -1,
     'windows': uvsNavigator.navigatorUserAgent.indexOf("windows") > -1,
     'linux': uvsNavigator.navigatorUserAgent.indexOf("linux") > -1,
-    
+
     'macSafari': uvsNavigator.navigatorUserAgent.indexOf('mac') > -1 && uvsNavigator.navigatorUserAgent.indexOf('safari') > -1 && uvsNavigator.navigatorUserAgent.indexOf('chrome') === -1,
     'iosSafari': this.ios === true && uvsNavigator.navigatorUserAgent.indexOf('safari') > -1,
 };
@@ -75,11 +75,11 @@ var uvsAudioShortPharasesPaths = {
     'voice': uvsSelectedLang + '/',
     'random': 'random/',
     'general': 'general/',
-    'getRandomVoicesPath': function() {
+    'getRandomVoicesPath': function () {
         return this.root + this.random + this.voice + uvsSelectedLang + '_';
     },
-    'getGeneralVoicesPath': function() {
-        return this.root + this.general +  this.voice + uvsSelectedLang + '_';
+    'getGeneralVoicesPath': function () {
+        return this.root + this.general + this.voice + uvsSelectedLang + '_';
     }
 }
 
@@ -94,28 +94,28 @@ let uvsSilenceSoundPath = uvsAudioShortPharasesPaths.root + 'silence.mp3';
 var uvsAlternativeResponse = {
     /**
      * Text in audio file: Let me search it
-     */ 
-    'basic'  : uvsGeneralShortPhrasePath + "basic.mp3", 
+     */
+    'basic': uvsGeneralShortPhrasePath + "basic.mp3",
     /**
      * Text in audio file: I am sorry but I am unable to access your microphone, Please connect a microphone or you can also type your question if needed
-     */ 
-    'micConnect' : uvsGeneralShortPhrasePath + "mic_connect.mp3",
+     */
+    'micConnect': uvsGeneralShortPhrasePath + "mic_connect.mp3",
     /**
      * Text in audio file: Voice search is currently unavailable, Please try again after some time
      */
-    'unavailable' : uvsGeneralShortPhrasePath + "unavailable.mp3",
+    'unavailable': uvsGeneralShortPhrasePath + "unavailable.mp3",
     /**
      * Text in audio file: I am unable to hear you
      */
     'notAudible': uvsGeneralShortPhrasePath + "not_audible.mp3",
-    'randomLib' : [
+    'randomLib': [
         /**
          * Text in audio file: Just a second please
-         */ 
-        uvsRandomShortPhrasePath + "0.mp3", 
+         */
+        uvsRandomShortPhrasePath + "0.mp3",
         /**
          * Text in audio file: I am on it
-         */ 
+         */
         uvsRandomShortPhrasePath + "1.mp3",
         /**
          * Text in audio file: No problem

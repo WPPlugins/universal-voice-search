@@ -11,22 +11,22 @@
     var WORKER_PATH = uvsWorkerPath;
 
     var Recorder = function (source, cfg) {
-        var config    = cfg || {};
+        var config = cfg || {};
         var bufferLen = config.bufferLen || 4096;
-        this.context  = source.context;
+        this.context = source.context;
 
         // Create AnalyserNode to get real time frequencies
         var uvsAnalyserNode = source.context.createAnalyser();
         source.connect(uvsAnalyserNode);
-        uvsAnalyserNode.fftSize = 2048; 
+        uvsAnalyserNode.fftSize = 2048;
 
         let lastLowFilterValue = null;
-        let lowFilterValue     = null;
-        let minFilterValue     = null;
-        let maxFilterValue     = null;
-        let reachedHigh        = false;
-        let highFreqCount      = 0;
-        let lowFreqCount       = 0;
+        let lowFilterValue = null;
+        let minFilterValue = null;
+        let maxFilterValue = null;
+        let reachedHigh = false;
+        let highFreqCount = 0;
+        let lowFreqCount = 0;
 
         if (!this.context.createScriptProcessor) {
             this.node = this.context.createJavaScriptNode(bufferLen, 2, 2);
@@ -35,29 +35,29 @@
         }
 
         var worker = new Worker(config.workerPath || WORKER_PATH);
-        worker.postMessage({ command: 'init', config: { sampleRate: this.context.sampleRate }});
-        
+        worker.postMessage({ command: 'init', config: { sampleRate: this.context.sampleRate } });
+
         var recording = false,
-        currCallback;
+            currCallback;
 
         // A reducer function to get sum of array elements/set
         function uvsAdd(accumulator, a) { return accumulator + a; }
-        
+
         // A function to calculate low pass filter value
-        function uvsLowPassFilter (lastFilterValue, rawFreqValue){
-            if(lastFilterValue == null) { return rawFreqValue; }
+        function uvsLowPassFilter(lastFilterValue, rawFreqValue) {
+            if (lastFilterValue == null) { return rawFreqValue; }
 
             let x = (lastFilterValue * 4 + rawFreqValue) / 5;
             return x;
         }
 
         // A click handler to dispatch click on mic button being used to record an audio. 
-        function uvsMicButtonClickHandler() { 
+        function uvsMicButtonClickHandler() {
             try {
-                if (typeof(uvsMicButtonElInCtx) != 'undefined' && uvsMicButtonElInCtx !== null) {
+                if (typeof (uvsMicButtonElInCtx) != 'undefined' && uvsMicButtonElInCtx !== null) {
                     var uvsMicClassList = uvsMicButtonElInCtx.className || '';
 
-                    if (uvsMicClassList.indexOf('listening') != -1) uvsMicButtonElInCtx.click(); 
+                    if (uvsMicClassList.indexOf('listening') != -1) uvsMicButtonElInCtx.click();
                 }
             } catch (err) {
                 console.log('uvs Error: Unable to reset Mic button.')
@@ -72,7 +72,7 @@
 
             //FIRST WE NEED TO ADD UP ALL FREQUENCIES TO GET THE TOTAL VOLUME
             var currentVol = 0;
-            
+
             for (let i = 0; i < uvsAudioData.length; i++) {
                 currentVol = currentVol + uvsAudioData[i];
             }
@@ -110,7 +110,7 @@
             lastLowFilterValue = lowFilterValue;
 
             // End mic recording 
-            if (lowFreqCount > 17 && reachedHigh ) { uvsMicButtonClickHandler(); }
+            if (lowFreqCount > 17 && reachedHigh) { uvsMicButtonClickHandler(); }
 
             worker.postMessage({
                 command: 'record',
@@ -135,14 +135,14 @@
         }
 
         this.stop = function () {
-            recording          = false;
+            recording = false;
             lastLowFilterValue = null;
-            highFreqCount      = 0;
-            lowFreqCount       = 0;
-            lowFilterValue     = null;
-            minFilterValue     = null;
-            maxFilterValue     = null;
-            reachedHigh        = false;
+            highFreqCount = 0;
+            lowFreqCount = 0;
+            lowFilterValue = null;
+            minFilterValue = null;
+            maxFilterValue = null;
+            reachedHigh = false;
         }
 
         this.clear = function () {
@@ -180,17 +180,17 @@
             });
         }
 
-        this.convertBlobToBase64 = function(blobObj) {
-            return new Promise(function(resolve, reject){
+        this.convertBlobToBase64 = function (blobObj) {
+            return new Promise(function (resolve, reject) {
                 if (!(typeof blobObj != 'undefined' && !!blobObj && blobObj instanceof Blob)) {
                     reject(null);
                     return;
                 }
 
                 let reader = new FileReader();
-                reader.readAsDataURL(blobObj); 
-                
-                reader.onload = function() {
+                reader.readAsDataURL(blobObj);
+
+                reader.onload = function () {
                     let base64data = reader.result;
 
                     if (typeof base64data != 'undefined' && !!base64data && base64data.indexOf(',') !== -1) {
@@ -200,11 +200,11 @@
                     }
                 }
 
-                reader.onerror = function(event) {
+                reader.onerror = function (event) {
                     reader.abort();
                 };
 
-                reader.onabort = function() {
+                reader.onabort = function () {
                     reject(null);
                 }
             });
@@ -220,6 +220,6 @@
         // if the script node is not connected to an output the "onaudioprocess" event is not triggered in chrome.
         this.node.connect(this.context.destination);
     };
-  
+
     window.Recorder = Recorder;
 })(window);

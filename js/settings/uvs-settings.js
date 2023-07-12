@@ -6,8 +6,8 @@
  * @param evt - Event 
  */
 function uvsResetTimeoutDefaultValue(el, evt) {
-    if (typeof(el) == 'undefined') return;
-    
+    if (typeof (el) == 'undefined') return;
+
     if (el.value.length == 0) {
         el.value = "8";
     } else if (parseInt(el.value) > 20) {
@@ -24,7 +24,7 @@ function uvsResetTimeoutDefaultValue(el, evt) {
  * @param evt - Event 
  */
 function uvsValidateTimeoutValue(el, evt) {
-    if (typeof(el) == 'undefined') return;
+    if (typeof (el) == 'undefined') return;
 
     if (el.value.length == 2 && parseInt(el.value) > 20) {
         evt.preventDefault();
@@ -40,17 +40,19 @@ function uvstoggleInputFieldOtherKey(Key = 'OtherKey') {
     try {
         let uvsaOtherKey = document.querySelector('input#uvsKeyBoardSwitch');
         let uvsaOtherInput = document.getElementsByClassName('uvsShowOtherInput')[0];
-        if (Key === 'OtherKey'){
+        let warningField = document.getElementsByClassName('uvsWarningInputKey')[0];
+        if (Key === 'OtherKey') {
             uvsaOtherKey.removeAttribute('disabled');
             uvsaOtherInput.classList.remove('uvs-hide');
-            uvsaOtherKey.setAttribute('required','required');
+            uvsaOtherKey.setAttribute('required', 'required');
         } else {
             uvsaOtherKey.setAttribute('disabled', 'disabled');
             uvsaOtherInput.classList.add('uvs-hide');
             uvsaOtherKey.removeAttribute('required');
         }
+        warningField.innerHTML = "";
     } catch (error) {
-        
+
     }
 }
 
@@ -62,9 +64,9 @@ function uvstoggleInputFieldOtherKey(Key = 'OtherKey') {
  */
 function uvsValidateValueForOtherKey(el, evt) {
     let warningField = document.getElementsByClassName('uvsWarningInputKey')[0];
-    if (evt.data == null){
+    if (evt.data == null) {
         warningField.innerHTML = "";
-    } else if (evt.data.charCodeAt(0) >= 97 && evt.data.charCodeAt(0) <= 122 ){
+    } else if (evt.data.charCodeAt(0) >= 97 && evt.data.charCodeAt(0) <= 122) {
         el.value = evt.data;
         warningField.innerHTML = "";
     } else {
@@ -78,10 +80,12 @@ function uvsValidateValueForOtherKey(el, evt) {
 // For Window and Document load and Unload Events
 //
 // ########################################################################
-window.addEventListener('load', function() {
+window.addEventListener('load', function () {
 
-    if (this.document.getElementById('uvsSpecialKeyOtherKey').checked) {
-        this.document.getElementsByClassName('uvsShowOtherInput')[0].classList.remove('uvs-hide');
-        this.document.getElementById('uvsKeyBoardSwitch').setAttribute('required', 'required');
+    if (this.document.getElementById('uvsSpecialKeyOtherKey')) {
+        if (this.document.getElementById('uvsSpecialKeyOtherKey').checked) {
+            this.document.getElementsByClassName('uvsShowOtherInput')[0].classList.remove('uvs-hide');
+            this.document.getElementById('uvsKeyBoardSwitch').setAttribute('required', 'required');
+        }
     }
 });

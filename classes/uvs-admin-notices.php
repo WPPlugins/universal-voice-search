@@ -1,6 +1,7 @@
 <?php
 
-class Uvs_Admin_Notices {
+class Uvs_Admin_Notices
+{
     /**
      * Method to generate string of HTML for displaying activation denial notice.
      *
@@ -8,9 +9,10 @@ class Uvs_Admin_Notices {
      *
      * @returns HTML as string
      */
-    public static function uvs_denied_activation_notice($plugin_url){
-        $uvs_check_img = '<img src="'.$plugin_url.'/images/uvs_check.svg" alt="" style="vertical-align:middle;width:55px; height: 18px;"/>';
-        $uvs_uncheck_img = '<img src="'.$plugin_url.'/images/uvs_uncheck.svg" alt="" style="vertical-align:middle;width:40px; height: 15px;"/>';
+    public static function uvs_denied_activation_notice($plugin_url)
+    {
+        $uvs_check_img = '<img src="' . $plugin_url . '/images/uvs_check.svg" alt="" style="vertical-align:middle;width:55px; height: 18px;"/>';
+        $uvs_uncheck_img = '<img src="' . $plugin_url . '/images/uvs_uncheck.svg" alt="" style="vertical-align:middle;width:40px; height: 15px;"/>';
 
         return '
         <style>
@@ -95,7 +97,7 @@ class Uvs_Admin_Notices {
         <div id="uvsDeniedActivationNoticeContainer">
             <div class="uvs-notice-info">
                 <p>
-                    <img id="uvsHeaderLogo" src="'.$plugin_url.'/images/speak2web_logo.png" alt="Speak2Web"/> <i>Voice For The Web </i> &#127760;
+                    <img id="uvsHeaderLogo" src="' . $plugin_url . '/images/speak2web_logo.png" alt="Speak2Web"/> <i>Voice For The Web </i> &#127760;
                 </p>
                 <br/>
                 <div class="uvs-notice-alert">
@@ -159,157 +161,157 @@ class Uvs_Admin_Notices {
 
                     <tr>
                         <td class="uvs-notice-feature">Voice to Text</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Native Search </td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Multi Lanugauge Support </td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Voice Forms</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Chat Bot</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">AI Search</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Search Widget </td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Crafting Your Dialog</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Voice Selection</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Navigation Control</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Google Analytics Log</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Search Hints Configuration</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
                     </tr>
                     
                     <tr>
                         <td class="uvs-notice-feature">ChatBot Customization</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Search WooCommerce Product</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
                     </tr>
 
                     <tr>
                         <td class="uvs-notice-feature">Add to cart via Voice</td>
-                        <td>'.$uvs_check_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
-                        <td>'.$uvs_uncheck_img.'</td>
+                        <td>' . $uvs_check_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
+                        <td>' . $uvs_uncheck_img . '</td>
                     </tr>
                 </table>
             </div>
             <br/>
-            <div><a href = "'.admin_url("plugins.php").'">Back</a></div>
+            <div><a href = "' . admin_url("plugins.php") . '">Back</a></div>
         </div> ';
     }
 }

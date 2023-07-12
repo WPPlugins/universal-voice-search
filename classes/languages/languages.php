@@ -1,6 +1,6 @@
 <?php
 
-class UvsLanguage 
+class UvsLanguage
 {
     const NAME = 'name';
     const LANG_CODE = 'langCode';
@@ -12,7 +12,7 @@ class UvsLanguage
     const BROWSER_DENIED_ACCESS = 'browserDenyMicAccess';
     const TRANSCRIBING = 'transcribeText';
     const UNABLE_TO_HEAR = 'unableToHear';
-    const ASK_AGAIN = 'ask'; 
+    const ASK_AGAIN = 'ask';
     const CAN_NOT_ACCESS_MIC = 'cantAccessMicrophone';
 
     const WIDGET_MESSAGES = 'uvsWidgetMessages';
@@ -2264,7 +2264,8 @@ class UvsLanguage
      * 
      * @return Boolean  True if lang code exist otherwise false
      */
-    public static function gcp_supported($lang_code) {
+    public static function gcp_supported($lang_code)
+    {
         return array_key_exists($lang_code, self::$gcp_language_set);
     }
 
@@ -2273,18 +2274,19 @@ class UvsLanguage
      * 
      * @return Array $uvs_all_lang_set  Array of language arrays
      */
-    public static function get_all_languages() {
+    public static function get_all_languages()
+    {
         $uvs_all_lang_set = array();
-        
-        try {    
+
+        try {
             if (!empty(self::$gcp_language_set)) {
                 $uvs_all_lang_set = self::$gcp_language_set;
             } else {
                 $uvs_all_lang_set = array('en-US' => array(self::NAME => 'English (United States)', self::SHORT_PHRASE_LANG => 'en-US', self::LANG_CODE => 'en-US'));
             }
-    
+
             uksort($uvs_all_lang_set, 'strcasecmp');
-        } catch(\Exception $err) {
+        } catch (\Exception $err) {
             $uvs_all_lang_set = array('en-US' => array(self::NAME => 'English (United States)', self::SHORT_PHRASE_LANG => 'en-US', self::LANG_CODE => 'en-US'));
         }
 
@@ -2296,10 +2298,11 @@ class UvsLanguage
      * 
      * @return Boolean  True if lang code is common language code otherwise false
      */
-    public static function from_common_lang_cluster($lang_code) {
+    public static function from_common_lang_cluster($lang_code)
+    {
         $short_phrase_lang = self::get_short_phrase_lang_code($lang_code);
 
-        return in_array($short_phrase_lang, self::COMMON_LANG_CLUSTER , true);
+        return in_array($short_phrase_lang, self::COMMON_LANG_CLUSTER, true);
     }
 
     /**
@@ -2307,7 +2310,8 @@ class UvsLanguage
      * 
      * @return String $short_phrase_lang  Langugage code
      */
-    public static function get_short_phrase_lang_code($lang_code) {
+    public static function get_short_phrase_lang_code($lang_code)
+    {
         $uvs_lang = array();
         $short_phrase_lang = $lang_code;
         $uvs_valid_lang_code = false;

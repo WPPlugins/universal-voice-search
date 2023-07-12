@@ -9,13 +9,13 @@
 window.AudioContext = window.AudioContext || window.webkitAudioContext;
 
 var uvsAudioContext = null;
-var uvsAudioInput   = null,
-uvsRealAudioInput   = null,
-uvsInputPoint       = null,
-uvsAudioRecorder    = null;
-var uvsRecIndex     = 0;
-var initCB          = null;
-let uvsStream       = null;
+var uvsAudioInput = null,
+    uvsRealAudioInput = null,
+    uvsInputPoint = null,
+    uvsAudioRecorder = null;
+var uvsRecIndex = 0;
+var initCB = null;
+let uvsStream = null;
 
 /**
  * Function to initialize capture audio resources
@@ -31,7 +31,7 @@ function uvsInitAudio(cb) {
 
         if (uvsLastUpdatedAtTimestamp !== null) {
             uvsLastUpdatedAtTimestamp = Number(uvsLastUpdatedAtTimestamp);
-            let currentUtcTimestamp = Math.round(new Date().getTime()/1000);
+            let currentUtcTimestamp = Math.round(new Date().getTime() / 1000);
 
             // Add 24 hours to last updated timestamp
             uvsLastUpdatedAtTimestamp = uvsLastUpdatedAtTimestamp + (24 * 3600);
@@ -45,15 +45,18 @@ function uvsInitAudio(cb) {
     } catch (err) {
         // do nothing
     }
-    
+
     uvsAudioContext = new AudioContext();
 
     navigator.mediaDevices.getUserMedia({ "audio": !0 })
         .then(uvsGotStream)
         .catch(function (e) {
-            console.log("VF: We caught en error while gaining access to audio input due to: ", e.message);
+            // Play 'micConnect' playback
+            uvsAudioPlayer.configure(uvsAlternativeResponse['micConnect']);
+            uvsAudioPlayer.play();
+            console.log("VF: We caught an error while gaining access to audio input due to: ", e.message);
         }
-    );
+        );
 }
 
 /**
@@ -67,7 +70,7 @@ function uvsGotStream(stream) {
 
     // Create an AudioNode from the stream.
     uvsRealAudioInput = uvsAudioContext.createMediaStreamSource(stream);
-    uvsAudioInput     = uvsRealAudioInput;
+    uvsAudioInput = uvsRealAudioInput;
     uvsAudioInput.connect(uvsInputPoint);
 
     uvsAudioRecorder = new Recorder(uvsInputPoint);
@@ -84,9 +87,9 @@ function uvsStopAudio() {
             track.stop();
         });
 
-        uvsAudioContext.close();    
+        uvsAudioContext.close();
         uvsAudioContext = null;
-    } catch(err) {
+    } catch (err) {
         console.log('UVS Exception: Unable to release audio resource due to: ' + err.message);
     }
 }

@@ -1,20 +1,22 @@
 <?php
-defined( 'WPINC' ) or die;
+defined('WPINC') or die;
 
 
-if ( ! class_exists( 'WP_Stack_Plugin2' ) ) {
+if (!class_exists('WP_Stack_Plugin2')) {
 
     /**
      * Convenience methods
      */
-    class WP_Stack_Plugin2 {
+    class WP_Stack_Plugin2
+    {
         protected static $instance;
         protected $__FILE__;
 
         /**
          * Blank protected constructor
          */
-        protected function __construct() {
+        protected function __construct()
+        {
         }
 
         /**
@@ -24,9 +26,10 @@ if ( ! class_exists( 'WP_Stack_Plugin2' ) ) {
          *
          * @return object The plugin object instance.
          */
-        public static function start( $__FILE__ ) {
-            if ( ! isset( static::$instance ) ) {
-                static::$instance           = new static();
+        public static function start($__FILE__)
+        {
+            if (!isset(static::$instance)) {
+                static::$instance = new static();
                 static::$instance->__FILE__ = $__FILE__;
             }
 
@@ -38,8 +41,9 @@ if ( ! class_exists( 'WP_Stack_Plugin2' ) ) {
          *
          * @return object The plugin object instance.
          */
-        public static function get_instance() {
-            if ( isset( static::$instance ) ) {
+        public static function get_instance()
+        {
+            if (isset(static::$instance)) {
                 return static::$instance;
             }
         }
@@ -54,20 +58,21 @@ if ( ! class_exists( 'WP_Stack_Plugin2' ) ) {
          *
          * @return bool Always returns true.
          */
-        public function hook( $hook ) {
+        public function hook($hook)
+        {
             $priority = 10;
-            $method   = $this->sanitize_method( $hook );
-            $args     = func_get_args();
-            unset( $args[0] );
-            foreach ( (array) $args as $arg ) {
-                if ( is_int( $arg ) ) {
+            $method = $this->sanitize_method($hook);
+            $args = func_get_args();
+            unset($args[0]);
+            foreach ((array) $args as $arg) {
+                if (is_int($arg)) {
                     $priority = $arg;
                 } else {
                     $method = $arg;
                 }
             }
 
-            return add_action( $hook, array( $this, $method ), $priority, 999 );
+            return add_action($hook, array($this, $method), $priority, 999);
         }
 
         /**
@@ -77,8 +82,9 @@ if ( ! class_exists( 'WP_Stack_Plugin2' ) ) {
          *
          * @return string The sanitized method name.
          */
-        private function sanitize_method( $method ) {
-            return str_replace( array( '.', '-' ), array( '_DOT_', '_DASH_' ), $method );
+        private function sanitize_method($method)
+        {
+            return str_replace(array('.', '-'), array('_DOT_', '_DASH_'), $method);
         }
 
         /**
@@ -88,9 +94,10 @@ if ( ! class_exists( 'WP_Stack_Plugin2' ) ) {
          * @param  string $file the file to include
          * @param  array  $data a named array of data to globalize
          */
-        protected function include_file( $file, $data = array() ) {
-            extract( $data, EXTR_SKIP );
-            include( $this->get_path() . $file );
+        protected function include_file($file, $data = array())
+        {
+            extract($data, EXTR_SKIP);
+            include($this->get_path() . $file);
         }
 
         /**
@@ -98,8 +105,9 @@ if ( ! class_exists( 'WP_Stack_Plugin2' ) ) {
          *
          * @return string The URL to the plugin directory.
          */
-        public function get_url() {
-            return plugin_dir_url( $this->__FILE__ );
+        public function get_url()
+        {
+            return plugin_dir_url($this->__FILE__);
         }
 
         /**
@@ -107,8 +115,9 @@ if ( ! class_exists( 'WP_Stack_Plugin2' ) ) {
          *
          * @return string The absolute path to the plugin directory.
          */
-        public function get_path() {
-            return plugin_dir_path( $this->__FILE__ );
+        public function get_path()
+        {
+            return plugin_dir_path($this->__FILE__);
         }
 
         /**
@@ -117,8 +126,9 @@ if ( ! class_exists( 'WP_Stack_Plugin2' ) ) {
          *
          * @return bool Returns true if the textdomain was loaded successfully, false otherwise.
          */
-        public function load_textdomain( $domain, $path ) {
-            return load_plugin_textdomain( $domain, false, basename( dirname( $this->__FILE__ ) ) . $path );
+        public function load_textdomain($domain, $path)
+        {
+            return load_plugin_textdomain($domain, false, basename(dirname($this->__FILE__)) . $path);
         }
     }
 
