@@ -1,0 +1,54 @@
+/* Universal Voice Search 3.2.0 - settings screen */
+
+.spkwb-uvs-columns {
+	display: flex;
+	gap: 24px;
+	align-items: flex-start;
+	flex-wrap: wrap;
+}
+
+.spkwb-uvs-main {
+	flex: 1 1 560px;
+	min-width: 0;
+}
+
+.spkwb-uvs-side {
+	flex: 0 1 340px;
+	margin-top: 16px;
+}
+
+.spkwb-uvs-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	padding: 4px 16px 12px;
+	margin-bottom: 16px;
+}
+
+.spkwb-uvs-card h2 {
+	font-size: 14px;
+}
+
+.spkwb-uvs-promo {
+	border-top: 4px solid #2563eb;
+}
+
+.spkwb-uvs-promo img {
+	float: right;
+	margin: 12px 0 8px 12px;
+	border-radius: 10px;
+}
+
+.spkwb-uvs-promo .button {
+	margin: 0 6px 6px 0;
+}
+
+.spkwb-uvs-links {
+	margin: 0;
+	padding-left: 18px;
+	list-style: disc;
+}
+
+.spkwb-uvs-links li {
+	margin: 0 0 4px;
+}
